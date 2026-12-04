@@ -7,8 +7,13 @@ let revisionList = [];
 let auditFilter = 'all';
 let lastCommand = '';
 let inspectorTab = 'signals';
+let rightPane = 'overview';
 let heroMode = 'trend';
 let dockTab = 'schedule';
+let labTab = 'ingest';
+let ablationFixture = 'Opening';
+let cachedAblation = null;
+let cachedBenchmark = null;
 const queueFilters = {query:'', action:'', actionTitle:'', confidence:''};
 const workspace = document.querySelector('#workspace');
 
@@ -22,7 +27,7 @@ const pill = (label, mood = '') => '<span class="pill ' + mood + '">' + safe(lab
 const control = (cmd, label, priority = '') => '<button type="button" class="btn ' + priority +
   '" data-command="' + safe(cmd) + '">' + safe(label) + '</button>';
 
-const titles = {queue:'Shift priorities', cases:'Cases and audit', replay:'Scenario replay lab'};
+const titles = {queue:'Shift priorities', cases:'Cases & lab'};
 const factorLabels = {evidence:'Evidence', impact:'Service impact', sla:'SLA urgency', age:'Work-order age'};
 const scenarios = [
   ['A','Billing spike','Jatrabari meter review'],
@@ -161,8 +166,7 @@ function render() {
   renderToolbar();
   workspace.setAttribute('aria-busy', 'false');
   if (view === 'queue') renderQueue();
-  else if (view === 'cases') renderCases();
-  else renderReplay();
+  else renderOperationsStudio();
 }
 
 function renderToolbar() {
@@ -184,7 +188,7 @@ function renderToolbar() {
   document.querySelector('#replay-notice').innerHTML = isScenario && !historical ?
     '<div class="replay-result">' + pill('Replay ' + lastCommand, 'cyan') +
     '<span>' + (count ? count + ' ranked action' + (count === 1 ? '' : 's') + ' with changes' : 'No ranking changes') +
-    '</span><button type="button" class="text-button" data-view="replay">View replay results</button></div>' : '';
+    '</span><button type="button" class="text-button" data-view="cases">View replay results</button></div>' : '';
 }
 
 function activeSelection(entries) {
@@ -352,19 +356,19 @@ function renderQueue() {
     mapStageHtml(area, chosen) +
     '</section></div>';
 
-  const rightCol = '<div class="bento-right"><aside id="evidence" aria-label="Evidence drawer" tabindex="-1" style="display:flex;flex-direction:column;gap:10px;height:100%">' +
-    (area ? evidence(area, chosen) : '<div class="panel"><p class="muted">Select a DMA to open its evidence.</p></div>') +
-    '</aside></div>';
+  const rightCol = '<div class="bento-right"><section class="panel inspector-merged" id="evidence" aria-label="DMA Inspector and Evidence Drawer" tabindex="-1">' +
+    (area ? evidence(area, chosen) : '<p class="muted">Select a DMA to open its evidence.</p>') +
+    '</section></div>';
 
   workspace.innerHTML = '<div class="bento-cockpit">' + leftCol + centerCol + rightCol + '</div>' + scheduleDock(entries);
 
   renderQueueCards(entries);
   bindMapEvents(area);
   drawMap(area);
-  if (area && heroMode === 'trend') drawTrend(area.temporal.series);
+  if (area && rightPane === 'overview' && heroMode === 'trend') drawTrend(area.temporal.series);
   requestAnimationFrame(() => {
     drawMap(area);
-    if (area && heroMode === 'trend') drawTrend(area.temporal.series);
+    if (area && rightPane === 'overview' && heroMode === 'trend') drawTrend(area.temporal.series);
   });
 }
 
@@ -769,98 +773,108 @@ function evidence(area, action) {
     '<span class="factor-badge age">Age ' + number(action.contributions.age, 1) + '</span>' +
     confidencePill(action) + '</div>' : '';
 
-  const heroCard = '<section class="panel inspector-hero"><div class="panel-head">' +
+  const headerHtml = '<div class="panel-head">' +
     '<div><span class="eyebrow">' + safe(area.dma_id) + '</span><h2>' + safe(area.name) + '</h2></div>' +
     '<div style="display:flex;align-items:center;gap:6px">' + pressurePill(h.status) +
     (action ? '<button type="button" class="btn primary" style="padding:4px 8px;font-size:0.7rem" data-review-tool="handoff" data-key="' +
       safe(action.id) + '">Handoff</button>' : '') +
     '</div></div>' +
-    '<div class="inspector-stage"><div class="stage-tabs"><span class="small muted">' +
-    (heroMode === 'trend' ? 'Night flow & gap trend' : 'DMA hydraulic wireframe') + '</span>' +
-    '<div class="seg-tabs" style="margin-top:0">' +
-    '<button type="button" class="seg-tab' + (heroMode === 'trend' ? ' active' : '') + '" data-hero-mode="trend">Trends</button>' +
-    '<button type="button" class="seg-tab' + (heroMode === 'wireframe' ? ' active' : '') + '" data-hero-mode="wireframe">Schematic</button>' +
-    '</div></div>' +
-    (heroMode === 'trend' ?
-      '<canvas id="night-trend" class="chart" role="img" aria-label="Night flow and balance gap"></canvas>' +
-      '<div class="chart-legend"><span class="legend-flow">Night flow · kL/h</span><span class="legend-gap">Balance gap · kL/d</span><span class="legend-generated">Generated day</span></div>' :
-      dmaWireframeSvg(area)) +
-    '</div>' +
-    '<div class="facts-2x2">' +
-    '<div class="fact-cell"><span>Water-balance gap</span><strong>' + number(t.gap) + ' kL/d</strong></div>' +
-    '<div class="fact-cell"><span>Minimum night flow</span><strong>' + number(current?.night_flow_kl_h) + ' kL/h</strong></div>' +
-    '<div class="fact-cell"><span>Report groups</span><strong>' + Object.keys(r.groups).length + ' / ' + r.raw + '</strong></div>' +
-    '<div class="fact-cell"><span>Baseline &amp; SLA</span><strong>' + safe(action?.sla_hours != null ? number(action.sla_hours, 0) + 'h' : '—') +
-    ' · <small class="muted" style="font-weight:500">' + safe(t.baseline_supplied + 's/' + t.baseline_generated + 'g') + '</small></strong></div>' +
-    '</div>' +
-    (current?.quality_overlay ? '<p class="small">' + pill(current.quality_overlay.join(' · '), 'warn') +
-      ' effective ' + safe(utc(current.quality_effective_at)) + '</p>' : '') +
-    chipRow + '</section>';
+    '<div class="inspector-top-switcher" role="tablist" aria-label="DMA inspector views">' +
+    '<button type="button" class="seg-tab' + (rightPane === 'overview' ? ' active' : '') + '" data-right-pane="overview">DMA Overview</button>' +
+    '<button type="button" class="seg-tab' + (rightPane === 'dispatch' ? ' active' : '') + '" data-right-pane="dispatch">Evidence &amp; Dispatch</button>' +
+    '</div>';
 
-  const tabsHtml = [
-    ['signals', 'Signals'],
-    ['diagnostics', 'Diagnostics'],
-    ['reports', 'Reports & BN'],
-    ['workflow', 'Case Action']
-  ].map(([id, label]) => '<button type="button" class="seg-tab' + (inspectorTab === id ? ' active' : '') +
-    '" data-inspector-tab="' + id + '">' + label + '</button>').join('');
-
-  let tabContent = '';
-  if (inspectorTab === 'signals') {
-    tabContent = (action ? '<div class="next"><div class="panel-head"><strong>' + safe(action.title) + '</strong>' +
-      confidencePill(action) + '</div><p>' + safe(action.reason) + '</p><small>' + safe(action.next_step) + '</small></div>' : '') +
-      evidenceSignals(area, action) +
-      '<details><summary>Pressure and service exposure</summary><p class="small">Physical diagnosis · ' +
-      safe(area.physical_confidence) + '</p>' +
-      h.sensors.map(sensor => '<p class="small">' + safe(sensor.sensor_id || 'Unidentified sensor') + ' · ' +
-        safe(sensor.feed_status) + (sensor.observed_at ? ' as of ' + safe(utc(sensor.observed_at)) : '') +
-        (sensor.last_live_at ? ' · last live ' + safe(utc(sensor.last_live_at)) + ' · ' + safe(age(sensor.age_minutes)) + ' ago' : ' · last live unknown') + '</p>').join('') +
-      (h.event ? '<p class="small">' + safe(h.event.event_id) + ' · ' + safe(h.event.severity) + ' · ' +
-        safe(h.event.pressure_kpa) + ' kPa</p>' : '') +
-      '<p class="small">' + safe(area.sites.map(site => site.name).join(' · ') || 'No critical sites listed') + '</p></details>';
-  } else if (inspectorTab === 'diagnostics') {
-    tabContent = '<p class="small muted">Baseline: ' + safe(baseline) + '. Median night flow ' +
-      number(t.flow_baseline, 2) + ' kL/h · median gap ' + number(t.gap_baseline, 2) + ' kL/d.</p>' +
-      diagnosticsSummary(t.diagnostics) +
-      (action ? '<div class="section"><h3>Weighted contributions</h3>' + factors + '</div>' : '') +
-      recentMeasurements(t.series);
-  } else if (inspectorTab === 'reports') {
-    tabContent = '<p class="small">' + safe(r.matcher || 'TF-IDF') + (r.matcher_fallback ? ' · fallback' : '') + ' · ' + r.raw +
-      ' raw · ' + r.explicit_links + ' explicit · ' + (r.reviewed_links?.length || 0) + ' confirmed · ' + r.service_groups + ' service groups</p>' +
-      banglaBrief(area, action) +
-      (r.items.length ? '<details open><summary>Inspect reports and matching evidence</summary>' +
-        (r.possible_duplicates.length && !historical ? '<label style="display:grid;gap:4px;margin-top:6px;font-size:0.75rem">Reviewing analyst<input id="review-actor" maxlength="80" placeholder="Name or operator ID"></label>' : '') +
-        '<h4 class="report-subhead">Report groups</h4><ul class="list">' +
-        Object.entries(r.groups).map(([root, items]) => '<li><code>' + safe(root) + '</code> · ' + items.length +
-          (items.length === 1 ? ' report' : ' reports · ' + safe(items.join(', '))) + '</li>').join('') +
-        '</ul><h4 class="report-subhead">Original reports</h4>' +
-        r.items.map(report => '<div class="rowline"><strong>' + safe(report.text) + '</strong><small>' +
-          safe([report.report_id, report.channel, report.issue, report.location_method,
-            report.duplicate_of && 'duplicate of ' + report.duplicate_of].filter(Boolean).join(' · ')) + '</small></div>').join('') +
-        r.possible_duplicates.map((pair, index) => '<div class="rowline"><p class="small">Possible match · ' +
-          safe(pair.matcher || r.matcher || 'TF-IDF') + ' · similarity ' + number(pair.similarity, 3) + '</p>' +
-          pair.reports.map(id => { const item = r.items.find(x=>x.report_id === id); return item ? '<blockquote>'+safe(item.text)+'<small>'+safe([id,utc(item.ts),item.landmark || area.name,item.channel].join(' · '))+'</small></blockquote>' : ''; }).join('') +
-          (historical ? '' : '<div class="actions">' + ['merge','separate'].map(decision =>
-            '<button type="button" class="btn" data-report-review="' + decision + '" data-pair="' + index +
-            '" data-dma="' + safe(area.dma_id) + '">' + (decision === 'merge' ? 'Confirm repost' : 'Keep separate') +
-            '</button>').join('') + '</div>') + '</div>').join('') + '</details>' : '<p class="small muted">No citizen reports in the 6-hour window.</p>') +
-      evidenceReferences(area, action);
+  let bodyHtml = '';
+  if (rightPane === 'overview') {
+    bodyHtml = '<div class="inspector-stage"><div class="stage-tabs"><span class="small muted">' +
+      (heroMode === 'trend' ? 'Night flow & gap trend' : 'DMA hydraulic wireframe') + '</span>' +
+      '<div class="seg-tabs" style="margin-top:0">' +
+      '<button type="button" class="seg-tab' + (heroMode === 'trend' ? ' active' : '') + '" data-hero-mode="trend">Trends</button>' +
+      '<button type="button" class="seg-tab' + (heroMode === 'wireframe' ? ' active' : '') + '" data-hero-mode="wireframe">Schematic</button>' +
+      '</div></div>' +
+      (heroMode === 'trend' ?
+        '<canvas id="night-trend" class="chart" role="img" aria-label="Night flow and balance gap"></canvas>' +
+        '<div class="chart-legend"><span class="legend-flow">Night flow · kL/h</span><span class="legend-gap">Balance gap · kL/d</span><span class="legend-generated">Generated day</span></div>' :
+        dmaWireframeSvg(area)) +
+      '</div>' +
+      '<div class="facts-2x2">' +
+      '<div class="fact-cell"><span>Water-balance gap</span><strong>' + number(t.gap) + ' kL/d</strong></div>' +
+      '<div class="fact-cell"><span>Minimum night flow</span><strong>' + number(current?.night_flow_kl_h) + ' kL/h</strong></div>' +
+      '<div class="fact-cell"><span>Report groups</span><strong>' + Object.keys(r.groups).length + ' / ' + r.raw + '</strong></div>' +
+      '<div class="fact-cell"><span>Baseline &amp; SLA</span><strong>' + safe(action?.sla_hours != null ? number(action.sla_hours, 0) + 'h' : '—') +
+      ' · <small class="muted" style="font-weight:500">' + safe(t.baseline_supplied + 's/' + t.baseline_generated + 'g') + '</small></strong></div>' +
+      '</div>' +
+      (current?.quality_overlay ? '<p class="small">' + pill(current.quality_overlay.join(' · '), 'warn') +
+        ' effective ' + safe(utc(current.quality_effective_at)) + '</p>' : '') +
+      chipRow +
+      (action ? '<div class="next"><div class="panel-head"><strong>' + safe(action.title) + '</strong>' +
+        '<button type="button" class="text-button" data-right-pane="dispatch">Open Evidence &amp; Dispatch →</button></div>' +
+        '<p>' + safe(action.reason) + '</p><small>' + safe(action.next_step) + '</small></div>' : '');
   } else {
-    tabContent = (work ? '<div><h4>Open work orders</h4><ul class="list">' + work + '</ul></div>' : '') +
-      (action ? '<div>' + transitionForm(action.id, action.case, action) +
-        '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">' + handoffButton(action.id) +
-        (action.case ? '<button type="button" class="btn quiet" data-view="cases">Open audit timeline</button>' : '') +
-        '</div></div>' : '<p class="small muted">No queued action is open for this DMA in the active snapshot.</p>') +
-      evidenceReferences(area, action);
+    const tabsHtml = [
+      ['signals', 'Signals'],
+      ['diagnostics', 'Diagnostics'],
+      ['reports', 'Reports & BN'],
+      ['workflow', 'Case Action']
+    ].map(([id, label]) => '<button type="button" class="seg-tab' + (inspectorTab === id ? ' active' : '') +
+      '" data-inspector-tab="' + id + '">' + label + '</button>').join('');
+
+    let tabContent = '';
+    if (inspectorTab === 'signals') {
+      tabContent = (action ? '<div class="next"><div class="panel-head"><strong>' + safe(action.title) + '</strong>' +
+        confidencePill(action) + '</div><p>' + safe(action.reason) + '</p><small>' + safe(action.next_step) + '</small></div>' : '') +
+        evidenceSignals(area, action) +
+        '<details><summary>Pressure and service exposure</summary><p class="small">Physical diagnosis · ' +
+        safe(area.physical_confidence) + '</p>' +
+        h.sensors.map(sensor => '<p class="small">' + safe(sensor.sensor_id || 'Unidentified sensor') + ' · ' +
+          safe(sensor.feed_status) + (sensor.observed_at ? ' as of ' + safe(utc(sensor.observed_at)) : '') +
+          (sensor.last_live_at ? ' · last live ' + safe(utc(sensor.last_live_at)) + ' · ' + safe(age(sensor.age_minutes)) + ' ago' : ' · last live unknown') + '</p>').join('') +
+        (h.event ? '<p class="small">' + safe(h.event.event_id) + ' · ' + safe(h.event.severity) + ' · ' +
+          safe(h.event.pressure_kpa) + ' kPa</p>' : '') +
+        '<p class="small">' + safe(area.sites.map(site => site.name).join(' · ') || 'No critical sites listed') + '</p></details>';
+    } else if (inspectorTab === 'diagnostics') {
+      tabContent = '<p class="small muted">Baseline: ' + safe(baseline) + '. Median night flow ' +
+        number(t.flow_baseline, 2) + ' kL/h · median gap ' + number(t.gap_baseline, 2) + ' kL/d.</p>' +
+        diagnosticsSummary(t.diagnostics) +
+        (action ? '<div class="section"><h3>Weighted contributions</h3>' + factors + '</div>' : '') +
+        recentMeasurements(t.series);
+    } else if (inspectorTab === 'reports') {
+      tabContent = '<p class="small">' + safe(r.matcher || 'TF-IDF') + (r.matcher_fallback ? ' · fallback' : '') + ' · ' + r.raw +
+        ' raw · ' + r.explicit_links + ' explicit · ' + (r.reviewed_links?.length || 0) + ' confirmed · ' + r.service_groups + ' service groups</p>' +
+        banglaBrief(area, action) +
+        (r.items.length ? '<details open><summary>Inspect reports and matching evidence</summary>' +
+          (r.possible_duplicates.length && !historical ? '<label style="display:grid;gap:4px;margin-top:6px;font-size:0.75rem">Reviewing analyst<input id="review-actor" maxlength="80" placeholder="Name or operator ID"></label>' : '') +
+          '<h4 class="report-subhead">Report groups</h4><ul class="list">' +
+          Object.entries(r.groups).map(([root, items]) => '<li><code>' + safe(root) + '</code> · ' + items.length +
+            (items.length === 1 ? ' report' : ' reports · ' + safe(items.join(', '))) + '</li>').join('') +
+          '</ul><h4 class="report-subhead">Original reports</h4>' +
+          r.items.map(report => '<div class="rowline"><strong>' + safe(report.text) + '</strong><small>' +
+            safe([report.report_id, report.channel, report.issue, report.location_method,
+              report.duplicate_of && 'duplicate of ' + report.duplicate_of].filter(Boolean).join(' · ')) + '</small></div>').join('') +
+          r.possible_duplicates.map((pair, index) => '<div class="rowline"><p class="small">Possible match · ' +
+            safe(pair.matcher || r.matcher || 'TF-IDF') + ' · similarity ' + number(pair.similarity, 3) + '</p>' +
+            pair.reports.map(id => { const item = r.items.find(x=>x.report_id === id); return item ? '<blockquote>'+safe(item.text)+'<small>'+safe([id,utc(item.ts),item.landmark || area.name,item.channel].join(' · '))+'</small></blockquote>' : ''; }).join('') +
+            (historical ? '' : '<div class="actions">' + ['merge','separate'].map(decision =>
+              '<button type="button" class="btn" data-report-review="' + decision + '" data-pair="' + index +
+              '" data-dma="' + safe(area.dma_id) + '">' + (decision === 'merge' ? 'Confirm repost' : 'Keep separate') +
+              '</button>').join('') + '</div>') + '</div>').join('') + '</details>' : '<p class="small muted">No citizen reports in the 6-hour window.</p>') +
+        evidenceReferences(area, action);
+    } else {
+      tabContent = (work ? '<div><h4>Open work orders</h4><ul class="list">' + work + '</ul></div>' : '') +
+        (action ? '<div>' + transitionForm(action.id, action.case, action) +
+          '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">' + handoffButton(action.id) +
+          (action.case ? '<button type="button" class="btn quiet" data-view="cases">Open cases &amp; lab</button>' : '') +
+          '</div></div>' : '<p class="small muted">No queued action is open for this DMA in the active snapshot.</p>') +
+        evidenceReferences(area, action);
+    }
+
+    bodyHtml = '<div class="panel-head"><span class="small muted">Observed ' + (current ? safe(utc(current.ts)) : 'Unavailable') +
+      '</span><span class="small muted">' + safe(t.baseline_supplied + ' supplied · ' + t.baseline_generated + ' gen') + '</span></div>' +
+      '<div class="seg-tabs" style="margin-top:0" role="tablist" aria-label="Evidence sections">' + tabsHtml + '</div>' +
+      '<div class="inspector-tab-body">' + tabContent + '</div>';
   }
 
-  const tabsCard = '<section class="panel inspector-tabs-panel">' +
-    '<div class="panel-head"><h2>Evidence &amp; dispatch</h2>' +
-    '<span class="small muted">' + (current ? safe(utc(current.ts)) : 'No reading') + '</span></div>' +
-    '<div class="seg-tabs" role="tablist" aria-label="Inspector sections">' + tabsHtml + '</div>' +
-    '<div class="inspector-tab-body">' + tabContent + '</div></section>';
-
-  return heroCard + tabsCard;
+  return headerHtml + '<div class="inspector-scroll">' + bodyHtml + '</div>';
 }
 
 function drawTrend(series) {
@@ -983,51 +997,130 @@ function handoffButton(id) {
   return '<button class="btn primary" type="button" data-review-tool="handoff" data-key="' + safe(id) + '">Bilingual handoff</button>';
 }
 
-function renderCases() {
+function ablationHtml() {
+  if (!cachedAblation) {
+    request('/api/benchmarks/roles').then(data => {
+      cachedAblation = data;
+      if (view === 'cases' && labTab === 'ablation') renderOperationsStudio();
+    }).catch(e => notice(e.message));
+    return '<p class="small muted" style="padding:10px 0">Loading multi-role ablation experiments…</p>';
+  }
+  const keys = Object.keys(cachedAblation);
+  const currentKey = cachedAblation[ablationFixture] ? ablationFixture : keys[0];
+  const run = cachedAblation[currentKey];
+  const switcher = '<div class="seg-tabs" style="margin-top:8px">' + keys.map(k =>
+    '<button type="button" class="seg-tab' + (k === currentKey ? ' active' : '') + '" data-ablation-fixture="' + safe(k) + '">' + safe(k) + '</button>'
+  ).join('') + '</div>';
+  const rows = Object.entries(run.variants).map(([role, r]) =>
+    '<tr><td><strong>' + safe(role) + '</strong></td><td>' + safe(r.rank_changes) +
+    '</td><td class="mono">' + safe((r.top_five || []).join(' → ') || 'None') + '</td></tr>'
+  ).join('');
+  return '<div class="lab-callout"><strong>Why Role Ablation?</strong> Proves each evidence source (Temporal, Pressure, Citizen reports, Impact) and SLA fallback meaningfully shifts priority rankings and isolates degraded telemetry safely.</div>' +
+    switcher + '<p class="small muted" style="margin:7px 0 4px">Baseline full order: <span class="mono">' + safe((run.full || []).join(' → ')) + '</span></p>' +
+    '<div class="table-scroll"><table class="history-table"><thead><tr><th>Withheld Role / Mode</th><th>Moved</th><th>Top 5 Queue Order</th></tr></thead><tbody>' +
+    rows + '</tbody></table></div>';
+}
+
+function benchmarkHtml() {
+  if (!cachedBenchmark) {
+    request('/api/benchmarks/scenario-b').then(data => {
+      cachedBenchmark = data;
+      if (view === 'cases' && labTab === 'benchmark') renderOperationsStudio();
+    }).catch(e => notice(e.message));
+    return '<p class="small muted" style="padding:10px 0">Loading Scenario B masked-link benchmark…</p>';
+  }
+  const rows = Object.entries(cachedBenchmark.summary).map(([k, m]) =>
+    '<tr><th>' + safe(k.toUpperCase()) + '</th><td>' + m.direct_found + '/' + m.direct_total + '</td><td>' +
+    m.transitive_found + '/' + m.transitive_total + '</td><td>' + m.unannotated_candidates + '</td><td>' + m.candidates + '</td></tr>'
+  ).join('');
+  const cross = cachedBenchmark.pairs.find(p => p.pair.includes('RPT-B-0001') && p.pair.includes('RPT-B-0003'));
+  return '<div class="lab-callout"><strong>CPU ONNX v4 vs TF-IDF:</strong> Offline benchmark on 10 burst citizen complaints with explicit links withheld during scoring.</div>' +
+    '<div class="table-scroll"><table class="history-table"><thead><tr><th>Matcher</th><th>Direct</th><th>Transitive</th><th>Unannotated</th><th>Suggested</th></tr></thead><tbody>' +
+    rows + '</tbody></table></div>' +
+    (cross ? '<p class="small" style="margin-top:8px">Bangla–English cross-script pair <code class="mono">' +
+      safe(cross.pair.join(' / ')) + '</code> · TF-IDF <strong>' + number(cross.tfidf, 3) + '</strong> vs ONNX v4 <strong class="accent-text">' +
+      number(cross.onnx, 3) + '</strong></p>' : '');
+}
+
+function renderOperationsStudio() {
   const cases = Object.values(snapshot.cases);
-  const rows = cases.map(incident => '<div class="rowline"><h3>' + safe(incident.title + ' · ' + incident.name) + '</h3>' +
+  const caseRows = cases.map(incident => '<div class="rowline"><h3>' + safe(incident.title + ' · ' + incident.name) + '</h3>' +
     '<p class="small muted" style="margin-bottom:6px">' + safe(incident.work_block || incident.next_step) + '</p>' +
     handoffButton(incident.id) + transitionForm(incident.id, incident,
       snapshot.entries.find(row => row.id === incident.id)) + '</div>').join('');
+  const quickLaunch = !cases.length ? '<div class="case-quick-pills">' +
+    snapshot.entries.slice(0, 3).map(row => '<button type="button" class="btn quiet" data-select="' + safe(row.id) +
+      '">Inspect #' + row.rank + ' · ' + safe(row.name) + '</button>').join('') + '</div>' : '';
+
   const audit = [...snapshot.audit].reverse().filter(event =>
     auditFilter === 'all' || (auditFilter === 'cases' ? caseEvent(event) : !caseEvent(event))).map(timelineEvent).join('');
-  const filters = [['all','All events'],['cases','Case and analyst'],['system','Replays and system']].map(([key, label]) =>
+  const auditFilters = [['all','All events'],['cases','Case and analyst'],['system','Replays and system']].map(([key, label]) =>
     '<button type="button" class="btn quiet" data-audit-filter="' + key + '" aria-pressed="' +
     (auditFilter === key) + '">' + label + '</button>').join('');
-  workspace.innerHTML = '<div class="grid"><section class="panel"><h2>Human-owned cases</h2>' +
-    (rows || '<p class="small muted" style="margin-top:8px">Open an action in the shift queue to record the first case transition.</p>') +
-    '</section><section class="panel"><div class="panel-head"><h2>Audit timeline</h2>' +
+
+  const scenarioTiles = scenarios.map(([id, title, detail]) => {
+    const active = id === 'B+C'
+      ? (snapshot.replays.includes('B') && snapshot.replays.includes('C'))
+      : (id === 'E:closure' ? lastCommand === 'E:closure' : snapshot.replays.includes(id));
+    return '<button type="button" class="scenario-tile' + (active ? ' active' : '') + '" data-command="' + safe(id) + '">' +
+      '<strong>Replay ' + safe(id + ' · ' + title) + '</strong><small>' + safe(detail) + '</small></button>';
+  }).join('');
+
+  const changes = snapshot.changes.slice(0, 10).map(change => '<div class="change"><strong>' +
+    safe(change.name + ' · ' + change.action) + '</strong><p>' + safe(change.before ? 'Rank ' + change.before : 'New action') +
+    ' → ' + safe(change.after ? 'rank ' + change.after : 'removed') + ' · ' + safe(change.reason) + '</p></div>').join('');
+
+  const rejectsTable = snapshot.rejects.length ?
+    '<div class="section"><h3>Rejected input rows (' + snapshot.rejects.length + ')</h3><div class="table-scroll"><table class="history-table">' +
+    '<thead><tr><th>CSV Line</th><th>Validation Error</th><th>Column</th></tr></thead><tbody>' +
+    snapshot.rejects.map(row => '<tr><td class="mono">' + safe(row.row) + '</td><td>' + pill(row.code, 'warn') +
+      '</td><td class="mono">' + safe(row.field) + '</td></tr>').join('') +
+    '</tbody></table></div></div>' : '';
+
+  const ingestTabHtml = '<div class="actions" style="margin-top:8px">' + control('invalid', 'Run invalid ingest', 'primary') + '</div>' +
+    rejectsTable +
+    '<div class="section"><h3>Import CSV observations or reports</h3><form class="form" id="csv-import">' +
+    '<div class="form-fields"><label>Source<select name="source"><option value="dma_metrics">DMA meters</option><option value="citizen_reports">' +
+    'Citizen reports</option><option value="pressure_events">Pressure events</option></select></label>' +
+    '<label>CSV file<input name="file" type="file" accept=".csv,text/csv" required></label></div>' +
+    '<div><button class="btn primary">Validate and import</button></div></form></div>';
+
+  const labBody = labTab === 'ingest' ? ingestTabHtml : (labTab === 'ablation' ? ablationHtml() : benchmarkHtml());
+
+  const leftCol = '<div class="ops-col">' +
+    '<section class="panel"><div class="panel-head"><h2>Human-owned cases</h2>' +
+    pill(cases.length + ' active', cases.length ? 'cyan' : 'neutral') + '</div>' +
+    (caseRows || '<p class="small muted" style="margin-top:8px">Open an action in Shift Priorities to record the first case transition.</p>' + quickLaunch) +
+    '</section>' +
+    '<section class="panel"><div class="panel-head"><h2>Audit timeline &amp; snapshots</h2>' +
     '<a class="btn" href="/api/audit?download=true&amp;snapshot_id=' + encodeURIComponent(snapshot.snapshot_id) +
-    '">Export JSON</a></div><div class="actions audit-filters" aria-label="Filter audit events">' + filters +
+    '">Export JSON</a></div><div class="actions audit-filters" aria-label="Filter audit events">' + auditFilters +
     '</div>' + (audit ? '<ol class="timeline">' + audit + '</ol>' : '<p class="small muted">No matching events in this snapshot.</p>') +
-    '<details><summary>Decision snapshots</summary><div class="queue-list" style="margin-top:8px">' +
+    '<details><summary>Decision snapshots (' + revisionList.length + ')</summary><div class="queue-list" style="margin-top:8px">' +
     revisionList.slice(0,20).map(item => control('snapshot:' + item.snapshot_id, item.snapshot_id +
       (item.snapshot_id === snapshot.snapshot_id ? ' · viewing' : '') + ' · ' + utc(item.published_at), 'quiet')).join('') +
     '</div></details></section></div>';
-}
 
-function renderReplay() {
-  const controls = scenarios.map(([id,title,detail]) => '<li><strong>' + safe(id + ' · ' + title) +
-    '</strong><small>' + safe(detail) + '</small></li>').join('');
-  const changes = snapshot.changes.slice(0, 12).map(change => '<div class="change"><strong>' +
-    safe(change.name + ' · ' + change.action) + '</strong><p>' + safe(change.before ? 'Rank ' + change.before : 'New action') +
-    ' → ' + safe(change.after ? 'rank ' + change.after : 'removed') + ' · ' + safe(change.reason) + '</p></div>').join('');
-  const rejects = snapshot.rejects.map(row => '<li>' + safe('CSV line ' + row.row + ' · ' + row.code + ' · ' + row.field) + '</li>').join('');
-  workspace.innerHTML = '<div class="grid"><section class="panel"><h2>Replay guide</h2><p class="small muted">Applied ' +
-    safe(snapshot.replays.join(' · ') || 'opening shift') + '</p><ul class="scenario-guide">' + controls +
-    '</ul><div class="section actions">' + control('invalid','Run invalid ingest','primary') +
-    '<button type="button" class="btn" data-review-tool="benchmark">Masked-link benchmark</button>' +
-    '<button type="button" class="btn" data-review-tool="roles">Role ablation</button>' +
-    '</div><div class="section"><h3>Component failure</h3><div class="actions">' + control('citizen','Disable report role') +
-    control('matcher','Disable ONNX') + control('ranker','Disable ranker') + control('restore','Restore components','primary') + '</div></div>' +
-    '<div class="section"><h3>Import observations or reports</h3><form class="form" id="csv-import">' +
-    '<label>Source<select name="source"><option value="dma_metrics">DMA meters</option><option value="citizen_reports">' +
-    'Citizen reports</option><option value="pressure_events">Pressure events</option></select></label>' +
-    '<label>CSV file<input name="file" type="file" accept=".csv,text/csv" required></label>' +
-    '<div><button class="btn primary">Validate and import</button></div></form></div></section>' +
-    '<section class="panel"><h2>Latest decision changes</h2>' + (changes || '<p class="small muted" style="margin-top:8px">No ranking changes in this snapshot.</p>') +
-    (rejects ? '<div class="section"><h3>Rejected input rows</h3><ul class="list">' + rejects + '</ul></div>' : '') +
-    '</section></div>';
+  const rightCol = '<div class="ops-col">' +
+    '<section class="panel"><div class="panel-head"><div><h2>Scenario replays &amp; component resilience</h2>' +
+    '<p class="small muted">Applied: ' + safe(snapshot.replays.join(' · ') || 'opening shift') + '</p></div>' +
+    '<button type="button" class="btn quiet" data-review-tool="compare">Compare snapshots</button></div>' +
+    '<div class="scenario-grid">' + scenarioTiles + '</div>' +
+    '<div class="resilience-box"><span class="small muted">Component degradation:</span><div class="actions">' +
+    control('citizen', 'Disable report role') + control('matcher', 'Disable ONNX') +
+    control('ranker', 'Disable ranker') + control('restore', 'Restore components', 'primary') +
+    '</div></div>' +
+    '<div class="section"><h3>Latest decision changes</h3>' +
+    (changes || '<p class="small muted">No ranking changes in this snapshot.</p>') + '</div></section>' +
+    '<section class="panel"><div class="panel-head"><h2>Validation, role ablation &amp; CSV schema lab</h2>' +
+    '<span class="small muted">Inline model diagnostics</span></div>' +
+    '<div class="seg-tabs" role="tablist" aria-label="Lab validation tools">' +
+    '<button type="button" class="seg-tab' + (labTab === 'ingest' ? ' active' : '') + '" data-lab-tab="ingest">CSV Ingest &amp; Schema</button>' +
+    '<button type="button" class="seg-tab' + (labTab === 'ablation' ? ' active' : '') + '" data-lab-tab="ablation">Role Ablation</button>' +
+    '<button type="button" class="seg-tab' + (labTab === 'benchmark' ? ' active' : '') + '" data-lab-tab="benchmark">ONNX Benchmark</button>' +
+    '</div>' + labBody + '</section></div>';
+
+  workspace.innerHTML = '<div class="ops-studio">' + leftCol + rightCol + '</div>';
   if (historical) workspace.querySelectorAll('button,input,select').forEach(ctrl => {ctrl.disabled = true;});
 }
 
@@ -1043,9 +1136,25 @@ document.addEventListener('click', async event => {
     renderQueue();
     return;
   }
+  if (button.dataset.rightPane) {
+    rightPane = button.dataset.rightPane;
+    renderQueue();
+    return;
+  }
   if (button.dataset.inspectorTab) {
     inspectorTab = button.dataset.inspectorTab;
+    rightPane = 'dispatch';
     render();
+    return;
+  }
+  if (button.dataset.labTab) {
+    labTab = button.dataset.labTab;
+    renderOperationsStudio();
+    return;
+  }
+  if (button.dataset.ablationFixture) {
+    ablationFixture = button.dataset.ablationFixture;
+    renderOperationsStudio();
     return;
   }
   if (button.dataset.heroMode) {
@@ -1066,7 +1175,7 @@ document.addEventListener('click', async event => {
     return;
   }
   if (button.dataset.view) {
-    view = button.dataset.view;
+    view = button.dataset.view === 'cases' || button.dataset.view === 'replay' ? 'cases' : 'queue';
     if (view === 'cases') {
       try { revisionList = await request('/api/snapshots'); }
       catch (error) { notice(error.message); }
@@ -1105,7 +1214,7 @@ document.addEventListener('click', async event => {
   }
   if (button.dataset.auditFilter) {
     auditFilter = button.dataset.auditFilter;
-    renderCases();
+    renderOperationsStudio();
     workspace.querySelector('[data-audit-filter][aria-pressed="true"]')?.focus();
     return;
   }
@@ -1136,7 +1245,7 @@ document.addEventListener('click', async event => {
   }
   if (historical) return;
   if (command === 'reset') {selected = null; update('/api/reset', {}, command);}
-  else if (command === 'invalid') update('/api/invalid-ingest', {});
+  else if (command === 'invalid') {labTab = 'ingest'; update('/api/invalid-ingest', {});}
   else if (['citizen','ranker','matcher','restore'].includes(command)) update('/api/outage', {component: command === 'restore' ? null : command});
   else if (scenarios.some(([id]) => id === command)) update('/api/replays',
     {scenarios: command === 'E:closure' ? ['E'] : command.split('+'), closure_only: command === 'E:closure'}, command);
@@ -1199,7 +1308,7 @@ window.addEventListener('resize', () => {
   const {area} = activeSelection(snapshot.entries);
   if (view === 'queue') {
     drawMap(area);
-    if (heroMode === 'trend') drawTrend(area.temporal.series);
+    if (rightPane === 'overview' && heroMode === 'trend') drawTrend(area.temporal.series);
   }
 });
 

@@ -333,26 +333,25 @@ All interface views below were captured directly from the running CPU Docker bui
 
 ![Shift priorities command cockpit with Action queue, Dhaka map HUD, Evidence inspector and Shift Crew Schedule Gantt](waterops/docs/screenshots/01-shift-queue.png)
 
-- **Left icon rail & top command bar:** Slim persistent 3-view navigation (`Shift Priorities`, `Cases & Audit`, `Replay Lab`, plus 1-click modal buttons for `All 8 DMAs`, `Crew Roster`, `Snapshot Diff`, `Role Ablation`, and `Refresh`). Top bar displays breadcrumbs, compact **`Role health`** LED indicators (`Temporal`, `Pressure`, `Reports`, `Impact`, `Ranker` glowing green when healthy and red on outage/fallback), global queue search, live UTC clock, **`Crew capacity`** & **`All 8 DMAs`** popup buttons, and **`Desk online`** / **`Degraded operation`** status pill.
+- **Left icon rail & top command bar:** Slim 2-view navigation (**`Shift Priorities`** and **`Lab & Cases`** plus 1-click modal/refresh triggers for `Crew Roster`, `Snapshot Diff`, and `Refresh`). Top bar displays breadcrumbs, compact single-line **`Role health`** LED indicators (`Temporal`, `Pressure`, `Reports`, `Impact`, `Ranker` glowing green when healthy and red on outage/fallback), global queue search, live UTC clock, **`Crew capacity`** & **`All 8 DMAs`** popup buttons, and **`Desk online`** / **`Degraded operation`** status pill.
 - **Scenario replays strip & 3-column bento cockpit:** Compact `Scenario Replays` ribbon (`A`–`E`, `B+C`, `E:closure`, `Reset demo`) above a locked-height 3-column command workspace:
   - **Left — `Action queue`:** Quick filter tabs (`All`, `Acoustic`, `Callback`, `Review`), dropdown filters, **`Priority Order`** / **`Fallback Order`** badge, and striped hatch priority cards (`#1 · DMA-GUL-014` `85.29`, `#2 · DMA-MDP-007` `61.05`, etc.) plus footer buttons for **`All eight DMA records`** and **`Crew capacity`**.
-  - **Center — Interactive Dhaka DMA map:** Inverted-slate **OpenStreetMap Dhaka** dark vector layer (`/api/map-tiles/...` with offline tactical grid fallback), zoom/reset controls, critical sites (`+`), GeoJSON polygons, glowing selected DMA halo, and a frosted bottom-left telemetry HUD (`Balance Gap`, `Night Flow`, `Pressure`, `SLA / Sites`).
-  - **Right — DMA Inspector (`Evidence & dispatch`):** Dual-mode stage (`Night flow & gap trend` canvas vs **`DMA hydraulic wireframe`** schematic), 2×2 key telemetry grid, factor chips (`Evidence`, `Impact`, `SLA`, `Age`), 1-click **`Handoff`**, and tabbed evidence drawer (**`Signals`**, **`Diagnostics`**, **`Reports & BN`**, **`Case Action`**).
+  - **Center — Interactive Dhaka DMA map:** Inverted neutral dark slate **OpenStreetMap Dhaka** layer (`/api/map-tiles/...` with offline tactical grid fallback), zoom/reset controls, critical sites (`+`), GeoJSON polygons, glowing selected DMA halo, and a frosted bottom-left telemetry HUD (`Balance Gap`, `Night Flow`, `Pressure`, `SLA / Sites`).
+  - **Right — Unified DMA Inspector (`DMA Overview` & `Evidence & Dispatch` tabs):** Merged full-height panel anchored by the DMA header (`DMA-GUL-014 · Mohammadpur Beribadh`, Pressure badge, 1-click **`Handoff`**) and a two-tab top switcher: **`DMA Overview`** (`Night flow & gap trend` canvas vs **`DMA hydraulic wireframe`** schematic, `2×2` key telemetry grid, factor chips, quality overlays, and next action card) and **`Evidence & Dispatch`** (**`Signals`**, **`Diagnostics`**, **`Reports & BN`**, **`Case Action`**).
 - **Bottom full-width `Shift Crew Schedule` Gantt:** Displays every rostered crew (`CREW-N1`–`D3`) across the UTC shift window (`02:00 – 02:00+`) with the live red **`NOW`** cursor line matching the Replay clock and a toggle tab for **`Acoustic Comparison`** (`What changed?` + `Roster modal`).
 
-### 2. DMA hydraulic wireframe, causal diagnostics & acoustic crew comparison
+### 2. Evidence & dispatch diagnostics & acoustic crew comparison
 
-![Evidence inspector showing DMA hydraulic wireframe, OLS/CUSUM/IsolationForest diagnostics and side-by-side Acoustic Crew Comparison](waterops/docs/screenshots/02-evidence-drawer.png)
+![Evidence and dispatch diagnostics tab showing OLS, CUSUM, IsolationForest, weighted meters and side-by-side Acoustic Crew Comparison](waterops/docs/screenshots/02-evidence-drawer.png)
 
-- Switching the Inspector top stage to **`Schematic`** renders the hydraulic flow wireframe (`INFLOW` → `DMA Sector / Gap` → `NIGHT FLOW` + pressure/report summary), alongside **`Diagnostics`** (`OLS` calendar-day slopes, `Upper CUSUM` `9.740 σ`, prior-fit `IsolationForest` `Outlier` `score -0.2486`, weighted `<meter>` bars, and expandable `Measurement history and provenance`).
-- Toggling the bottom dock to **`Acoustic Comparison`** presents Rank 1 (`Mohammadpur Beribadh`, `85.29`, `CREW-N1`) vs Rank 2 (`Mirpur-10 Block A`, `61.05`, `CREW-N1`) side by side.
+- Selecting **`Evidence & Dispatch`** → **`Diagnostics`** presents the full baseline summary (`OLS` calendar-day slopes, `Upper CUSUM` `9.740 σ`, prior-fit `IsolationForest` `Outlier` `score -0.2486`, weighted `<meter>` bars, and expandable `Measurement history and provenance`), while **`Acoustic Comparison`** compares Rank 1 (`Mohammadpur Beribadh`, `85.29`, `CREW-N1`) vs Rank 2 (`Mirpur-10 Block A`, `61.05`, `CREW-N1`) side by side.
 
 ### 3. Combined `B+C` degraded queue & `ONNX v4` report clustering
 
-![Scenario B+C degraded queue with amber stale/offline DMA markers and ONNX v4 citizen report clustering tab](waterops/docs/screenshots/03-scenario-bc-onnx-review.png)
+![Scenario B+C degraded queue with amber stale/offline DMA markers and Evidence and Dispatch Reports & BN tab](waterops/docs/screenshots/03-scenario-bc-onnx-review.png)
 
 - **Queue under stacked `B+C`:** Active scenario buttons highlight in cyan, **`Degraded operation`** activates in amber, Mohammadpur (`DMA-GUL-014`) and Mirpur (`DMA-MDP-007`) switch to **`Low · Review`** (`Pressure stale` / `Pressure offline`, orange map pins) and spawn **`Verify telemetry`**, while Dhanmondi (`DMA-DHN-003`) surfaces **`Service callback`** (`45.06`) on **`Pressure Live`**.
-- **`Reports & BN` inspector tab:** Displays the collapsible Bangla instruction (`বাংলায় সংক্ষিপ্ত নির্দেশনা`), **`ONNX v4`** cluster summary (`10 raw · 4 explicit · 4 service groups`), **`Report groups`**, **`Original reports`**, and candidate repost pairs requiring analyst confirmation (**`Confirm repost`** / **`Keep separate`**).
+- **`Evidence & Dispatch` → `Reports & BN`:** Displays the full Bangla instruction (`বাংলায় সংক্ষিপ্ত নির্দেশনা`), **`ONNX v4`** cluster summary (`10 raw · 4 explicit · 4 service groups`), **`Report groups`**, **`Original reports`**, and candidate repost pairs requiring analyst confirmation (**`Confirm repost`** / **`Keep separate`**).
 
 ### 4. Guardrailed bilingual handoff modal (`#review-dialog`)
 
@@ -364,20 +363,20 @@ All interface views below were captured directly from the running CPU Docker bui
 
 ![Scenario C integrated Dhaka DMA map showing amber stale/offline pins and Stale Estimated overlay timestamp](waterops/docs/screenshots/05-dma-map.png)
 
-- Directly inside **`Shift priorities`**, Scenario `C` turns `Mohammadpur Beribadh` (`DMA-GUL-014`) and `Mirpur-10 Block A` (`DMA-MDP-007`) amber on the interactive Dhaka Mercator canvas (`+`/`−`/`Reset`/`OSM Dark`), while the right-side inspector displays the separate **`Stale · Estimated`** `quality_overlay` effective timestamp (`2025-12-01 18:00 UTC`) below original meter observation times.
+- Directly inside **`Shift priorities`**, Scenario `C` turns `Mohammadpur Beribadh` (`DMA-GUL-014`) and `Mirpur-10 Block A` (`DMA-MDP-007`) amber on the interactive Dhaka Mercator canvas (`+`/`−`/`Reset`/`OSM Dark`), while **`DMA Overview`** displays the separate **`Stale · Estimated`** `quality_overlay` effective timestamp (`2025-12-01 18:00 UTC`).
 
-### 6. Human case workflow, dispatch block & audit timeline
+### 6. Merged Cases, Audit & Role Ablation Studio
 
-![Cases and audit view with work hold banner, transition form and filterable timeline](waterops/docs/screenshots/06-cases-audit.png)
+![Merged Cases, Audit Timeline, Scenario Resilience and inline Role Ablation studio view](waterops/docs/screenshots/06-cases-audit.png)
 
-- **`Human-owned cases`:** Preserves coordinator ownership (`Owner Shift coordinator · recipient CREW-N1`), displays the Scenario C work-block notice (*"Reverify the current evidence before starting this acoustic survey."*), and withholds unsafe **`Start work`** execution while permitting **`Acknowledge`** / **`Escalate`**.
-- **`Audit timeline`:** Filterable (`All events`, `Case and analyst`, `Replays and system`), records `Open -> Assigned`, replay snapshots, expandable **`Evidence at decision time`**, **`Open recorded snapshot`**, **`Decision snapshots`**, and **`Export JSON`**.
+- **`Human-owned cases` & `Audit timeline`:** Preserves coordinator ownership (`Owner Shift coordinator · recipient CREW-N1`), surfaces Scenario C dispatch blocks, transitions cases with optimistic concurrency (`Assign` / `Acknowledge` / `Escalate` / `Close`), filters events (`All events`, `Case and analyst`, `Replays and system`), exports audit JSON, and opens immutable recorded snapshots.
+- **`Scenario replays & component resilience` + inline `Role Ablation`:** Combines interactive scenario simulation cards (`A`–`E`), component failure toggles (`Disable report role`, `Disable ONNX`, `Disable ranker`, `Restore components`), **`Latest decision changes`**, and an inline **`Role Ablation`** table showing how withholding each role or switching to SLA fallback alters queue ordering.
 
-### 7. Scenario replay lab & schema rejection log
+### 7. CSV Schema Rejections & `ONNX` Benchmark Tab
 
-![Scenario replay lab displaying replay guide and six rejected rows from invalid_ingest.csv](waterops/docs/screenshots/07-replay-lab.png)
+![Merged Operations Lab showing six schema-rejected rows from invalid_ingest.csv alongside Cases and Scenario Resilience](waterops/docs/screenshots/07-replay-lab.png)
 
-- Houses scenario guides **`A`–`E`**, **`Run invalid ingest`** (listing all 6 schema-rejected CSV rows in **`Rejected input rows`**), **`Masked-link benchmark`** & **`Role ablation`** modals, **`Component failure`** toggles (`Disable report role`, `Disable ONNX`, `Disable ranker`, `Restore components`), **`Import observations or reports`** CSV uploader, and **`Latest decision changes`**.
+- **`Validation, role ablation & CSV schema lab` (`CSV Ingest & Schema` & `ONNX Benchmark` tabs):** Executes **`Run invalid ingest`** cleanly into a structured table listing all 6 schema-rejected lines (`below_minimum`, `invalid_timestamp`, `unknown_dma`, `invalid_enum`, `invalid_number`, `missing_field`), accepts operator CSV uploads, and provides the inline **`ONNX Benchmark`** evaluation table comparing `ONNX v4` vs `TF-IDF` on cross-script complaints.
 
 ### 8. Blurred-backdrop DMA directory & crew roster modals
 
