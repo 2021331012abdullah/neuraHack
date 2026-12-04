@@ -111,6 +111,6 @@
 Ran after the final edit:
 
 ```text
-python "c:\Users\Abdullah Al Mahmud\Desktop\hack\synthetic_data\validate_citizen_batch.py" "c:\Users\Abdullah Al Mahmud\Desktop\hack\synthetic_data\raw\citizen_reports_batch_02.json"
+python synthetic_data/validate_citizen_batch.py synthetic_data/raw/citizen_reports_batch_02.json
 VALIDATION PASSED: batch=dhaka_nrw_synth_batch_02 clusters=30 messages=240 hard_neg=24 gazetteer=20
 ```

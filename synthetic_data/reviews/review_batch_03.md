@@ -1,7 +1,7 @@
 # Manual Quality Review Log — Batch 3 (`citizen_reports_batch_03.json`)
 
-- **Reviewed file**: [citizen_reports_batch_03.json](file:///c:/Users/Abdullah%20Al%20Mahmud/Desktop/hack/synthetic_data/raw/citizen_reports_batch_03.json)
-- **Authoritative spec**: [prompt.txt](file:///c:/Users/Abdullah%20Al%20Mahmud/Desktop/hack/prompt.txt) + `Data_Pack` (`dma_master.csv`, `landmark_gazetteer.csv`, `critical_sites.csv`)
+- **Reviewed file**: `synthetic_data/raw/citizen_reports_batch_03.json` (exported to [dhaka_nrw_synth_batch_03.json](../dhaka_nrw_synth_batch_03.json))
+- **Authoritative spec**: [prompt.txt](../../prompt.txt) + `Data_Pack` (`dma_master.csv`, `landmark_gazetteer.csv`, `critical_sites.csv`)
 - **Coverage audited line-by-line (lines 1–3939)**:
   - **30 incident clusters** (`B3_JTR002_ULK_01` through `B3_BRD005_BURST_30`)
   - **240 citizen messages** (`SYN-RPT-0481` through `SYN-RPT-0720`)
@@ -144,7 +144,7 @@
 
 ## Validation Result
 
-Ran `python "c:\Users\Abdullah Al Mahmud\Desktop\hack\synthetic_data\validate_citizen_batch.py" "c:\Users\Abdullah Al Mahmud\Desktop\hack\synthetic_data\raw\citizen_reports_batch_03.json"`:
+Ran `python synthetic_data/validate_citizen_batch.py synthetic_data/raw/citizen_reports_batch_03.json`:
 ```
 VALIDATION PASSED: batch=dhaka_nrw_synth_batch_03 clusters=30 messages=240 hard_neg=24 gazetteer=20
 ```

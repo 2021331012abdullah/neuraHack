@@ -1,7 +1,7 @@
 # Manual Quality Review Log — Batch 5 (`citizen_reports_batch_05.json`)
 
-- **Reviewed file**: [citizen_reports_batch_05.json](file:///c:/Users/Abdullah%20Al%20Mahmud/Desktop/hack/synthetic_data/raw/citizen_reports_batch_05.json)
-- **Authoritative spec**: [prompt.txt](file:///c:/Users/Abdullah%20Al%20Mahmud/Desktop/hack/prompt.txt) + `Data_Pack` (`dma_master.csv`, `landmark_gazetteer.csv`, `critical_sites.csv`)
+- **Reviewed file**: `synthetic_data/raw/citizen_reports_batch_05.json` (exported to [dhaka_nrw_synth_batch_05.json](../dhaka_nrw_synth_batch_05.json))
+- **Authoritative spec**: [prompt.txt](../../prompt.txt) + `Data_Pack` (`dma_master.csv`, `landmark_gazetteer.csv`, `critical_sites.csv`)
 - **Coverage audited line-by-line (lines 1–3936 across 6 sequential reads)**:
   - **30 incident clusters** (`B5_GUL014_BURST_01` through `B5_MDP019_VIRAL_30`)
   - **240 citizen messages** (`SYN-RPT-0961` through `SYN-RPT-1200`)
@@ -147,7 +147,7 @@
 
 Ran:
 ```powershell
-python "c:\Users\Abdullah Al Mahmud\Desktop\hack\synthetic_data\validate_citizen_batch.py" "c:\Users\Abdullah Al Mahmud\Desktop\hack\synthetic_data\raw\citizen_reports_batch_05.json"
+python synthetic_data/validate_citizen_batch.py synthetic_data/raw/citizen_reports_batch_05.json
 ```
 Output:
 ```text

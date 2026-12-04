@@ -1,6 +1,6 @@
 # Manual Quality Review Log — Batch 1 (`citizen_reports_batch_01.json`)
 
-- **Reviewed file:** `c:\Users\Abdullah Al Mahmud\Desktop\hack\synthetic_data\raw\citizen_reports_batch_01.json`
+- **Reviewed file:** `synthetic_data/raw/citizen_reports_batch_01.json` (exported to `synthetic_data/dhaka_nrw_synth_batch_01.json`)
 - **Reference spec & authoritative data:** `prompt.txt`, `Data_Pack/samples/dma_master.csv`, `landmark_gazetteer.csv`, `critical_sites.csv`
 - **Coverage read manually:** All 3,974 lines (`1..650`, `651..1300`, `1301..1950`, `1951..2600`, `2601..3250`, `3251..3974`) — **30 clusters, 240 messages, 24 `explicit_hard_negative_pairs`, 20 `gazetteer_alias_expansions`**.
 - **Edits applied manually via `edit_file`:** 56 messages (across 25 clusters), 3 hard negative pairs (`HN-008`, `HN-009`, `HN-024`), and 2 gazetteer entries.
@@ -99,7 +99,7 @@
 
 Command:
 ```
-python "c:\Users\Abdullah Al Mahmud\Desktop\hack\synthetic_data\validate_citizen_batch.py" "c:\Users\Abdullah Al Mahmud\Desktop\hack\synthetic_data\raw\citizen_reports_batch_01.json"
+python synthetic_data/validate_citizen_batch.py synthetic_data/raw/citizen_reports_batch_01.json
 ```
 Result:
 ```
