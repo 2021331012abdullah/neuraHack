@@ -284,16 +284,12 @@ function scheduleDock(entries) {
     '<div class="schedule-toolbar"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">' +
     '<h2>' + (dockTab === 'schedule' ? 'Shift Crew Schedule' : 'Acoustic Crew Comparison') + '</h2>' +
     '<span class="small muted">' + (dockTab === 'schedule' ?
-      'UTC window 02:00 – 02:00+ · ' + (next ? 'Next eligible ' + safe(next.eligible_crews.join(', ')) : 'No acoustic crew free') :
+      'UTC window 02:00 – 02:00+ · ' + (next ? 'Next eligible ' + safe(next.eligible_crews.join(', ')) : 'No eligible acoustic assignment') :
       (next ? 'Next eligible assignment ' + safe(next.name + ' · ' + next.eligible_crews.join(', ')) : 'No acoustic assignment currently eligible')) +
     '</span></div>' +
-    '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
     '<div class="seg-tabs" style="margin-top:0">' +
     '<button type="button" class="seg-tab' + (dockTab === 'schedule' ? ' active' : '') + '" data-dock-tab="schedule">Crew Timeline</button>' +
     '<button type="button" class="seg-tab' + (dockTab === 'compare' ? ' active' : '') + '" data-dock-tab="compare">Acoustic Comparison</button>' +
-    '</div>' +
-    '<button type="button" class="btn quiet" data-review-tool="compare">What changed?</button>' +
-    '<button type="button" class="btn quiet" data-review-tool="crews">Roster modal</button>' +
     '</div></div>' +
     (dockTab === 'schedule' ?
       '<div class="gantt-wrap"><div class="gantt-inner">' +
@@ -349,7 +345,6 @@ function renderQueue() {
       safe(report.review_reason) + '</small></div>').join('') + '</details>' : '') +
     '<div class="queue-footer-actions">' +
     '<button type="button" class="btn quiet" data-review-tool="dmas">All eight DMA records</button>' +
-    '<button type="button" class="btn quiet" data-review-tool="crews">Crew capacity</button>' +
     '</div></section></div>';
 
   const centerCol = '<div class="bento-center"><section class="panel map-stage-panel" aria-label="Interactive Dhaka DMA command map">' +
@@ -449,7 +444,8 @@ function mapStageHtml(area, action) {
     '<div id="map-markers"></div>' +
     '<div class="map-hud-card">' +
     '<div class="map-hud-head"><div class="map-hud-title"><span class="dot ' + hudDot + '"></span><span>' +
-    safe(area.name) + ' · ' + safe(area.dma_id) + '</span></div>' + confidencePill(action || {confidence:'low', review_required:false}) + '</div>' +
+    safe(area.name) + ' <span class="mono muted" style="white-space:nowrap">· ' + safe(area.dma_id) + '</span></span></div>' +
+    confidencePill(action || {confidence:'low', review_required:false}) + '</div>' +
     '<div class="map-hud-grid">' +
     '<div><span>Balance Gap</span><strong>' + number(area.temporal.gap) + ' kL/d</strong></div>' +
     '<div><span>Night Flow</span><strong>' + number(area.temporal.latest?.night_flow_kl_h) + ' kL/h</strong></div>' +
@@ -761,10 +757,12 @@ function evidence(area, action) {
   const baseline = (t.baseline_supplied || 0) + ' supplied · ' + (t.baseline_generated || 0) + ' generated days';
   const work = area.work_orders.map(order => '<li>' + safe(order.wo_id) + ' · ' + safe(order.status) + ' · ' +
     safe(order.assignee_role || 'Unassigned') + '</li>').join('');
-  const factors = action ? Object.entries(action.contributions).map(([key, value]) =>
-    '<div class="factor"><span>' + safe(factorLabels[key]) + '</span><meter class="factor-' + safe(key) +
-    '" min="0" max="40" value="' + value + '" aria-label="' + safe(factorLabels[key]) + ' contribution">' +
-    number(value, 2) + '</meter><strong>' + number(value, 2) + '</strong></div>').join('') : '';
+  const factors = action ? ['evidence', 'impact', 'sla', 'age'].filter(k => action.contributions[k] != null).map(key => {
+    const value = action.contributions[key];
+    return '<div class="factor"><span>' + safe(factorLabels[key]) + '</span><meter class="factor-' + safe(key) +
+      '" min="0" max="40" value="' + value + '" aria-label="' + safe(factorLabels[key]) + ' contribution">' +
+      number(value, 2) + '</meter><strong>' + number(value, 2) + '</strong></div>';
+  }).join('') : '';
 
   const chipRow = action ? '<div class="chip-factors">' +
     '<span class="factor-badge evidence">Evidence ' + number(action.contributions.evidence, 1) + '</span>' +
@@ -1130,9 +1128,10 @@ document.addEventListener('click', async event => {
 
   if (button.dataset.queueTab) {
     const tab = button.dataset.queueTab;
+    const tabTitles = {acoustic:'Acoustic survey', callback:'Service callback'};
     if (tab === 'all') Object.assign(queueFilters, {action:'', actionTitle:'', confidence:''});
     else if (tab === 'review') Object.assign(queueFilters, {action:'', actionTitle:'', confidence:'review'});
-    else Object.assign(queueFilters, {action:tab, actionTitle:tab, confidence:''});
+    else Object.assign(queueFilters, {action:tab, actionTitle:tabTitles[tab] || tab, confidence:''});
     renderQueue();
     return;
   }

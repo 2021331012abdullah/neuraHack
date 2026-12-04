@@ -126,7 +126,7 @@ async function comparisonPanel(target, seq) {
 }
 document.addEventListener('click',async event=>{
   const b=event.target.closest('[data-review-tool]');
-  if(!b) return;
+  if(!b || !snapshot) return;
   const tool=b.dataset.reviewTool, target=snapshot.snapshot_id;
   const seq=showReview({dmas:'All eight DMA records',crews:'Crew capacity & shift roster',handoff:'Bilingual shift handoff',compare:'What changed?',roles:'Role ablation',benchmark:'Scenario B · masked-link benchmark'}[tool]);
   try {
