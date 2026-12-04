@@ -344,7 +344,7 @@ python -m venv .venv
 
 Use Python 3.11 or 3.12 (`waterops/app/templates/index.html`, `waterops/app/static/desk.css`, `waterops/app/static/desk.js`, `waterops/app/static/review.js`). Native state is in `waterops/state/desk.sqlite3`. Set `NEURAHACK_PACK` and `NEURAHACK_DB` to override paths. In Compose, run `docker compose up --build` (defined in `waterops/Dockerfile` and `waterops/compose.yaml`), which binds `${PORT:-8000}` and serves on **`http://127.0.0.1:8000`** by default (set `NEURAHACK_PORT` — for example `NEURAHACK_PORT=8774` — if port `8000` is already in use). The app runs on CPU and needs no API key. [Operator desk](http://127.0.0.1:8000) · [Readiness](http://127.0.0.1:8000/ready) · [API documentation](http://127.0.0.1:8000/docs)
 
-**Deploy to Render ([`render.yaml`](render.yaml)):** Connect this repository as a Render Blueprint (`render.yaml`, Docker runtime with `rootDir: waterops`, dynamic `$PORT`, `/ready` health check, `NEURAHACK_DB=/tmp/desk.sqlite3`, `GEMINI_MODE=off`, and `NEURAHACK_MATCHER=tfidf` for `512 MiB` Free instances — switch to `NEURAHACK_MATCHER=onnx` on `>= 2 GiB` plans with Git LFS), or deploy directly as a Python Web Service (`Root Directory: waterops`, `Build: pip install -r requirements.txt`, `Start: uvicorn app.main:app --host 0.0.0.0 --port $PORT`).
+**Deploy to Render ([`render.yaml`](render.yaml) / root [`Dockerfile`](Dockerfile)):** Connect this repository as a Render Blueprint (`render.yaml`) or directly as a Docker Web Service (`Dockerfile Path: ./Dockerfile` at repo root, dynamic `$PORT`, `/ready` health check). Set `NEURAHACK_MATCHER=tfidf`, `NEURAHACK_DB=/tmp/desk.sqlite3`, `GEMINI_MODE=off`, and `NEURAHACK_OSM_TILES=on` on `512 MiB` Free instances (switch to `NEURAHACK_MATCHER=onnx` on `>= 2 GiB` plans with Git LFS), or deploy directly as a Python Web Service (`Root Directory: waterops`, `Build: pip install -r requirements.txt`, `Start: uvicorn app.main:app --host 0.0.0.0 --port $PORT`).
 
 ### CLI & Operator Tools
 
@@ -417,7 +417,7 @@ On Windows, native Python can also read Windows Credential Manager via `python -
 ## Repository contents
 
 - [`waterops/`](waterops) — Complete FastAPI operator app, ONNX Runtime INT8 embedder, bundled [`Data_Pack.zip`](waterops/data/Data_Pack.zip), SQLite snapshot/audit store, scenario replays (`A`–`E`), UI, tests (`42 passed`), screenshots, and validation/load-test docs ([`waterops/docs/`](waterops/docs)).
-- [`render.yaml`](render.yaml) — Render Web Service Blueprint (`rootDir: waterops`, Docker runtime, `$PORT` binding, `/ready` health check).
+- [`render.yaml`](render.yaml) & root [`Dockerfile`](Dockerfile) — Render Web Service Blueprint and repo-root Docker entry (`$PORT` binding, `/ready` health check; [`waterops/Dockerfile`](waterops/Dockerfile) remains intact for Compose inside `waterops/`).
 - [`onnx_embed_bundle_v4/`](onnx_embed_bundle_v4) — Exported multilingual INT8 ONNX embedding bundle & tokenizer.
 - [`synthetic_data/`](synthetic_data) & [`synth_data.zip`](synth_data.zip) — Multilingual training/evaluation corpus, CoSENT pairs, weather/telemetry generators, and offline LightGBM datasets.
 - [`water_loss_banglish_onnx_pipeline-v4.ipynb`](water_loss_banglish_onnx_pipeline-v4.ipynb) — Final ONNX fine-tuning & INT8 quantization notebook.

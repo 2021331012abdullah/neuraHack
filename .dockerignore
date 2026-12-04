@@ -1,0 +1,8 @@
+*
+!waterops
+waterops/*
+!waterops/requirements.txt
+!waterops/app
+!waterops/data
+**/__pycache__
+**/.pytest_cache
