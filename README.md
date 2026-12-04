@@ -2,6 +2,8 @@
 
 A CPU-only, local decision-support platform for the organizer’s synthetic city water utility (WASA-style Non-Revenue Water and leak prioritization). Open the shift queue to compare the top acoustic investigations side by side, inspect multi-role supporting and conflicting evidence, deduplicate multilingual Bangla/Banglish/English reports with analyst confirmation, enforce telemetry and crew-shift safety holds, and replay all challenge scenarios (`A`–`E` and `B+C`) against immutable, auditable snapshots.
 
+> **Live Demo (Render):** [https://neurahack.onrender.com/](https://neurahack.onrender.com/) ([`/ready`](https://neurahack.onrender.com/ready) · [`/health`](https://neurahack.onrender.com/health) · [`/metrics`](https://neurahack.onrender.com/metrics) · [`/docs`](https://neurahack.onrender.com/docs)) — runs on Render's `512 MiB` Free tier with automatic `TF-IDF` candidate retrieval (allow ~30–50 s cold-start spin-up if idle).
+
 > **Clone note (Git LFS):** The quantized INT8 multilingual ONNX model (`model_int8.onnx`, `113.01 MiB`) is stored with **Git LFS**. Run `git lfs install` and `git lfs pull` before running the app or tests from a fresh clone.
 
 ---
@@ -344,7 +346,7 @@ python -m venv .venv
 
 Use Python 3.11 or 3.12 (`waterops/app/templates/index.html`, `waterops/app/static/desk.css`, `waterops/app/static/desk.js`, `waterops/app/static/review.js`). Native state is in `waterops/state/desk.sqlite3`. Set `NEURAHACK_PACK` and `NEURAHACK_DB` to override paths. In Compose, run `docker compose up --build` (defined in `waterops/Dockerfile` and `waterops/compose.yaml`), which binds `${PORT:-8000}` and serves on **`http://127.0.0.1:8000`** by default (set `NEURAHACK_PORT` — for example `NEURAHACK_PORT=8774` — if port `8000` is already in use). The app runs on CPU and needs no API key. [Operator desk](http://127.0.0.1:8000) · [Readiness](http://127.0.0.1:8000/ready) · [API documentation](http://127.0.0.1:8000/docs)
 
-**Deploy to Render ([`render.yaml`](render.yaml) / root [`Dockerfile`](Dockerfile)):** Connect this repository as a Render Blueprint (`render.yaml`) or directly as a Docker Web Service (`Dockerfile Path: ./Dockerfile` at repo root, dynamic `$PORT`, `/ready` health check). When Render's runtime `RENDER=true` flag is present and `NEURAHACK_MATCHER` is unset, the app automatically selects `TF-IDF` (`~115 MiB` RAM) so `512 MiB` Free/Starter instances do not hit Render's memory limit; set `NEURAHACK_MATCHER=onnx` explicitly on `>= 2 GiB` plans with Git LFS. Alternatively deploy as a Python Web Service (`Root Directory: waterops`, `Build: pip install -r requirements.txt`, `Start: uvicorn app.main:app --host 0.0.0.0 --port $PORT`).
+**Deploy to Render ([`render.yaml`](render.yaml) / root [`Dockerfile`](Dockerfile)) — Live at [https://neurahack.onrender.com/](https://neurahack.onrender.com/):** Connect this repository as a Render Blueprint (`render.yaml`) or directly as a Docker Web Service (`Dockerfile Path: ./Dockerfile` at repo root, dynamic `$PORT`, `/ready` health check). When Render's runtime `RENDER=true` flag is present and `NEURAHACK_MATCHER` is unset, the app automatically selects `TF-IDF` (`~115 MiB` RAM) so `512 MiB` Free/Starter instances do not hit Render's memory limit; set `NEURAHACK_MATCHER=onnx` explicitly on `>= 2 GiB` plans with Git LFS. Alternatively deploy as a Python Web Service (`Root Directory: waterops`, `Build: pip install -r requirements.txt`, `Start: uvicorn app.main:app --host 0.0.0.0 --port $PORT`).
 
 ### CLI & Operator Tools
 
