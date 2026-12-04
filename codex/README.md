@@ -11,7 +11,45 @@ A CPU-only, local decision-support platform for the organizer’s synthetic city
 | **Data ingest and scenarios · 15** | Trigger **Run invalid ingest**, check `origin` provenance in the drawer, and run **Replay B+C → What changed?** | [Schema & backcast](app/data.py) · [Snapshot comparison](app/comparison.py) · [Scenario evidence](docs/VALIDATION.md) |
 | **Resilience and safe behavior · 15** | Replay **C** to see stale/offline crew holds, review report matches, and toggle **Disable ranker / ONNX** | [Fallback matcher](app/matcher.py) · [Bilingual handoff](app/handoff.py) · [Resilience guide](docs/FALSE_POSITIVES.md) |
 | **Deployment, observability and load test · 15** | Start with Compose, inspect `/health`, `/ready`, and `/metrics`, and review the 10/25/50-VU k6 trials | [Compose & service](compose.yaml) · [API & health](app/main.py) · [Load & restart report](docs/LOAD_TEST.md) |
-| **Documentation and problem understanding · 10** | Review the architecture diagram, 28-day backcast scale assumption, and false-positive boundaries | [Architecture & provenance](docs/VALIDATION.md#architecture-and-provenance) · [False positives](docs/FALSE_POSITIVES.md) · [Blind worksheet](docs/REPORT_REVIEW.md) |
+| **Documentation and problem understanding · 10** | Review the architecture flowchart, 28-day backcast scale assumption, UI tour, and false-positive boundaries | [Architecture & provenance](docs/VALIDATION.md#architecture-and-provenance) · [False positives](docs/FALSE_POSITIVES.md) · [Blind worksheet](docs/REPORT_REVIEW.md) |
+
+---
+
+## Compute, LLM guardrail, and composable fusion strategy
+
+### Three-layer compute & LLM separation
+
+Putting GPU runtime dependencies or synchronous LLM calls on the hot queue path creates deployment fragility, load-test timeouts, and unverified numbers. The platform splits responsibilities strictly across three layers:
+
+```mermaid
+flowchart LR
+  L1["1. Offline GPU Forge\n(water_loss_banglish_onnx_pipeline-v4.ipynb)\nTrain Bangla-Banglish E5 (CoSENTLoss)\nExport model_int8.onnx | Eval LightGBM offline"] --> L2["2. 100% CPU Docker Runtime\n(codex/ — docker compose up --build)\nFastAPI + SQLite WAL + ONNX INT8 / TF-IDF\nDeterministic Policy 1.0.2 + Prometheus / k6"]
+  L2 --> L3["3. Optional On-Demand Handoff\n(app/handoff.py + app/llm.py)\nGEMINI_MODE race/single/off (10s deadline)\nReceives 5 discrete flags -> Returns {style, order} only"]
+  L3 -- "Validates strictly or falls back" --> L2
+```
+
+- **Offline Build-Time Forge (`water_loss_banglish_onnx_pipeline-v4.ipynb`):** Fine-tunes `kazalbrur/bangla-embed-e5-small-banglish` with `CoSENTLoss` on GPU, validates zero train/Scenario-B leakage, quantizes to CPU `model_int8.onnx` (`qint8`), and separately benchmarks LightGBM offline (`04_lightgbm_experiment.patch`, intentionally kept out of production). Docker never requires CUDA or GPU drivers.
+- **100% CPU Runtime (`codex/`):** One `docker compose up --build` starts FastAPI, SQLite WAL (`SNAPSHOT_FORMAT = 8`), CPU ONNX Runtime INT8 (with zero-dependency character 3–5-gram `TF-IDF` fallback), causal statistical diagnostics (`OLS` / `CUSUM` / prior-fit `IsolationForest`), deterministic Policy `1.0.2`, Prometheus `/metrics`, and `k6` verification. Zero API keys are needed to boot or operate.
+- **Architectural Bilingual Guardrail (`app/handoff.py`, `app/llm.py`):** External Gemini calls only run on demand (`POST /api/handoff/{key}?snapshot_id=...`) with a `10` second default deadline (`GEMINI_TIMEOUT_SECONDS`, `1–30 s`). Instead of letting an LLM generate free prose and filtering numbers afterward, **Gemini never sees citizen complaint text, actor names, or numeric readings** — it sees only 5 coarse metadata tags (`action`, `case_status`, `review_required`, `pressure`, integer `reports`) and selects two allowlisted layout enums (`style`: `shift` | `brief`; `order`: `readings_first` | `reports_first`) validated via `additionalProperties: false` and Python set equality. Every English/Bangla number, `Human review required` notice, dispatch hold, clickable `[n]` evidence reference, and non-punitive sentence is rendered locally from the frozen snapshot, falling back cleanly to the local template whenever `GEMINI_MODE=off`, credentials are missing, or a timeout/mismatch occurs.
+
+### Composable Role Fusion (`Policy 1.0.2`) & Why `B+C` Stacks Safely
+
+Instead of brittle scenario switches (`if B / elif C`), independent evidence predicates evaluate per DMA and compose orthogonally:
+
+```mermaid
+flowchart TD
+  R["Independent Role Outputs per DMA"] --> SA["Scenario A · Billing Check\nbilling_batch or gap < 0\n-> Meter audit (85 / 50 review)"]
+  R --> SD["Scenario D · Heat vs Persistent Leak\ndemand_growth (>=5% flow+gap small)\n+ persistent 2d + Upper CUSUM evidence"]
+  R --> SB["Scenario B · Report Flood Gate\n10 raw -> 6 groups (ONNX / TF-IDF)\nservice_groups >= 3 & flat\n-> callback (75), review_required=True"]
+  R --> SC["Scenario C · Per-DMA Freshness Gate\nstale/offline/overlay keeps raw ts\ncancels pressure boost, spawns telemetry (80)"]
+  SA & SD & SB & SC --> POL["Policy 1.0.2 Score = 0.40*E + 0.25*I + 0.20*SLA + 0.15*Age\nDegraded / Review Gate -> acoustic eligible_crews=[] & HTTP 409 on act"]
+```
+
+- **Scenario A (Billing Spike):** `billing_batch` or `inflow_kl - metered_consumption_kl < 0` generates `Meter and billing review` (`85`/`50` pts) instead of misrouting crews to physical leaks.
+- **Scenario B (Anti-Viral Report Deduplication):** Exact gazetteer + GeoJSON matching routes ambiguous locations to `unresolved_reports`, Union-Find (`duplicate_of`) + analyst approvals + CPU `ONNX v4` (`0.713`, `TF-IDF` `0.70` fallback) compress burst spam (`10 raw -> 6 groups`, up to 80 review pairs for **`Confirm repost` / `Keep separate`**), and `>= 3` service groups alongside flat meter baselines trigger verification-first **`Service callback`** (`75` pts, `review_required=True`).
+- **Scenario C (Per-DMA Freshness):** Preserves original midnight meter timestamps while recording `quality_effective_at` separately for `quality_overlay`, downgrades only affected DMAs (`DMA-GUL-014` stale `3h 28m`, `DMA-MDP-007` offline `7h 55m`) while keeping `DMA-DHN-003` (`live`), cancels pressure corroboration bonuses, and opens **`Verify telemetry`** (`80` pts).
+- **Scenario D (Combined Stress):** `demand_growth` (`>= 5%` consumption & inflow rise with small night-flow change) surfaces `Monitor demand` (`45` pts) alongside sustained `persistent` acoustic loss (`+10` pts) and evidence-only `Upper CUSUM` (`67.12 σ` on Mirpur D).
+- **Composable `B+C` Execution:** Replaying `B` and `C` together in any order applies Dhanmondi's flood-callback gate and Gulshan/Mirpur's sensor holds simultaneously without mutually exclusive branches; any `review_required=True` acoustic action strips `eligible_crews = []` and raises **`HTTP 409 Conflict`** via `start_work_block` if an acknowledged survey attempts to start work.
 
 ---
 
@@ -271,6 +309,65 @@ Click **Bilingual handoff** in the drawer or on a saved case (`app/handoff.py`, 
 | `GEMINI_TIMEOUT_SECONDS` | Overall response deadline, default `10` seconds. |
 
 On Windows, native Python can also read Windows Credential Manager via `python -m keyring set NeuraHack-WaterOps gemini-keys`. Docker uses its process environment (`compose.yaml`). Start a local-only Compose deployment with `docker compose up --build -d --wait`. Set `NEURAHACK_PORT` to override port `8000`.
+
+## UI screenshots and element-by-element walkthrough
+
+All interface views below were captured directly from the running CPU Docker build (`neurahack-waterops:desk-v4.1`, `app/templates/index.html`, `app/static/desk.css`, `app/static/desk.js`, `app/static/review.js`):
+
+### 1. Shift queue & opening acoustic comparison
+
+![Shift priorities queue and side-by-side acoustic comparison](docs/screenshots/01-shift-queue.png)
+
+- **Top masthead:** Brand mark, four navigation tabs (**`Shift queue`**, **`DMA map`**, **`Cases & audit`**, **`Replay lab`**), and right-side live health indicator (**`Desk online`** when feeds are nominal, switching automatically to **`Degraded operation`** on stale/offline feeds or role outage, and **`Historical snapshot`** when viewing an immutable past snapshot).
+- **Operational KPI strip (`#overview`):** **`Replay clock`** (`Asia/Dhaka` + `UTC` cutoff), **`Ingest status`** (`Healthy` / `Degraded` + working roles count), **`Acoustic crews available`** (count and crew ID `CREW-N1`), and **`Ranked actions`** (total actions + count requiring human review).
+- **Scenario replays toolbar (`#replay-toolbar`):** One-click buttons for Scenarios **`A`**–**`E`**, **`B+C`**, **`E:closure`**, and **`Reset demo`**.
+- **`Acoustic crew comparison`:** Compares the top two `Acoustic survey` candidates side by side — showing Rank, **`Medium` / `Low · Review`** pill, priority score (`85.29` GUL vs `61.05` MDP), `Balance gap`, `Night flow`, critical sites + SLA remaining, all four weighted contributions (`Evidence`, `Impact`, `SLA`, `Age`), eligible crew ID (`CREW-N1`), **`Inspect`**, and **`What changed?`** (opens snapshot-vs-snapshot field diff).
+- **`Action queue`:** Multi-filter controls (`Search queue`, `Action type`, `Confidence or review`), **`Priority Order`** / **`Fallback Order`** badge, and expandable **`All eight DMA records`** + **`Reports awaiting location review`**.
+
+### 2. Evidence drawer, causal diagnostics, Bangla brief & citations
+
+![Evidence drawer with trend chart, causal OLS/CUSUM/IsolationForest diagnostics, Bangla brief and citations](docs/screenshots/02-evidence-drawer.png)
+
+- **Decision header & KPI cards:** Selected DMA, pressure badge (`Pressure Unknown` / `Live` / `Stale` / `Offline`), action summary (`Acoustic survey` / `Verify telemetry`), confidence pill, `Water-balance gap`, `Minimum night flow`, `Report groups`, and observation timestamp/quality flags.
+- **`Supporting signals` vs `Conflicts and uncertainty`:** Twin signal cards surfacing both corroborating signals (`+3.2 kL/h` night flow, `+36.9 kL/d` gap, persistence, active pressure event, 2 water-service groups) and caveats (unknown sensor feed, synthetic backcast dominance).
+- **`Measurement trends` & `Statistical diagnostics (evidence only)`:** Dual-axis canvas plot (`Night flow · kL/h` teal vs `Balance gap · kL/d` blue, with shaded `Generated day` backcast window and dots on supplied readings), collapsible **`OLS`** calendar-day slopes, **`Upper CUSUM`** (`9.740 σ`), and prior-fit **`IsolationForest`** (`Outlier`, `score -0.2486`) with baseline sample counts.
+- **`Ranking contributions` & `Reports and work orders`:** Factor bars up to `40.00`, matcher status (`ONNX v4`), **`Inspect reports and matching evidence`**, collapsible Bangla summary **`বাংলায় সংক্ষিপ্ত নির্দেশনা`**, **`Bilingual handoff`** button, work order status (`WO-8831`), expandable snapshot **`Evidence references · 7`**, and the **`Case action`** human transition form.
+
+### 3. Combined `B+C` degraded queue & `ONNX v4` report clustering
+
+![Scenario B+C degraded queue, crew capacity roster and ONNX v4 citizen report groups](docs/screenshots/03-scenario-bc-onnx-review.png)
+
+- **Queue under stacked `B+C`:** Mohammadpur (`DMA-GUL-014`) and Mirpur (`DMA-MDP-007`) switch to **`Low · Review`** (`Pressure stale` / `Pressure offline`) and spawn **`Verify telemetry`** (`77.29` / `61.05`), while Dhanmondi Rd 27 West surfaces **`Service callback`** (`Medium · Review`, `45.06`) on **`Pressure live`** + flat night flow (`12.4 kL/h`).
+- **`Crew capacity` & `Role health`:** Shows `Night Acoustic Crew 1` (`CREW-N1`, `1/2 jobs booked`, `Assigned`, `Active case DMA-GUL-014:acoustic`) alongside per-role health pills.
+- **Report inspection drawer:** Lists resolved **`Report groups`** (`RPT-B-0001 · 5 reports ...`, compressing `10 raw` complaints into deduplicated clusters), **`Original reports`**, and **`ONNX v4`** candidate duplicate blocks requiring analyst ID + **`Confirm repost`** / **`Keep separate`**.
+
+### 4. Guardrailed bilingual handoff modal (`#review-dialog`)
+
+![Bilingual shift handoff dialog with English and Bangla panels, Human Review Required pill and evidence citations](docs/screenshots/04-bilingual-handoff-modal.png)
+
+- Renders frozen-snapshot **`Shift handoff`** (English) and **`পালা হস্তান্তর`** (Bangla) side by side with the **`Human Review Required`** warning pill and synchronized hold wording (*"মাঠের কাজ স্থগিত। সমন্বয়কারী সেন্সরের তথ্য ও ক্রুর প্রাপ্যতা যাচাই করবেন।"*).
+- Every metric and sensor statement links via clickable **`[1]`**, **`[3] [4]`**, **`[5] [6]`** anchors directly to expandable **`Evidence at handoff`** accordions (`Meter observation`, `Metric quality update`, `Pressure event`, `Pressure feed status`, `Citizen report group`, `Work order`, `Critical site`) and footer attribution (`Local template (LLM not used)` or `Gemini validated layout · <model>`).
+
+### 5. Offline DMA map & Scenario `C` overlay timestamps
+
+![Offline DMA map with supplied polygons, stale orange centroid pins and quality overlay evidence](docs/screenshots/05-dma-map.png)
+
+- Draws two GeoJSON boundary polygons (`Supplied boundary`), all eight DMA centroid buttons (`●`, highlighted amber for **`Pressure Stale`** / **`Pressure Offline`**), critical sites (`✛`), selectable DMA list, and right-side drawer showing the separate **`Stale · Estimated`** `quality_overlay` effective timestamp (`2025-12-01 18:00 UTC`) below the original meter observation timestamp (`00:00 UTC`).
+
+### 6. Human case workflow, dispatch block & audit timeline
+
+![Cases and audit view with work hold banner, transition form and filterable timeline](docs/screenshots/06-cases-audit.png)
+
+- **`Human-owned cases`:** Preserves coordinator ownership (`Shift coordinator · recipient CREW-N1`), displays the Scenario C work-block notice (*"Reverify the current evidence before starting this acoustic survey."*), and hides unsafe **`Start work`** execution while still allowing safe **`Acknowledge`** / **`Escalate`**.
+- **`Audit timeline`:** Filterable (`All events`, `Case and analyst`, `Replays and system`), shows state transitions (`Open -> Assigned`), expandable **`Evidence at decision time`**, **`Open recorded snapshot`** (switches desk to read-only historical view), **`Decision snapshots`**, and **`Export JSON`**.
+
+### 7. Scenario replay lab & schema rejection log
+
+![Scenario replay lab displaying replay guide and six rejected rows from invalid_ingest.csv](docs/screenshots/07-replay-lab.png)
+
+- Houses scenario guides **`A`–`E`**, **`Run invalid ingest`** (here showing all 6 schema-rejected lines with exact line number, error code `below_minimum` / `invalid_timestamp` / `unknown_dma` / `invalid_enum` / `invalid_number` / `missing_field`, and failing column in **`Rejected input rows`**), **`Masked-link benchmark`** & **`Role ablation`** modals, **`Component failure`** toggles (`Disable report role`, `Disable ONNX`, `Disable ranker`, `Restore components`), **`Import observations or reports`** CSV uploader, and **`Latest decision changes`**.
+
+---
 
 ## Validation, limits, and decision boundaries
 
