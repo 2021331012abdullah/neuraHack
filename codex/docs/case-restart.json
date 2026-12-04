@@ -1,0 +1,9 @@
+{
+  "before": "86e65d0e03-0",
+  "assignment": "86e65d0e03-1",
+  "after_restart": "86e65d0e03-2",
+  "owner": "demo-coordinator",
+  "crew": "CREW-N1",
+  "work_block": "Reverify the current evidence before starting this acoustic survey.",
+  "audit_events": 3
+}

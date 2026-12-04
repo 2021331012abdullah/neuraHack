@@ -1,0 +1,8109 @@
+[
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-02T00:00:00Z",
+    "metered_consumption_kl": 386.35,
+    "night_flow_kl_h": 8.58,
+    "inflow_kl": 407.2,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-03T00:00:00Z",
+    "metered_consumption_kl": 389.72,
+    "night_flow_kl_h": 8.35,
+    "inflow_kl": 412.92,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-04T00:00:00Z",
+    "metered_consumption_kl": 389.49,
+    "night_flow_kl_h": 8.48,
+    "inflow_kl": 412.36,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-05T00:00:00Z",
+    "metered_consumption_kl": 346.59,
+    "night_flow_kl_h": 8.26,
+    "inflow_kl": 369.2,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-06T00:00:00Z",
+    "metered_consumption_kl": 389.6,
+    "night_flow_kl_h": 8.38,
+    "inflow_kl": 410.52,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-07T00:00:00Z",
+    "metered_consumption_kl": 378.66,
+    "night_flow_kl_h": 8.42,
+    "inflow_kl": 400.61,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-08T00:00:00Z",
+    "metered_consumption_kl": 371.16,
+    "night_flow_kl_h": 8.27,
+    "inflow_kl": 392.38,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-09T00:00:00Z",
+    "metered_consumption_kl": 373.32,
+    "night_flow_kl_h": 8.56,
+    "inflow_kl": 394.98,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-10T00:00:00Z",
+    "metered_consumption_kl": 375.32,
+    "night_flow_kl_h": 8.67,
+    "inflow_kl": 397.72,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-11T00:00:00Z",
+    "metered_consumption_kl": 380.96,
+    "night_flow_kl_h": 8.34,
+    "inflow_kl": 403.35,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-12T00:00:00Z",
+    "metered_consumption_kl": 324.79,
+    "night_flow_kl_h": 7.97,
+    "inflow_kl": 348.05,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-13T00:00:00Z",
+    "metered_consumption_kl": 403.17,
+    "night_flow_kl_h": 8.55,
+    "inflow_kl": 425.97,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-14T00:00:00Z",
+    "metered_consumption_kl": 401.21,
+    "night_flow_kl_h": 8.48,
+    "inflow_kl": 422.54,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-15T00:00:00Z",
+    "metered_consumption_kl": 395.9,
+    "night_flow_kl_h": 8.66,
+    "inflow_kl": 417.14,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-16T00:00:00Z",
+    "metered_consumption_kl": 386.21,
+    "night_flow_kl_h": 8.69,
+    "inflow_kl": 409.69,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-17T00:00:00Z",
+    "metered_consumption_kl": 389.58,
+    "night_flow_kl_h": 8.62,
+    "inflow_kl": 410.86,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-18T00:00:00Z",
+    "metered_consumption_kl": 383.25,
+    "night_flow_kl_h": 8.38,
+    "inflow_kl": 403.48,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-19T00:00:00Z",
+    "metered_consumption_kl": 336.31,
+    "night_flow_kl_h": 8.23,
+    "inflow_kl": 357.99,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-20T00:00:00Z",
+    "metered_consumption_kl": 385.68,
+    "night_flow_kl_h": 8.66,
+    "inflow_kl": 406.37,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-21T00:00:00Z",
+    "metered_consumption_kl": 379.79,
+    "night_flow_kl_h": 8.4,
+    "inflow_kl": 402.22,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-22T00:00:00Z",
+    "metered_consumption_kl": 379.28,
+    "night_flow_kl_h": 8.47,
+    "inflow_kl": 401.71,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-23T00:00:00Z",
+    "metered_consumption_kl": 376.33,
+    "night_flow_kl_h": 8.38,
+    "inflow_kl": 398.46,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-24T00:00:00Z",
+    "metered_consumption_kl": 381.76,
+    "night_flow_kl_h": 8.36,
+    "inflow_kl": 404.03,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-25T00:00:00Z",
+    "metered_consumption_kl": 385.29,
+    "night_flow_kl_h": 8.3,
+    "inflow_kl": 407.69,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-26T00:00:00Z",
+    "metered_consumption_kl": 347.36,
+    "night_flow_kl_h": 8.08,
+    "inflow_kl": 368.2,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-27T00:00:00Z",
+    "metered_consumption_kl": 400.68,
+    "night_flow_kl_h": 8.64,
+    "inflow_kl": 422.2,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-28T00:00:00Z",
+    "metered_consumption_kl": 392.12,
+    "night_flow_kl_h": 8.73,
+    "inflow_kl": 414.22,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-29T00:00:00Z",
+    "metered_consumption_kl": 388.72,
+    "night_flow_kl_h": 8.33,
+    "inflow_kl": 409.86,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-09-30T00:00:00Z",
+    "metered_consumption_kl": 376.27,
+    "night_flow_kl_h": 8.35,
+    "inflow_kl": 398.59,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-01T00:00:00Z",
+    "metered_consumption_kl": 383.96,
+    "night_flow_kl_h": 8.62,
+    "inflow_kl": 406.94,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-02T00:00:00Z",
+    "metered_consumption_kl": 381.9,
+    "night_flow_kl_h": 8.42,
+    "inflow_kl": 403.04,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-03T00:00:00Z",
+    "metered_consumption_kl": 336.41,
+    "night_flow_kl_h": 8.0,
+    "inflow_kl": 357.75,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-04T00:00:00Z",
+    "metered_consumption_kl": 381.38,
+    "night_flow_kl_h": 8.44,
+    "inflow_kl": 404.88,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-05T00:00:00Z",
+    "metered_consumption_kl": 373.73,
+    "night_flow_kl_h": 8.48,
+    "inflow_kl": 395.56,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-06T00:00:00Z",
+    "metered_consumption_kl": 374.63,
+    "night_flow_kl_h": 8.64,
+    "inflow_kl": 397.24,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-07T00:00:00Z",
+    "metered_consumption_kl": 374.25,
+    "night_flow_kl_h": 8.49,
+    "inflow_kl": 395.79,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-08T00:00:00Z",
+    "metered_consumption_kl": 385.27,
+    "night_flow_kl_h": 8.48,
+    "inflow_kl": 407.6,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-09T00:00:00Z",
+    "metered_consumption_kl": 380.98,
+    "night_flow_kl_h": 8.72,
+    "inflow_kl": 403.55,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-10T00:00:00Z",
+    "metered_consumption_kl": 349.37,
+    "night_flow_kl_h": 8.06,
+    "inflow_kl": 371.43,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-11T00:00:00Z",
+    "metered_consumption_kl": 387.34,
+    "night_flow_kl_h": 8.49,
+    "inflow_kl": 408.82,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-12T00:00:00Z",
+    "metered_consumption_kl": 397.08,
+    "night_flow_kl_h": 8.22,
+    "inflow_kl": 419.21,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-13T00:00:00Z",
+    "metered_consumption_kl": 383.92,
+    "night_flow_kl_h": 8.33,
+    "inflow_kl": 405.91,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-14T00:00:00Z",
+    "metered_consumption_kl": 380.14,
+    "night_flow_kl_h": 8.39,
+    "inflow_kl": 402.22,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-15T00:00:00Z",
+    "metered_consumption_kl": 375.62,
+    "night_flow_kl_h": 8.62,
+    "inflow_kl": 398.11,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-16T00:00:00Z",
+    "metered_consumption_kl": 375.82,
+    "night_flow_kl_h": 8.56,
+    "inflow_kl": 397.19,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-17T00:00:00Z",
+    "metered_consumption_kl": 326.78,
+    "night_flow_kl_h": 8.33,
+    "inflow_kl": 349.17,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-18T00:00:00Z",
+    "metered_consumption_kl": 373.65,
+    "night_flow_kl_h": 8.56,
+    "inflow_kl": 395.91,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-19T00:00:00Z",
+    "metered_consumption_kl": 372.3,
+    "night_flow_kl_h": 8.39,
+    "inflow_kl": 394.58,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-20T00:00:00Z",
+    "metered_consumption_kl": 371.81,
+    "night_flow_kl_h": 8.48,
+    "inflow_kl": 394.3,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-21T00:00:00Z",
+    "metered_consumption_kl": 375.17,
+    "night_flow_kl_h": 8.53,
+    "inflow_kl": 397.7,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-22T00:00:00Z",
+    "metered_consumption_kl": 379.74,
+    "night_flow_kl_h": 8.5,
+    "inflow_kl": 401.79,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-23T00:00:00Z",
+    "metered_consumption_kl": 389.62,
+    "night_flow_kl_h": 8.51,
+    "inflow_kl": 411.37,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-24T00:00:00Z",
+    "metered_consumption_kl": 346.14,
+    "night_flow_kl_h": 8.2,
+    "inflow_kl": 367.44,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-25T00:00:00Z",
+    "metered_consumption_kl": 380.79,
+    "night_flow_kl_h": 8.66,
+    "inflow_kl": 402.95,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-26T00:00:00Z",
+    "metered_consumption_kl": 389.77,
+    "night_flow_kl_h": 8.35,
+    "inflow_kl": 411.76,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-27T00:00:00Z",
+    "metered_consumption_kl": 387.48,
+    "night_flow_kl_h": 8.47,
+    "inflow_kl": 409.58,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-28T00:00:00Z",
+    "metered_consumption_kl": 376.67,
+    "night_flow_kl_h": 8.48,
+    "inflow_kl": 399.63,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-29T00:00:00Z",
+    "metered_consumption_kl": 365.89,
+    "night_flow_kl_h": 8.69,
+    "inflow_kl": 387.24,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-30T00:00:00Z",
+    "metered_consumption_kl": 373.32,
+    "night_flow_kl_h": 8.79,
+    "inflow_kl": 396.1,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-10-31T00:00:00Z",
+    "metered_consumption_kl": 317.36,
+    "night_flow_kl_h": 8.14,
+    "inflow_kl": 338.61,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-01T00:00:00Z",
+    "metered_consumption_kl": 368.05,
+    "night_flow_kl_h": 8.5,
+    "inflow_kl": 389.21,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-02T00:00:00Z",
+    "metered_consumption_kl": 375.79,
+    "night_flow_kl_h": 8.5,
+    "inflow_kl": 396.89,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-03T00:00:00Z",
+    "metered_consumption_kl": 384.76,
+    "night_flow_kl_h": 8.71,
+    "inflow_kl": 407.27,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-04T00:00:00Z",
+    "metered_consumption_kl": 377.77,
+    "night_flow_kl_h": 8.35,
+    "inflow_kl": 399.03,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-05T00:00:00Z",
+    "metered_consumption_kl": 375.67,
+    "night_flow_kl_h": 8.76,
+    "inflow_kl": 398.96,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-06T00:00:00Z",
+    "metered_consumption_kl": 385.07,
+    "night_flow_kl_h": 8.46,
+    "inflow_kl": 406.8,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-07T00:00:00Z",
+    "metered_consumption_kl": 330.78,
+    "night_flow_kl_h": 8.35,
+    "inflow_kl": 352.76,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-08T00:00:00Z",
+    "metered_consumption_kl": 388.95,
+    "night_flow_kl_h": 8.39,
+    "inflow_kl": 412.14,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-09T00:00:00Z",
+    "metered_consumption_kl": 377.09,
+    "night_flow_kl_h": 8.34,
+    "inflow_kl": 399.02,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-10T00:00:00Z",
+    "metered_consumption_kl": 369.07,
+    "night_flow_kl_h": 8.5,
+    "inflow_kl": 390.67,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-11T00:00:00Z",
+    "metered_consumption_kl": 353.28,
+    "night_flow_kl_h": 8.64,
+    "inflow_kl": 375.48,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-12T00:00:00Z",
+    "metered_consumption_kl": 362.84,
+    "night_flow_kl_h": 8.42,
+    "inflow_kl": 384.98,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-13T00:00:00Z",
+    "metered_consumption_kl": 367.65,
+    "night_flow_kl_h": 8.46,
+    "inflow_kl": 389.05,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-14T00:00:00Z",
+    "metered_consumption_kl": 325.49,
+    "night_flow_kl_h": 8.21,
+    "inflow_kl": 347.43,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-15T00:00:00Z",
+    "metered_consumption_kl": 373.55,
+    "night_flow_kl_h": 8.23,
+    "inflow_kl": 395.19,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-16T00:00:00Z",
+    "metered_consumption_kl": 378.0,
+    "night_flow_kl_h": 8.39,
+    "inflow_kl": 399.01,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-17T00:00:00Z",
+    "metered_consumption_kl": 385.34,
+    "night_flow_kl_h": 8.22,
+    "inflow_kl": 406.63,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-18T00:00:00Z",
+    "metered_consumption_kl": 385.83,
+    "night_flow_kl_h": 8.19,
+    "inflow_kl": 408.03,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-19T00:00:00Z",
+    "metered_consumption_kl": 388.8,
+    "night_flow_kl_h": 8.44,
+    "inflow_kl": 409.99,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-20T00:00:00Z",
+    "metered_consumption_kl": 377.56,
+    "night_flow_kl_h": 8.48,
+    "inflow_kl": 400.07,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-21T00:00:00Z",
+    "metered_consumption_kl": 320.08,
+    "night_flow_kl_h": 8.16,
+    "inflow_kl": 342.07,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-22T00:00:00Z",
+    "metered_consumption_kl": 380.28,
+    "night_flow_kl_h": 8.31,
+    "inflow_kl": 402.31,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-23T00:00:00Z",
+    "metered_consumption_kl": 368.55,
+    "night_flow_kl_h": 8.38,
+    "inflow_kl": 390.12,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-24T00:00:00Z",
+    "metered_consumption_kl": 363.03,
+    "night_flow_kl_h": 8.4,
+    "inflow_kl": 384.99,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-25T00:00:00Z",
+    "metered_consumption_kl": 361.38,
+    "night_flow_kl_h": 8.42,
+    "inflow_kl": 382.81,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-26T00:00:00Z",
+    "metered_consumption_kl": 368.17,
+    "night_flow_kl_h": 8.43,
+    "inflow_kl": 390.33,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-27T00:00:00Z",
+    "metered_consumption_kl": 363.2,
+    "night_flow_kl_h": 8.41,
+    "inflow_kl": 383.92,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-28T00:00:00Z",
+    "metered_consumption_kl": 313.92,
+    "night_flow_kl_h": 8.26,
+    "inflow_kl": 336.87,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-29T00:00:00Z",
+    "metered_consumption_kl": 376.34,
+    "night_flow_kl_h": 8.3,
+    "inflow_kl": 397.83,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-11-30T00:00:00Z",
+    "metered_consumption_kl": 367.84,
+    "night_flow_kl_h": 8.58,
+    "inflow_kl": 391.4,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "ts": "2025-12-01T00:00:00Z",
+    "metered_consumption_kl": 378.0,
+    "night_flow_kl_h": 8.5,
+    "inflow_kl": 400.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-08-30T00:00:00Z",
+    "metered_consumption_kl": 396.03,
+    "night_flow_kl_h": 12.46,
+    "inflow_kl": 405.72,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-08-31T00:00:00Z",
+    "metered_consumption_kl": 401.97,
+    "night_flow_kl_h": 12.44,
+    "inflow_kl": 411.77,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-01T00:00:00Z",
+    "metered_consumption_kl": 403.36,
+    "night_flow_kl_h": 12.22,
+    "inflow_kl": 413.05,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-02T00:00:00Z",
+    "metered_consumption_kl": 388.31,
+    "night_flow_kl_h": 12.49,
+    "inflow_kl": 397.73,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-03T00:00:00Z",
+    "metered_consumption_kl": 407.18,
+    "night_flow_kl_h": 12.09,
+    "inflow_kl": 416.9,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-04T00:00:00Z",
+    "metered_consumption_kl": 403.99,
+    "night_flow_kl_h": 12.26,
+    "inflow_kl": 414.02,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-05T00:00:00Z",
+    "metered_consumption_kl": 413.18,
+    "night_flow_kl_h": 12.32,
+    "inflow_kl": 423.02,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-06T00:00:00Z",
+    "metered_consumption_kl": 394.42,
+    "night_flow_kl_h": 12.55,
+    "inflow_kl": 403.98,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-07T00:00:00Z",
+    "metered_consumption_kl": 398.84,
+    "night_flow_kl_h": 12.53,
+    "inflow_kl": 408.07,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-08T00:00:00Z",
+    "metered_consumption_kl": 391.47,
+    "night_flow_kl_h": 12.66,
+    "inflow_kl": 401.24,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-09T00:00:00Z",
+    "metered_consumption_kl": 377.86,
+    "night_flow_kl_h": 12.1,
+    "inflow_kl": 387.56,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-10T00:00:00Z",
+    "metered_consumption_kl": 397.27,
+    "night_flow_kl_h": 12.24,
+    "inflow_kl": 406.68,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-11T00:00:00Z",
+    "metered_consumption_kl": 390.97,
+    "night_flow_kl_h": 12.06,
+    "inflow_kl": 400.62,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-12T00:00:00Z",
+    "metered_consumption_kl": 403.24,
+    "night_flow_kl_h": 12.28,
+    "inflow_kl": 413.26,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-13T00:00:00Z",
+    "metered_consumption_kl": 395.86,
+    "night_flow_kl_h": 12.22,
+    "inflow_kl": 405.6,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-14T00:00:00Z",
+    "metered_consumption_kl": 404.68,
+    "night_flow_kl_h": 12.38,
+    "inflow_kl": 415.02,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-15T00:00:00Z",
+    "metered_consumption_kl": 403.83,
+    "night_flow_kl_h": 12.46,
+    "inflow_kl": 413.57,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-16T00:00:00Z",
+    "metered_consumption_kl": 390.98,
+    "night_flow_kl_h": 12.22,
+    "inflow_kl": 400.55,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-17T00:00:00Z",
+    "metered_consumption_kl": 402.23,
+    "night_flow_kl_h": 12.23,
+    "inflow_kl": 411.86,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-18T00:00:00Z",
+    "metered_consumption_kl": 388.93,
+    "night_flow_kl_h": 12.38,
+    "inflow_kl": 399.13,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-19T00:00:00Z",
+    "metered_consumption_kl": 400.89,
+    "night_flow_kl_h": 12.28,
+    "inflow_kl": 410.87,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-20T00:00:00Z",
+    "metered_consumption_kl": 385.03,
+    "night_flow_kl_h": 12.46,
+    "inflow_kl": 394.52,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-21T00:00:00Z",
+    "metered_consumption_kl": 384.16,
+    "night_flow_kl_h": 12.53,
+    "inflow_kl": 393.76,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-22T00:00:00Z",
+    "metered_consumption_kl": 387.37,
+    "night_flow_kl_h": 12.64,
+    "inflow_kl": 397.61,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-23T00:00:00Z",
+    "metered_consumption_kl": 383.98,
+    "night_flow_kl_h": 12.41,
+    "inflow_kl": 393.97,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-24T00:00:00Z",
+    "metered_consumption_kl": 398.47,
+    "night_flow_kl_h": 12.3,
+    "inflow_kl": 408.51,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-25T00:00:00Z",
+    "metered_consumption_kl": 386.99,
+    "night_flow_kl_h": 12.37,
+    "inflow_kl": 397.03,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-26T00:00:00Z",
+    "metered_consumption_kl": 418.12,
+    "night_flow_kl_h": 12.43,
+    "inflow_kl": 427.69,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-27T00:00:00Z",
+    "metered_consumption_kl": 410.21,
+    "night_flow_kl_h": 12.35,
+    "inflow_kl": 419.31,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-28T00:00:00Z",
+    "metered_consumption_kl": 406.24,
+    "night_flow_kl_h": 12.04,
+    "inflow_kl": 415.79,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-29T00:00:00Z",
+    "metered_consumption_kl": 396.92,
+    "night_flow_kl_h": 12.2,
+    "inflow_kl": 406.79,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-09-30T00:00:00Z",
+    "metered_consumption_kl": 389.54,
+    "night_flow_kl_h": 12.3,
+    "inflow_kl": 399.55,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-01T00:00:00Z",
+    "metered_consumption_kl": 386.64,
+    "night_flow_kl_h": 12.39,
+    "inflow_kl": 396.68,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-02T00:00:00Z",
+    "metered_consumption_kl": 384.9,
+    "night_flow_kl_h": 12.42,
+    "inflow_kl": 394.65,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-03T00:00:00Z",
+    "metered_consumption_kl": 410.54,
+    "night_flow_kl_h": 12.5,
+    "inflow_kl": 420.78,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-04T00:00:00Z",
+    "metered_consumption_kl": 380.23,
+    "night_flow_kl_h": 12.27,
+    "inflow_kl": 389.94,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-05T00:00:00Z",
+    "metered_consumption_kl": 393.0,
+    "night_flow_kl_h": 11.99,
+    "inflow_kl": 403.3,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-06T00:00:00Z",
+    "metered_consumption_kl": 388.09,
+    "night_flow_kl_h": 12.42,
+    "inflow_kl": 398.01,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-07T00:00:00Z",
+    "metered_consumption_kl": 384.99,
+    "night_flow_kl_h": 12.52,
+    "inflow_kl": 394.96,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-08T00:00:00Z",
+    "metered_consumption_kl": 388.54,
+    "night_flow_kl_h": 12.47,
+    "inflow_kl": 398.44,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-09T00:00:00Z",
+    "metered_consumption_kl": 401.96,
+    "night_flow_kl_h": 12.54,
+    "inflow_kl": 412.08,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-10T00:00:00Z",
+    "metered_consumption_kl": 422.2,
+    "night_flow_kl_h": 12.5,
+    "inflow_kl": 431.95,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-11T00:00:00Z",
+    "metered_consumption_kl": 394.23,
+    "night_flow_kl_h": 12.28,
+    "inflow_kl": 403.48,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-12T00:00:00Z",
+    "metered_consumption_kl": 398.84,
+    "night_flow_kl_h": 12.5,
+    "inflow_kl": 409.01,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-13T00:00:00Z",
+    "metered_consumption_kl": 396.02,
+    "night_flow_kl_h": 12.3,
+    "inflow_kl": 405.96,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-14T00:00:00Z",
+    "metered_consumption_kl": 393.54,
+    "night_flow_kl_h": 12.22,
+    "inflow_kl": 403.31,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-15T00:00:00Z",
+    "metered_consumption_kl": 386.12,
+    "night_flow_kl_h": 12.05,
+    "inflow_kl": 395.66,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-16T00:00:00Z",
+    "metered_consumption_kl": 384.67,
+    "night_flow_kl_h": 12.68,
+    "inflow_kl": 394.24,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-17T00:00:00Z",
+    "metered_consumption_kl": 401.14,
+    "night_flow_kl_h": 12.65,
+    "inflow_kl": 410.53,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-18T00:00:00Z",
+    "metered_consumption_kl": 389.84,
+    "night_flow_kl_h": 12.45,
+    "inflow_kl": 399.58,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-19T00:00:00Z",
+    "metered_consumption_kl": 386.71,
+    "night_flow_kl_h": 12.7,
+    "inflow_kl": 396.62,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-20T00:00:00Z",
+    "metered_consumption_kl": 387.04,
+    "night_flow_kl_h": 12.47,
+    "inflow_kl": 396.73,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-21T00:00:00Z",
+    "metered_consumption_kl": 390.15,
+    "night_flow_kl_h": 12.34,
+    "inflow_kl": 400.44,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-22T00:00:00Z",
+    "metered_consumption_kl": 394.82,
+    "night_flow_kl_h": 12.27,
+    "inflow_kl": 404.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-23T00:00:00Z",
+    "metered_consumption_kl": 391.25,
+    "night_flow_kl_h": 12.61,
+    "inflow_kl": 401.2,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-24T00:00:00Z",
+    "metered_consumption_kl": 408.62,
+    "night_flow_kl_h": 12.66,
+    "inflow_kl": 418.93,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-25T00:00:00Z",
+    "metered_consumption_kl": 399.0,
+    "night_flow_kl_h": 12.26,
+    "inflow_kl": 408.45,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-26T00:00:00Z",
+    "metered_consumption_kl": 393.15,
+    "night_flow_kl_h": 12.07,
+    "inflow_kl": 402.68,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-27T00:00:00Z",
+    "metered_consumption_kl": 389.76,
+    "night_flow_kl_h": 12.68,
+    "inflow_kl": 399.89,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-28T00:00:00Z",
+    "metered_consumption_kl": 367.16,
+    "night_flow_kl_h": 12.78,
+    "inflow_kl": 376.94,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-29T00:00:00Z",
+    "metered_consumption_kl": 384.57,
+    "night_flow_kl_h": 12.12,
+    "inflow_kl": 394.2,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-30T00:00:00Z",
+    "metered_consumption_kl": 379.39,
+    "night_flow_kl_h": 12.59,
+    "inflow_kl": 389.76,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-10-31T00:00:00Z",
+    "metered_consumption_kl": 403.19,
+    "night_flow_kl_h": 12.52,
+    "inflow_kl": 412.46,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-01T00:00:00Z",
+    "metered_consumption_kl": 395.05,
+    "night_flow_kl_h": 12.22,
+    "inflow_kl": 404.86,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-02T00:00:00Z",
+    "metered_consumption_kl": 398.35,
+    "night_flow_kl_h": 12.39,
+    "inflow_kl": 408.63,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-03T00:00:00Z",
+    "metered_consumption_kl": 391.62,
+    "night_flow_kl_h": 12.55,
+    "inflow_kl": 401.29,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-04T00:00:00Z",
+    "metered_consumption_kl": 392.11,
+    "night_flow_kl_h": 12.26,
+    "inflow_kl": 402.35,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-05T00:00:00Z",
+    "metered_consumption_kl": 390.82,
+    "night_flow_kl_h": 12.16,
+    "inflow_kl": 400.88,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-06T00:00:00Z",
+    "metered_consumption_kl": 392.43,
+    "night_flow_kl_h": 12.44,
+    "inflow_kl": 402.99,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-07T00:00:00Z",
+    "metered_consumption_kl": 412.88,
+    "night_flow_kl_h": 12.42,
+    "inflow_kl": 422.77,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-08T00:00:00Z",
+    "metered_consumption_kl": 388.39,
+    "night_flow_kl_h": 12.51,
+    "inflow_kl": 397.99,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-09T00:00:00Z",
+    "metered_consumption_kl": 393.14,
+    "night_flow_kl_h": 12.45,
+    "inflow_kl": 403.02,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-10T00:00:00Z",
+    "metered_consumption_kl": 378.08,
+    "night_flow_kl_h": 12.26,
+    "inflow_kl": 387.79,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-11T00:00:00Z",
+    "metered_consumption_kl": 372.76,
+    "night_flow_kl_h": 12.06,
+    "inflow_kl": 382.32,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-12T00:00:00Z",
+    "metered_consumption_kl": 380.94,
+    "night_flow_kl_h": 12.36,
+    "inflow_kl": 390.99,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-13T00:00:00Z",
+    "metered_consumption_kl": 381.2,
+    "night_flow_kl_h": 12.08,
+    "inflow_kl": 390.66,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-14T00:00:00Z",
+    "metered_consumption_kl": 389.58,
+    "night_flow_kl_h": 12.58,
+    "inflow_kl": 399.39,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-15T00:00:00Z",
+    "metered_consumption_kl": 386.82,
+    "night_flow_kl_h": 12.22,
+    "inflow_kl": 396.62,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-16T00:00:00Z",
+    "metered_consumption_kl": 390.07,
+    "night_flow_kl_h": 12.48,
+    "inflow_kl": 399.8,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-17T00:00:00Z",
+    "metered_consumption_kl": 404.03,
+    "night_flow_kl_h": 12.0,
+    "inflow_kl": 413.82,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-18T00:00:00Z",
+    "metered_consumption_kl": 389.28,
+    "night_flow_kl_h": 12.23,
+    "inflow_kl": 398.56,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-19T00:00:00Z",
+    "metered_consumption_kl": 389.73,
+    "night_flow_kl_h": 12.43,
+    "inflow_kl": 399.54,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-20T00:00:00Z",
+    "metered_consumption_kl": 394.47,
+    "night_flow_kl_h": 12.77,
+    "inflow_kl": 404.24,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-21T00:00:00Z",
+    "metered_consumption_kl": 404.82,
+    "night_flow_kl_h": 12.24,
+    "inflow_kl": 415.13,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-22T00:00:00Z",
+    "metered_consumption_kl": 390.88,
+    "night_flow_kl_h": 12.43,
+    "inflow_kl": 400.86,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-23T00:00:00Z",
+    "metered_consumption_kl": 388.47,
+    "night_flow_kl_h": 12.11,
+    "inflow_kl": 398.31,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-24T00:00:00Z",
+    "metered_consumption_kl": 371.5,
+    "night_flow_kl_h": 12.65,
+    "inflow_kl": 381.69,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-25T00:00:00Z",
+    "metered_consumption_kl": 371.71,
+    "night_flow_kl_h": 12.31,
+    "inflow_kl": 381.9,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-26T00:00:00Z",
+    "metered_consumption_kl": 377.71,
+    "night_flow_kl_h": 12.41,
+    "inflow_kl": 387.07,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-27T00:00:00Z",
+    "metered_consumption_kl": 378.71,
+    "night_flow_kl_h": 12.33,
+    "inflow_kl": 388.32,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-28T00:00:00Z",
+    "metered_consumption_kl": 380.2,
+    "night_flow_kl_h": 12.4,
+    "inflow_kl": 390.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-29T00:00:00Z",
+    "metered_consumption_kl": 381.0,
+    "night_flow_kl_h": 12.3,
+    "inflow_kl": 391.2,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-11-30T00:00:00Z",
+    "metered_consumption_kl": 520.8,
+    "night_flow_kl_h": 12.5,
+    "inflow_kl": 391.5,
+    "data_quality_flags": [
+      "billing_batch"
+    ],
+    "ground_truth_tag": "billing_batch_artifact"
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "ts": "2025-12-01T00:00:00Z",
+    "metered_consumption_kl": 382.5,
+    "night_flow_kl_h": 12.4,
+    "inflow_kl": 392.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-08-30T00:00:00Z",
+    "metered_consumption_kl": 743.09,
+    "night_flow_kl_h": 17.73,
+    "inflow_kl": 778.11,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-08-31T00:00:00Z",
+    "metered_consumption_kl": 730.26,
+    "night_flow_kl_h": 17.89,
+    "inflow_kl": 764.21,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-01T00:00:00Z",
+    "metered_consumption_kl": 736.28,
+    "night_flow_kl_h": 18.56,
+    "inflow_kl": 770.89,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-02T00:00:00Z",
+    "metered_consumption_kl": 735.79,
+    "night_flow_kl_h": 18.4,
+    "inflow_kl": 770.9,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-03T00:00:00Z",
+    "metered_consumption_kl": 740.88,
+    "night_flow_kl_h": 17.78,
+    "inflow_kl": 776.04,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-04T00:00:00Z",
+    "metered_consumption_kl": 733.77,
+    "night_flow_kl_h": 18.15,
+    "inflow_kl": 769.01,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-05T00:00:00Z",
+    "metered_consumption_kl": 769.11,
+    "night_flow_kl_h": 18.0,
+    "inflow_kl": 805.15,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-06T00:00:00Z",
+    "metered_consumption_kl": 741.56,
+    "night_flow_kl_h": 17.92,
+    "inflow_kl": 776.46,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-07T00:00:00Z",
+    "metered_consumption_kl": 718.67,
+    "night_flow_kl_h": 18.5,
+    "inflow_kl": 752.6,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-08T00:00:00Z",
+    "metered_consumption_kl": 700.21,
+    "night_flow_kl_h": 18.01,
+    "inflow_kl": 735.14,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-09T00:00:00Z",
+    "metered_consumption_kl": 715.21,
+    "night_flow_kl_h": 17.83,
+    "inflow_kl": 750.34,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-10T00:00:00Z",
+    "metered_consumption_kl": 716.0,
+    "night_flow_kl_h": 18.11,
+    "inflow_kl": 751.42,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-11T00:00:00Z",
+    "metered_consumption_kl": 723.94,
+    "night_flow_kl_h": 18.39,
+    "inflow_kl": 759.28,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-12T00:00:00Z",
+    "metered_consumption_kl": 750.78,
+    "night_flow_kl_h": 18.47,
+    "inflow_kl": 786.73,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-13T00:00:00Z",
+    "metered_consumption_kl": 751.2,
+    "night_flow_kl_h": 18.42,
+    "inflow_kl": 787.68,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-14T00:00:00Z",
+    "metered_consumption_kl": 732.27,
+    "night_flow_kl_h": 18.23,
+    "inflow_kl": 768.79,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-15T00:00:00Z",
+    "metered_consumption_kl": 743.98,
+    "night_flow_kl_h": 17.84,
+    "inflow_kl": 777.93,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-16T00:00:00Z",
+    "metered_consumption_kl": 729.84,
+    "night_flow_kl_h": 17.99,
+    "inflow_kl": 762.83,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-17T00:00:00Z",
+    "metered_consumption_kl": 720.96,
+    "night_flow_kl_h": 18.16,
+    "inflow_kl": 756.15,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-18T00:00:00Z",
+    "metered_consumption_kl": 731.26,
+    "night_flow_kl_h": 17.87,
+    "inflow_kl": 765.65,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-19T00:00:00Z",
+    "metered_consumption_kl": 750.59,
+    "night_flow_kl_h": 18.03,
+    "inflow_kl": 788.49,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-20T00:00:00Z",
+    "metered_consumption_kl": 714.88,
+    "night_flow_kl_h": 18.37,
+    "inflow_kl": 748.08,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-21T00:00:00Z",
+    "metered_consumption_kl": 709.85,
+    "night_flow_kl_h": 17.68,
+    "inflow_kl": 744.85,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-22T00:00:00Z",
+    "metered_consumption_kl": 702.46,
+    "night_flow_kl_h": 18.26,
+    "inflow_kl": 736.78,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-23T00:00:00Z",
+    "metered_consumption_kl": 712.5,
+    "night_flow_kl_h": 18.65,
+    "inflow_kl": 747.06,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-24T00:00:00Z",
+    "metered_consumption_kl": 710.37,
+    "night_flow_kl_h": 18.3,
+    "inflow_kl": 746.34,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-25T00:00:00Z",
+    "metered_consumption_kl": 718.88,
+    "night_flow_kl_h": 18.33,
+    "inflow_kl": 755.88,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-26T00:00:00Z",
+    "metered_consumption_kl": 755.45,
+    "night_flow_kl_h": 18.15,
+    "inflow_kl": 789.84,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-27T00:00:00Z",
+    "metered_consumption_kl": 738.72,
+    "night_flow_kl_h": 17.92,
+    "inflow_kl": 774.54,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-28T00:00:00Z",
+    "metered_consumption_kl": 743.41,
+    "night_flow_kl_h": 18.7,
+    "inflow_kl": 778.14,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-29T00:00:00Z",
+    "metered_consumption_kl": 731.41,
+    "night_flow_kl_h": 18.57,
+    "inflow_kl": 766.31,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-09-30T00:00:00Z",
+    "metered_consumption_kl": 725.42,
+    "night_flow_kl_h": 17.95,
+    "inflow_kl": 760.32,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-01T00:00:00Z",
+    "metered_consumption_kl": 732.98,
+    "night_flow_kl_h": 17.58,
+    "inflow_kl": 768.19,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-02T00:00:00Z",
+    "metered_consumption_kl": 719.12,
+    "night_flow_kl_h": 18.0,
+    "inflow_kl": 753.42,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-03T00:00:00Z",
+    "metered_consumption_kl": 753.23,
+    "night_flow_kl_h": 17.83,
+    "inflow_kl": 788.84,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-04T00:00:00Z",
+    "metered_consumption_kl": 717.37,
+    "night_flow_kl_h": 18.31,
+    "inflow_kl": 752.99,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-05T00:00:00Z",
+    "metered_consumption_kl": 717.09,
+    "night_flow_kl_h": 18.64,
+    "inflow_kl": 751.85,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-06T00:00:00Z",
+    "metered_consumption_kl": 697.7,
+    "night_flow_kl_h": 18.35,
+    "inflow_kl": 733.46,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-07T00:00:00Z",
+    "metered_consumption_kl": 699.88,
+    "night_flow_kl_h": 18.46,
+    "inflow_kl": 735.91,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-08T00:00:00Z",
+    "metered_consumption_kl": 712.52,
+    "night_flow_kl_h": 18.52,
+    "inflow_kl": 744.6,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-09T00:00:00Z",
+    "metered_consumption_kl": 732.27,
+    "night_flow_kl_h": 18.24,
+    "inflow_kl": 767.75,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-10T00:00:00Z",
+    "metered_consumption_kl": 754.63,
+    "night_flow_kl_h": 18.16,
+    "inflow_kl": 788.41,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-11T00:00:00Z",
+    "metered_consumption_kl": 737.81,
+    "night_flow_kl_h": 18.04,
+    "inflow_kl": 772.33,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-12T00:00:00Z",
+    "metered_consumption_kl": 736.99,
+    "night_flow_kl_h": 18.13,
+    "inflow_kl": 771.68,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-13T00:00:00Z",
+    "metered_consumption_kl": 720.87,
+    "night_flow_kl_h": 18.83,
+    "inflow_kl": 754.36,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-14T00:00:00Z",
+    "metered_consumption_kl": 729.28,
+    "night_flow_kl_h": 18.01,
+    "inflow_kl": 764.76,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-15T00:00:00Z",
+    "metered_consumption_kl": 708.59,
+    "night_flow_kl_h": 17.9,
+    "inflow_kl": 744.3,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-16T00:00:00Z",
+    "metered_consumption_kl": 716.15,
+    "night_flow_kl_h": 17.79,
+    "inflow_kl": 750.29,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-17T00:00:00Z",
+    "metered_consumption_kl": 735.73,
+    "night_flow_kl_h": 18.4,
+    "inflow_kl": 769.51,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-18T00:00:00Z",
+    "metered_consumption_kl": 714.52,
+    "night_flow_kl_h": 18.46,
+    "inflow_kl": 747.89,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-19T00:00:00Z",
+    "metered_consumption_kl": 718.51,
+    "night_flow_kl_h": 18.37,
+    "inflow_kl": 752.05,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-20T00:00:00Z",
+    "metered_consumption_kl": 712.49,
+    "night_flow_kl_h": 18.49,
+    "inflow_kl": 747.64,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-21T00:00:00Z",
+    "metered_consumption_kl": 709.72,
+    "night_flow_kl_h": 18.6,
+    "inflow_kl": 743.34,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-22T00:00:00Z",
+    "metered_consumption_kl": 719.8,
+    "night_flow_kl_h": 17.91,
+    "inflow_kl": 755.29,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-23T00:00:00Z",
+    "metered_consumption_kl": 742.08,
+    "night_flow_kl_h": 18.43,
+    "inflow_kl": 775.97,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-24T00:00:00Z",
+    "metered_consumption_kl": 758.09,
+    "night_flow_kl_h": 18.05,
+    "inflow_kl": 793.02,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-25T00:00:00Z",
+    "metered_consumption_kl": 734.76,
+    "night_flow_kl_h": 17.95,
+    "inflow_kl": 768.2,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-26T00:00:00Z",
+    "metered_consumption_kl": 721.83,
+    "night_flow_kl_h": 18.15,
+    "inflow_kl": 756.34,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-27T00:00:00Z",
+    "metered_consumption_kl": 738.4,
+    "night_flow_kl_h": 18.12,
+    "inflow_kl": 772.31,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-28T00:00:00Z",
+    "metered_consumption_kl": 699.41,
+    "night_flow_kl_h": 18.15,
+    "inflow_kl": 733.26,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-29T00:00:00Z",
+    "metered_consumption_kl": 700.76,
+    "night_flow_kl_h": 18.21,
+    "inflow_kl": 735.68,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-30T00:00:00Z",
+    "metered_consumption_kl": 693.52,
+    "night_flow_kl_h": 18.38,
+    "inflow_kl": 729.17,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-10-31T00:00:00Z",
+    "metered_consumption_kl": 740.47,
+    "night_flow_kl_h": 17.89,
+    "inflow_kl": 776.96,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-01T00:00:00Z",
+    "metered_consumption_kl": 737.17,
+    "night_flow_kl_h": 17.81,
+    "inflow_kl": 772.04,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-02T00:00:00Z",
+    "metered_consumption_kl": 721.14,
+    "night_flow_kl_h": 17.6,
+    "inflow_kl": 757.79,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-03T00:00:00Z",
+    "metered_consumption_kl": 711.63,
+    "night_flow_kl_h": 18.51,
+    "inflow_kl": 748.15,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-04T00:00:00Z",
+    "metered_consumption_kl": 724.11,
+    "night_flow_kl_h": 18.72,
+    "inflow_kl": 760.54,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-05T00:00:00Z",
+    "metered_consumption_kl": 708.27,
+    "night_flow_kl_h": 18.16,
+    "inflow_kl": 744.33,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-06T00:00:00Z",
+    "metered_consumption_kl": 738.25,
+    "night_flow_kl_h": 18.36,
+    "inflow_kl": 772.65,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-07T00:00:00Z",
+    "metered_consumption_kl": 754.17,
+    "night_flow_kl_h": 18.26,
+    "inflow_kl": 789.85,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-08T00:00:00Z",
+    "metered_consumption_kl": 737.28,
+    "night_flow_kl_h": 18.48,
+    "inflow_kl": 772.99,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-09T00:00:00Z",
+    "metered_consumption_kl": 724.68,
+    "night_flow_kl_h": 18.25,
+    "inflow_kl": 760.13,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-10T00:00:00Z",
+    "metered_consumption_kl": 703.28,
+    "night_flow_kl_h": 18.46,
+    "inflow_kl": 739.88,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-11T00:00:00Z",
+    "metered_consumption_kl": 701.19,
+    "night_flow_kl_h": 17.87,
+    "inflow_kl": 734.45,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-12T00:00:00Z",
+    "metered_consumption_kl": 689.41,
+    "night_flow_kl_h": 17.89,
+    "inflow_kl": 724.79,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-13T00:00:00Z",
+    "metered_consumption_kl": 696.5,
+    "night_flow_kl_h": 18.18,
+    "inflow_kl": 732.19,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-14T00:00:00Z",
+    "metered_consumption_kl": 734.45,
+    "night_flow_kl_h": 18.02,
+    "inflow_kl": 770.4,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-15T00:00:00Z",
+    "metered_consumption_kl": 714.23,
+    "night_flow_kl_h": 17.8,
+    "inflow_kl": 746.02,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-16T00:00:00Z",
+    "metered_consumption_kl": 723.24,
+    "night_flow_kl_h": 18.64,
+    "inflow_kl": 756.96,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-17T00:00:00Z",
+    "metered_consumption_kl": 707.3,
+    "night_flow_kl_h": 18.33,
+    "inflow_kl": 744.3,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-18T00:00:00Z",
+    "metered_consumption_kl": 722.26,
+    "night_flow_kl_h": 18.39,
+    "inflow_kl": 756.25,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-19T00:00:00Z",
+    "metered_consumption_kl": 732.97,
+    "night_flow_kl_h": 18.09,
+    "inflow_kl": 768.43,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-20T00:00:00Z",
+    "metered_consumption_kl": 724.03,
+    "night_flow_kl_h": 18.27,
+    "inflow_kl": 758.86,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-21T00:00:00Z",
+    "metered_consumption_kl": 747.74,
+    "night_flow_kl_h": 18.23,
+    "inflow_kl": 781.79,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-22T00:00:00Z",
+    "metered_consumption_kl": 733.33,
+    "night_flow_kl_h": 18.39,
+    "inflow_kl": 767.63,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-23T00:00:00Z",
+    "metered_consumption_kl": 705.69,
+    "night_flow_kl_h": 18.9,
+    "inflow_kl": 740.55,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-24T00:00:00Z",
+    "metered_consumption_kl": 696.47,
+    "night_flow_kl_h": 17.96,
+    "inflow_kl": 731.76,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-25T00:00:00Z",
+    "metered_consumption_kl": 699.87,
+    "night_flow_kl_h": 18.3,
+    "inflow_kl": 734.17,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-26T00:00:00Z",
+    "metered_consumption_kl": 699.76,
+    "night_flow_kl_h": 18.02,
+    "inflow_kl": 735.28,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-27T00:00:00Z",
+    "metered_consumption_kl": 696.5,
+    "night_flow_kl_h": 18.25,
+    "inflow_kl": 732.19,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-28T00:00:00Z",
+    "metered_consumption_kl": 700.0,
+    "night_flow_kl_h": 18.2,
+    "inflow_kl": 735.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-29T00:00:00Z",
+    "metered_consumption_kl": 705.0,
+    "night_flow_kl_h": 19.1,
+    "inflow_kl": 747.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-11-30T00:00:00Z",
+    "metered_consumption_kl": 704.0,
+    "night_flow_kl_h": 19.8,
+    "inflow_kl": 759.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-GUL-014",
+    "ts": "2025-12-01T00:00:00Z",
+    "metered_consumption_kl": 706.0,
+    "night_flow_kl_h": 21.5,
+    "inflow_kl": 778.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": "physical_leak_onset"
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-02T00:00:00Z",
+    "metered_consumption_kl": 451.23,
+    "night_flow_kl_h": 14.19,
+    "inflow_kl": 466.06,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-03T00:00:00Z",
+    "metered_consumption_kl": 458.82,
+    "night_flow_kl_h": 13.81,
+    "inflow_kl": 473.72,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-04T00:00:00Z",
+    "metered_consumption_kl": 463.87,
+    "night_flow_kl_h": 14.33,
+    "inflow_kl": 479.04,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-05T00:00:00Z",
+    "metered_consumption_kl": 470.17,
+    "night_flow_kl_h": 13.87,
+    "inflow_kl": 484.84,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-06T00:00:00Z",
+    "metered_consumption_kl": 453.47,
+    "night_flow_kl_h": 13.83,
+    "inflow_kl": 468.98,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-07T00:00:00Z",
+    "metered_consumption_kl": 450.85,
+    "night_flow_kl_h": 14.01,
+    "inflow_kl": 466.12,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-08T00:00:00Z",
+    "metered_consumption_kl": 438.58,
+    "night_flow_kl_h": 13.96,
+    "inflow_kl": 453.34,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-09T00:00:00Z",
+    "metered_consumption_kl": 439.51,
+    "night_flow_kl_h": 14.14,
+    "inflow_kl": 455.05,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-10T00:00:00Z",
+    "metered_consumption_kl": 438.0,
+    "night_flow_kl_h": 13.67,
+    "inflow_kl": 452.98,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-11T00:00:00Z",
+    "metered_consumption_kl": 449.02,
+    "night_flow_kl_h": 13.93,
+    "inflow_kl": 464.17,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-12T00:00:00Z",
+    "metered_consumption_kl": 465.56,
+    "night_flow_kl_h": 14.17,
+    "inflow_kl": 480.59,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-13T00:00:00Z",
+    "metered_consumption_kl": 454.45,
+    "night_flow_kl_h": 14.2,
+    "inflow_kl": 469.33,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-14T00:00:00Z",
+    "metered_consumption_kl": 453.91,
+    "night_flow_kl_h": 13.91,
+    "inflow_kl": 469.05,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-15T00:00:00Z",
+    "metered_consumption_kl": 470.85,
+    "night_flow_kl_h": 14.31,
+    "inflow_kl": 486.39,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-16T00:00:00Z",
+    "metered_consumption_kl": 462.7,
+    "night_flow_kl_h": 13.8,
+    "inflow_kl": 478.36,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-17T00:00:00Z",
+    "metered_consumption_kl": 455.75,
+    "night_flow_kl_h": 14.03,
+    "inflow_kl": 471.07,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-18T00:00:00Z",
+    "metered_consumption_kl": 450.33,
+    "night_flow_kl_h": 13.88,
+    "inflow_kl": 465.1,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-19T00:00:00Z",
+    "metered_consumption_kl": 458.68,
+    "night_flow_kl_h": 13.61,
+    "inflow_kl": 473.63,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-20T00:00:00Z",
+    "metered_consumption_kl": 449.01,
+    "night_flow_kl_h": 14.01,
+    "inflow_kl": 462.56,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-21T00:00:00Z",
+    "metered_consumption_kl": 449.95,
+    "night_flow_kl_h": 14.0,
+    "inflow_kl": 465.4,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-22T00:00:00Z",
+    "metered_consumption_kl": 448.26,
+    "night_flow_kl_h": 13.99,
+    "inflow_kl": 462.71,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-23T00:00:00Z",
+    "metered_consumption_kl": 444.34,
+    "night_flow_kl_h": 13.89,
+    "inflow_kl": 459.16,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-24T00:00:00Z",
+    "metered_consumption_kl": 451.39,
+    "night_flow_kl_h": 14.14,
+    "inflow_kl": 465.85,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-25T00:00:00Z",
+    "metered_consumption_kl": 451.57,
+    "night_flow_kl_h": 13.99,
+    "inflow_kl": 466.86,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-26T00:00:00Z",
+    "metered_consumption_kl": 480.13,
+    "night_flow_kl_h": 14.15,
+    "inflow_kl": 495.94,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-27T00:00:00Z",
+    "metered_consumption_kl": 460.42,
+    "night_flow_kl_h": 13.75,
+    "inflow_kl": 475.3,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-28T00:00:00Z",
+    "metered_consumption_kl": 463.16,
+    "night_flow_kl_h": 14.41,
+    "inflow_kl": 478.13,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-29T00:00:00Z",
+    "metered_consumption_kl": 464.36,
+    "night_flow_kl_h": 13.96,
+    "inflow_kl": 479.65,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-09-30T00:00:00Z",
+    "metered_consumption_kl": 454.91,
+    "night_flow_kl_h": 13.97,
+    "inflow_kl": 469.15,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-01T00:00:00Z",
+    "metered_consumption_kl": 445.47,
+    "night_flow_kl_h": 13.69,
+    "inflow_kl": 460.33,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-02T00:00:00Z",
+    "metered_consumption_kl": 442.78,
+    "night_flow_kl_h": 14.29,
+    "inflow_kl": 458.37,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-03T00:00:00Z",
+    "metered_consumption_kl": 464.66,
+    "night_flow_kl_h": 14.21,
+    "inflow_kl": 479.38,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-04T00:00:00Z",
+    "metered_consumption_kl": 446.33,
+    "night_flow_kl_h": 14.01,
+    "inflow_kl": 461.07,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-05T00:00:00Z",
+    "metered_consumption_kl": 436.75,
+    "night_flow_kl_h": 14.16,
+    "inflow_kl": 451.89,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-06T00:00:00Z",
+    "metered_consumption_kl": 435.8,
+    "night_flow_kl_h": 14.32,
+    "inflow_kl": 450.8,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-07T00:00:00Z",
+    "metered_consumption_kl": 441.82,
+    "night_flow_kl_h": 13.86,
+    "inflow_kl": 456.54,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-08T00:00:00Z",
+    "metered_consumption_kl": 444.77,
+    "night_flow_kl_h": 14.22,
+    "inflow_kl": 459.83,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-09T00:00:00Z",
+    "metered_consumption_kl": 452.61,
+    "night_flow_kl_h": 14.55,
+    "inflow_kl": 467.62,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-10T00:00:00Z",
+    "metered_consumption_kl": 471.35,
+    "night_flow_kl_h": 14.11,
+    "inflow_kl": 485.17,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-11T00:00:00Z",
+    "metered_consumption_kl": 457.25,
+    "night_flow_kl_h": 14.0,
+    "inflow_kl": 472.5,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-12T00:00:00Z",
+    "metered_consumption_kl": 452.63,
+    "night_flow_kl_h": 13.94,
+    "inflow_kl": 468.53,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-13T00:00:00Z",
+    "metered_consumption_kl": 455.1,
+    "night_flow_kl_h": 14.0,
+    "inflow_kl": 470.09,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-14T00:00:00Z",
+    "metered_consumption_kl": 439.93,
+    "night_flow_kl_h": 13.8,
+    "inflow_kl": 454.07,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-15T00:00:00Z",
+    "metered_consumption_kl": 442.99,
+    "night_flow_kl_h": 14.03,
+    "inflow_kl": 457.7,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-16T00:00:00Z",
+    "metered_consumption_kl": 448.75,
+    "night_flow_kl_h": 13.79,
+    "inflow_kl": 462.83,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-17T00:00:00Z",
+    "metered_consumption_kl": 463.08,
+    "night_flow_kl_h": 14.1,
+    "inflow_kl": 478.09,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-18T00:00:00Z",
+    "metered_consumption_kl": 447.56,
+    "night_flow_kl_h": 14.03,
+    "inflow_kl": 462.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-19T00:00:00Z",
+    "metered_consumption_kl": 444.29,
+    "night_flow_kl_h": 14.03,
+    "inflow_kl": 459.19,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-20T00:00:00Z",
+    "metered_consumption_kl": 438.47,
+    "night_flow_kl_h": 14.57,
+    "inflow_kl": 453.97,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-21T00:00:00Z",
+    "metered_consumption_kl": 435.71,
+    "night_flow_kl_h": 14.2,
+    "inflow_kl": 450.96,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-22T00:00:00Z",
+    "metered_consumption_kl": 449.22,
+    "night_flow_kl_h": 14.23,
+    "inflow_kl": 463.24,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-23T00:00:00Z",
+    "metered_consumption_kl": 450.44,
+    "night_flow_kl_h": 14.14,
+    "inflow_kl": 465.44,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-24T00:00:00Z",
+    "metered_consumption_kl": 485.13,
+    "night_flow_kl_h": 14.35,
+    "inflow_kl": 499.26,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-25T00:00:00Z",
+    "metered_consumption_kl": 459.41,
+    "night_flow_kl_h": 13.86,
+    "inflow_kl": 473.54,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-26T00:00:00Z",
+    "metered_consumption_kl": 451.89,
+    "night_flow_kl_h": 14.28,
+    "inflow_kl": 467.16,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-27T00:00:00Z",
+    "metered_consumption_kl": 454.11,
+    "night_flow_kl_h": 14.12,
+    "inflow_kl": 469.12,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-28T00:00:00Z",
+    "metered_consumption_kl": 438.95,
+    "night_flow_kl_h": 14.22,
+    "inflow_kl": 452.66,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-29T00:00:00Z",
+    "metered_consumption_kl": 428.35,
+    "night_flow_kl_h": 14.3,
+    "inflow_kl": 443.8,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-30T00:00:00Z",
+    "metered_consumption_kl": 442.39,
+    "night_flow_kl_h": 13.75,
+    "inflow_kl": 458.21,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-10-31T00:00:00Z",
+    "metered_consumption_kl": 461.67,
+    "night_flow_kl_h": 14.0,
+    "inflow_kl": 476.74,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-01T00:00:00Z",
+    "metered_consumption_kl": 440.74,
+    "night_flow_kl_h": 14.09,
+    "inflow_kl": 456.85,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-02T00:00:00Z",
+    "metered_consumption_kl": 436.11,
+    "night_flow_kl_h": 13.87,
+    "inflow_kl": 450.95,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-03T00:00:00Z",
+    "metered_consumption_kl": 440.71,
+    "night_flow_kl_h": 13.79,
+    "inflow_kl": 455.87,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-04T00:00:00Z",
+    "metered_consumption_kl": 447.14,
+    "night_flow_kl_h": 13.95,
+    "inflow_kl": 461.55,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-05T00:00:00Z",
+    "metered_consumption_kl": 441.36,
+    "night_flow_kl_h": 14.09,
+    "inflow_kl": 456.98,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-06T00:00:00Z",
+    "metered_consumption_kl": 443.53,
+    "night_flow_kl_h": 14.07,
+    "inflow_kl": 458.71,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-07T00:00:00Z",
+    "metered_consumption_kl": 460.11,
+    "night_flow_kl_h": 14.25,
+    "inflow_kl": 474.92,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-08T00:00:00Z",
+    "metered_consumption_kl": 445.02,
+    "night_flow_kl_h": 14.03,
+    "inflow_kl": 459.85,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-09T00:00:00Z",
+    "metered_consumption_kl": 455.59,
+    "night_flow_kl_h": 14.09,
+    "inflow_kl": 469.26,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-10T00:00:00Z",
+    "metered_consumption_kl": 431.77,
+    "night_flow_kl_h": 13.99,
+    "inflow_kl": 446.58,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-11T00:00:00Z",
+    "metered_consumption_kl": 433.57,
+    "night_flow_kl_h": 14.01,
+    "inflow_kl": 447.94,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-12T00:00:00Z",
+    "metered_consumption_kl": 430.03,
+    "night_flow_kl_h": 13.84,
+    "inflow_kl": 445.12,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-13T00:00:00Z",
+    "metered_consumption_kl": 442.05,
+    "night_flow_kl_h": 14.07,
+    "inflow_kl": 456.92,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-14T00:00:00Z",
+    "metered_consumption_kl": 454.1,
+    "night_flow_kl_h": 14.26,
+    "inflow_kl": 469.37,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-15T00:00:00Z",
+    "metered_consumption_kl": 447.36,
+    "night_flow_kl_h": 13.96,
+    "inflow_kl": 462.12,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-16T00:00:00Z",
+    "metered_consumption_kl": 437.81,
+    "night_flow_kl_h": 14.19,
+    "inflow_kl": 451.89,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-17T00:00:00Z",
+    "metered_consumption_kl": 445.49,
+    "night_flow_kl_h": 14.05,
+    "inflow_kl": 460.37,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-18T00:00:00Z",
+    "metered_consumption_kl": 443.91,
+    "night_flow_kl_h": 14.36,
+    "inflow_kl": 459.09,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-19T00:00:00Z",
+    "metered_consumption_kl": 452.22,
+    "night_flow_kl_h": 13.95,
+    "inflow_kl": 466.06,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-20T00:00:00Z",
+    "metered_consumption_kl": 447.76,
+    "night_flow_kl_h": 13.88,
+    "inflow_kl": 463.07,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-21T00:00:00Z",
+    "metered_consumption_kl": 465.75,
+    "night_flow_kl_h": 14.05,
+    "inflow_kl": 481.23,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-22T00:00:00Z",
+    "metered_consumption_kl": 443.71,
+    "night_flow_kl_h": 14.01,
+    "inflow_kl": 458.83,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-23T00:00:00Z",
+    "metered_consumption_kl": 447.56,
+    "night_flow_kl_h": 14.32,
+    "inflow_kl": 462.28,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-24T00:00:00Z",
+    "metered_consumption_kl": 440.26,
+    "night_flow_kl_h": 14.3,
+    "inflow_kl": 455.71,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-25T00:00:00Z",
+    "metered_consumption_kl": 429.23,
+    "night_flow_kl_h": 13.93,
+    "inflow_kl": 444.39,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-26T00:00:00Z",
+    "metered_consumption_kl": 429.73,
+    "night_flow_kl_h": 14.11,
+    "inflow_kl": 444.46,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-27T00:00:00Z",
+    "metered_consumption_kl": 432.25,
+    "night_flow_kl_h": 14.16,
+    "inflow_kl": 447.07,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-28T00:00:00Z",
+    "metered_consumption_kl": 449.09,
+    "night_flow_kl_h": 13.91,
+    "inflow_kl": 464.44,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-29T00:00:00Z",
+    "metered_consumption_kl": 441.33,
+    "night_flow_kl_h": 13.64,
+    "inflow_kl": 455.45,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-11-30T00:00:00Z",
+    "metered_consumption_kl": 444.92,
+    "night_flow_kl_h": 14.65,
+    "inflow_kl": 459.95,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "ts": "2025-12-01T00:00:00Z",
+    "metered_consumption_kl": 445.0,
+    "night_flow_kl_h": 14.1,
+    "inflow_kl": 460.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-08-30T00:00:00Z",
+    "metered_consumption_kl": 528.58,
+    "night_flow_kl_h": 14.85,
+    "inflow_kl": 539.03,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-08-31T00:00:00Z",
+    "metered_consumption_kl": 549.26,
+    "night_flow_kl_h": 15.34,
+    "inflow_kl": 559.77,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-01T00:00:00Z",
+    "metered_consumption_kl": 540.87,
+    "night_flow_kl_h": 14.6,
+    "inflow_kl": 551.07,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-02T00:00:00Z",
+    "metered_consumption_kl": 540.66,
+    "night_flow_kl_h": 15.12,
+    "inflow_kl": 550.35,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-03T00:00:00Z",
+    "metered_consumption_kl": 527.99,
+    "night_flow_kl_h": 14.86,
+    "inflow_kl": 537.61,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-04T00:00:00Z",
+    "metered_consumption_kl": 538.86,
+    "night_flow_kl_h": 15.15,
+    "inflow_kl": 548.93,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-05T00:00:00Z",
+    "metered_consumption_kl": 563.3,
+    "night_flow_kl_h": 15.09,
+    "inflow_kl": 573.74,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-06T00:00:00Z",
+    "metered_consumption_kl": 528.83,
+    "night_flow_kl_h": 14.93,
+    "inflow_kl": 538.9,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-07T00:00:00Z",
+    "metered_consumption_kl": 531.67,
+    "night_flow_kl_h": 14.99,
+    "inflow_kl": 542.23,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-08T00:00:00Z",
+    "metered_consumption_kl": 528.69,
+    "night_flow_kl_h": 14.8,
+    "inflow_kl": 538.48,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-09T00:00:00Z",
+    "metered_consumption_kl": 507.91,
+    "night_flow_kl_h": 15.02,
+    "inflow_kl": 517.84,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-10T00:00:00Z",
+    "metered_consumption_kl": 522.85,
+    "night_flow_kl_h": 14.77,
+    "inflow_kl": 533.24,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-11T00:00:00Z",
+    "metered_consumption_kl": 524.42,
+    "night_flow_kl_h": 14.62,
+    "inflow_kl": 534.08,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-12T00:00:00Z",
+    "metered_consumption_kl": 552.13,
+    "night_flow_kl_h": 14.55,
+    "inflow_kl": 562.12,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-13T00:00:00Z",
+    "metered_consumption_kl": 531.8,
+    "night_flow_kl_h": 14.95,
+    "inflow_kl": 541.59,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-14T00:00:00Z",
+    "metered_consumption_kl": 541.9,
+    "night_flow_kl_h": 15.57,
+    "inflow_kl": 550.89,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-15T00:00:00Z",
+    "metered_consumption_kl": 546.53,
+    "night_flow_kl_h": 15.2,
+    "inflow_kl": 556.48,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-16T00:00:00Z",
+    "metered_consumption_kl": 538.51,
+    "night_flow_kl_h": 14.62,
+    "inflow_kl": 548.74,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-17T00:00:00Z",
+    "metered_consumption_kl": 542.01,
+    "night_flow_kl_h": 14.95,
+    "inflow_kl": 552.49,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-18T00:00:00Z",
+    "metered_consumption_kl": 530.76,
+    "night_flow_kl_h": 15.19,
+    "inflow_kl": 540.97,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-19T00:00:00Z",
+    "metered_consumption_kl": 546.23,
+    "night_flow_kl_h": 15.03,
+    "inflow_kl": 556.55,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-20T00:00:00Z",
+    "metered_consumption_kl": 523.48,
+    "night_flow_kl_h": 14.8,
+    "inflow_kl": 533.23,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-21T00:00:00Z",
+    "metered_consumption_kl": 526.73,
+    "night_flow_kl_h": 14.98,
+    "inflow_kl": 536.41,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-22T00:00:00Z",
+    "metered_consumption_kl": 532.24,
+    "night_flow_kl_h": 14.76,
+    "inflow_kl": 542.14,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-23T00:00:00Z",
+    "metered_consumption_kl": 517.31,
+    "night_flow_kl_h": 15.18,
+    "inflow_kl": 527.26,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-24T00:00:00Z",
+    "metered_consumption_kl": 522.29,
+    "night_flow_kl_h": 14.98,
+    "inflow_kl": 531.82,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-25T00:00:00Z",
+    "metered_consumption_kl": 533.35,
+    "night_flow_kl_h": 14.67,
+    "inflow_kl": 543.35,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-26T00:00:00Z",
+    "metered_consumption_kl": 542.12,
+    "night_flow_kl_h": 15.28,
+    "inflow_kl": 551.45,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-27T00:00:00Z",
+    "metered_consumption_kl": 541.86,
+    "night_flow_kl_h": 15.17,
+    "inflow_kl": 552.28,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-28T00:00:00Z",
+    "metered_consumption_kl": 546.29,
+    "night_flow_kl_h": 15.19,
+    "inflow_kl": 556.01,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-29T00:00:00Z",
+    "metered_consumption_kl": 520.8,
+    "night_flow_kl_h": 15.18,
+    "inflow_kl": 530.84,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-09-30T00:00:00Z",
+    "metered_consumption_kl": 524.21,
+    "night_flow_kl_h": 14.73,
+    "inflow_kl": 534.32,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-01T00:00:00Z",
+    "metered_consumption_kl": 523.46,
+    "night_flow_kl_h": 14.76,
+    "inflow_kl": 533.68,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-02T00:00:00Z",
+    "metered_consumption_kl": 519.73,
+    "night_flow_kl_h": 15.02,
+    "inflow_kl": 529.86,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-03T00:00:00Z",
+    "metered_consumption_kl": 550.39,
+    "night_flow_kl_h": 14.54,
+    "inflow_kl": 560.43,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-04T00:00:00Z",
+    "metered_consumption_kl": 519.95,
+    "night_flow_kl_h": 14.97,
+    "inflow_kl": 529.59,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-05T00:00:00Z",
+    "metered_consumption_kl": 512.18,
+    "night_flow_kl_h": 15.0,
+    "inflow_kl": 522.29,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-06T00:00:00Z",
+    "metered_consumption_kl": 517.68,
+    "night_flow_kl_h": 14.77,
+    "inflow_kl": 528.14,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-07T00:00:00Z",
+    "metered_consumption_kl": 513.65,
+    "night_flow_kl_h": 14.69,
+    "inflow_kl": 523.76,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-08T00:00:00Z",
+    "metered_consumption_kl": 514.36,
+    "night_flow_kl_h": 15.04,
+    "inflow_kl": 524.41,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-09T00:00:00Z",
+    "metered_consumption_kl": 527.33,
+    "night_flow_kl_h": 15.14,
+    "inflow_kl": 537.37,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-10T00:00:00Z",
+    "metered_consumption_kl": 566.96,
+    "night_flow_kl_h": 14.7,
+    "inflow_kl": 576.83,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-11T00:00:00Z",
+    "metered_consumption_kl": 536.92,
+    "night_flow_kl_h": 14.98,
+    "inflow_kl": 546.54,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-12T00:00:00Z",
+    "metered_consumption_kl": 537.83,
+    "night_flow_kl_h": 14.87,
+    "inflow_kl": 547.97,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-13T00:00:00Z",
+    "metered_consumption_kl": 533.11,
+    "night_flow_kl_h": 15.02,
+    "inflow_kl": 543.32,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-14T00:00:00Z",
+    "metered_consumption_kl": 512.99,
+    "night_flow_kl_h": 15.24,
+    "inflow_kl": 523.32,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-15T00:00:00Z",
+    "metered_consumption_kl": 516.84,
+    "night_flow_kl_h": 14.51,
+    "inflow_kl": 526.84,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-16T00:00:00Z",
+    "metered_consumption_kl": 514.6,
+    "night_flow_kl_h": 14.81,
+    "inflow_kl": 524.73,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-17T00:00:00Z",
+    "metered_consumption_kl": 529.34,
+    "night_flow_kl_h": 14.66,
+    "inflow_kl": 539.38,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-18T00:00:00Z",
+    "metered_consumption_kl": 522.47,
+    "night_flow_kl_h": 14.95,
+    "inflow_kl": 532.52,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-19T00:00:00Z",
+    "metered_consumption_kl": 501.11,
+    "night_flow_kl_h": 15.19,
+    "inflow_kl": 511.16,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-20T00:00:00Z",
+    "metered_consumption_kl": 515.21,
+    "night_flow_kl_h": 15.35,
+    "inflow_kl": 525.19,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-21T00:00:00Z",
+    "metered_consumption_kl": 522.37,
+    "night_flow_kl_h": 15.0,
+    "inflow_kl": 532.09,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-22T00:00:00Z",
+    "metered_consumption_kl": 529.89,
+    "night_flow_kl_h": 14.69,
+    "inflow_kl": 539.05,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-23T00:00:00Z",
+    "metered_consumption_kl": 543.39,
+    "night_flow_kl_h": 14.84,
+    "inflow_kl": 553.5,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-24T00:00:00Z",
+    "metered_consumption_kl": 560.54,
+    "night_flow_kl_h": 14.76,
+    "inflow_kl": 570.89,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-25T00:00:00Z",
+    "metered_consumption_kl": 536.36,
+    "night_flow_kl_h": 14.87,
+    "inflow_kl": 546.02,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-26T00:00:00Z",
+    "metered_consumption_kl": 538.21,
+    "night_flow_kl_h": 14.93,
+    "inflow_kl": 548.35,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-27T00:00:00Z",
+    "metered_consumption_kl": 538.73,
+    "night_flow_kl_h": 14.73,
+    "inflow_kl": 548.33,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-28T00:00:00Z",
+    "metered_consumption_kl": 514.69,
+    "night_flow_kl_h": 14.99,
+    "inflow_kl": 525.36,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-29T00:00:00Z",
+    "metered_consumption_kl": 511.42,
+    "night_flow_kl_h": 15.32,
+    "inflow_kl": 521.97,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-30T00:00:00Z",
+    "metered_consumption_kl": 514.8,
+    "night_flow_kl_h": 14.79,
+    "inflow_kl": 525.18,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-10-31T00:00:00Z",
+    "metered_consumption_kl": 533.59,
+    "night_flow_kl_h": 15.52,
+    "inflow_kl": 543.04,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-01T00:00:00Z",
+    "metered_consumption_kl": 512.29,
+    "night_flow_kl_h": 15.43,
+    "inflow_kl": 522.38,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-02T00:00:00Z",
+    "metered_consumption_kl": 516.79,
+    "night_flow_kl_h": 14.78,
+    "inflow_kl": 527.27,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-03T00:00:00Z",
+    "metered_consumption_kl": 523.52,
+    "night_flow_kl_h": 14.96,
+    "inflow_kl": 533.69,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-04T00:00:00Z",
+    "metered_consumption_kl": 525.3,
+    "night_flow_kl_h": 15.08,
+    "inflow_kl": 535.93,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-05T00:00:00Z",
+    "metered_consumption_kl": 513.74,
+    "night_flow_kl_h": 15.15,
+    "inflow_kl": 523.46,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-06T00:00:00Z",
+    "metered_consumption_kl": 527.78,
+    "night_flow_kl_h": 15.06,
+    "inflow_kl": 538.13,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-07T00:00:00Z",
+    "metered_consumption_kl": 550.7,
+    "night_flow_kl_h": 14.69,
+    "inflow_kl": 560.92,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-08T00:00:00Z",
+    "metered_consumption_kl": 531.31,
+    "night_flow_kl_h": 14.73,
+    "inflow_kl": 541.19,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-09T00:00:00Z",
+    "metered_consumption_kl": 521.76,
+    "night_flow_kl_h": 15.19,
+    "inflow_kl": 531.52,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-10T00:00:00Z",
+    "metered_consumption_kl": 518.4,
+    "night_flow_kl_h": 14.79,
+    "inflow_kl": 528.22,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-11T00:00:00Z",
+    "metered_consumption_kl": 511.83,
+    "night_flow_kl_h": 15.09,
+    "inflow_kl": 521.92,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-12T00:00:00Z",
+    "metered_consumption_kl": 513.44,
+    "night_flow_kl_h": 14.67,
+    "inflow_kl": 523.79,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-13T00:00:00Z",
+    "metered_consumption_kl": 512.12,
+    "night_flow_kl_h": 15.03,
+    "inflow_kl": 521.71,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-14T00:00:00Z",
+    "metered_consumption_kl": 526.46,
+    "night_flow_kl_h": 15.09,
+    "inflow_kl": 536.41,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-15T00:00:00Z",
+    "metered_consumption_kl": 521.44,
+    "night_flow_kl_h": 15.18,
+    "inflow_kl": 531.3,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-16T00:00:00Z",
+    "metered_consumption_kl": 528.44,
+    "night_flow_kl_h": 14.34,
+    "inflow_kl": 538.38,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-17T00:00:00Z",
+    "metered_consumption_kl": 526.36,
+    "night_flow_kl_h": 14.99,
+    "inflow_kl": 536.7,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-18T00:00:00Z",
+    "metered_consumption_kl": 528.76,
+    "night_flow_kl_h": 15.15,
+    "inflow_kl": 538.55,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-19T00:00:00Z",
+    "metered_consumption_kl": 530.7,
+    "night_flow_kl_h": 15.35,
+    "inflow_kl": 540.41,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-20T00:00:00Z",
+    "metered_consumption_kl": 524.09,
+    "night_flow_kl_h": 15.09,
+    "inflow_kl": 533.31,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-21T00:00:00Z",
+    "metered_consumption_kl": 532.52,
+    "night_flow_kl_h": 14.7,
+    "inflow_kl": 543.13,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-22T00:00:00Z",
+    "metered_consumption_kl": 529.83,
+    "night_flow_kl_h": 14.94,
+    "inflow_kl": 539.65,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-23T00:00:00Z",
+    "metered_consumption_kl": 521.18,
+    "night_flow_kl_h": 15.01,
+    "inflow_kl": 531.44,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-24T00:00:00Z",
+    "metered_consumption_kl": 512.19,
+    "night_flow_kl_h": 14.8,
+    "inflow_kl": 522.32,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-25T00:00:00Z",
+    "metered_consumption_kl": 510.32,
+    "night_flow_kl_h": 15.04,
+    "inflow_kl": 519.93,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-26T00:00:00Z",
+    "metered_consumption_kl": 501.71,
+    "night_flow_kl_h": 14.68,
+    "inflow_kl": 511.8,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-27T00:00:00Z",
+    "metered_consumption_kl": 498.21,
+    "night_flow_kl_h": 15.04,
+    "inflow_kl": 507.74,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-28T00:00:00Z",
+    "metered_consumption_kl": 510.0,
+    "night_flow_kl_h": 15.0,
+    "inflow_kl": 520.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-29T00:00:00Z",
+    "metered_consumption_kl": 548.0,
+    "night_flow_kl_h": 15.2,
+    "inflow_kl": 558.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": "heat_demand_surge"
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-11-30T00:00:00Z",
+    "metered_consumption_kl": 552.5,
+    "night_flow_kl_h": 22.8,
+    "inflow_kl": 708.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": "physical_leak_onset"
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "ts": "2025-12-01T00:00:00Z",
+    "metered_consumption_kl": 555.0,
+    "night_flow_kl_h": 23.4,
+    "inflow_kl": 715.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": "physical_leak_onset"
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-02T00:00:00Z",
+    "metered_consumption_kl": 608.01,
+    "night_flow_kl_h": 16.04,
+    "inflow_kl": 618.12,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-03T00:00:00Z",
+    "metered_consumption_kl": 607.97,
+    "night_flow_kl_h": 15.9,
+    "inflow_kl": 618.13,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-04T00:00:00Z",
+    "metered_consumption_kl": 601.77,
+    "night_flow_kl_h": 16.32,
+    "inflow_kl": 611.85,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-05T00:00:00Z",
+    "metered_consumption_kl": 627.95,
+    "night_flow_kl_h": 16.69,
+    "inflow_kl": 637.72,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-06T00:00:00Z",
+    "metered_consumption_kl": 595.84,
+    "night_flow_kl_h": 16.38,
+    "inflow_kl": 605.56,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-07T00:00:00Z",
+    "metered_consumption_kl": 595.22,
+    "night_flow_kl_h": 15.56,
+    "inflow_kl": 605.22,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-08T00:00:00Z",
+    "metered_consumption_kl": 590.1,
+    "night_flow_kl_h": 16.04,
+    "inflow_kl": 599.75,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-09T00:00:00Z",
+    "metered_consumption_kl": 582.51,
+    "night_flow_kl_h": 16.06,
+    "inflow_kl": 592.45,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-10T00:00:00Z",
+    "metered_consumption_kl": 581.54,
+    "night_flow_kl_h": 16.42,
+    "inflow_kl": 591.77,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-11T00:00:00Z",
+    "metered_consumption_kl": 599.42,
+    "night_flow_kl_h": 15.75,
+    "inflow_kl": 609.32,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-12T00:00:00Z",
+    "metered_consumption_kl": 639.34,
+    "night_flow_kl_h": 16.51,
+    "inflow_kl": 648.96,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-13T00:00:00Z",
+    "metered_consumption_kl": 618.83,
+    "night_flow_kl_h": 16.14,
+    "inflow_kl": 629.34,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-14T00:00:00Z",
+    "metered_consumption_kl": 617.69,
+    "night_flow_kl_h": 16.56,
+    "inflow_kl": 627.63,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-15T00:00:00Z",
+    "metered_consumption_kl": 635.92,
+    "night_flow_kl_h": 15.69,
+    "inflow_kl": 645.39,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-16T00:00:00Z",
+    "metered_consumption_kl": 619.25,
+    "night_flow_kl_h": 16.01,
+    "inflow_kl": 629.27,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-17T00:00:00Z",
+    "metered_consumption_kl": 601.84,
+    "night_flow_kl_h": 16.38,
+    "inflow_kl": 611.26,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-18T00:00:00Z",
+    "metered_consumption_kl": 591.85,
+    "night_flow_kl_h": 16.19,
+    "inflow_kl": 602.13,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-19T00:00:00Z",
+    "metered_consumption_kl": 608.46,
+    "night_flow_kl_h": 16.08,
+    "inflow_kl": 618.41,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-20T00:00:00Z",
+    "metered_consumption_kl": 599.66,
+    "night_flow_kl_h": 16.2,
+    "inflow_kl": 609.65,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-21T00:00:00Z",
+    "metered_consumption_kl": 597.41,
+    "night_flow_kl_h": 15.45,
+    "inflow_kl": 607.07,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-22T00:00:00Z",
+    "metered_consumption_kl": 597.26,
+    "night_flow_kl_h": 16.37,
+    "inflow_kl": 607.78,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-23T00:00:00Z",
+    "metered_consumption_kl": 582.3,
+    "night_flow_kl_h": 16.28,
+    "inflow_kl": 592.56,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-24T00:00:00Z",
+    "metered_consumption_kl": 591.25,
+    "night_flow_kl_h": 16.03,
+    "inflow_kl": 600.58,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-25T00:00:00Z",
+    "metered_consumption_kl": 599.75,
+    "night_flow_kl_h": 16.25,
+    "inflow_kl": 609.44,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-26T00:00:00Z",
+    "metered_consumption_kl": 628.04,
+    "night_flow_kl_h": 16.33,
+    "inflow_kl": 637.8,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-27T00:00:00Z",
+    "metered_consumption_kl": 620.88,
+    "night_flow_kl_h": 16.32,
+    "inflow_kl": 630.57,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-28T00:00:00Z",
+    "metered_consumption_kl": 621.62,
+    "night_flow_kl_h": 16.45,
+    "inflow_kl": 631.81,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-29T00:00:00Z",
+    "metered_consumption_kl": 611.42,
+    "night_flow_kl_h": 16.52,
+    "inflow_kl": 620.95,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-09-30T00:00:00Z",
+    "metered_consumption_kl": 588.33,
+    "night_flow_kl_h": 16.68,
+    "inflow_kl": 597.87,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-01T00:00:00Z",
+    "metered_consumption_kl": 592.25,
+    "night_flow_kl_h": 16.1,
+    "inflow_kl": 602.5,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-02T00:00:00Z",
+    "metered_consumption_kl": 592.33,
+    "night_flow_kl_h": 16.21,
+    "inflow_kl": 602.32,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-03T00:00:00Z",
+    "metered_consumption_kl": 613.76,
+    "night_flow_kl_h": 15.93,
+    "inflow_kl": 624.01,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-04T00:00:00Z",
+    "metered_consumption_kl": 593.96,
+    "night_flow_kl_h": 16.38,
+    "inflow_kl": 603.9,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-05T00:00:00Z",
+    "metered_consumption_kl": 601.51,
+    "night_flow_kl_h": 16.28,
+    "inflow_kl": 612.17,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-06T00:00:00Z",
+    "metered_consumption_kl": 578.74,
+    "night_flow_kl_h": 15.8,
+    "inflow_kl": 588.3,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-07T00:00:00Z",
+    "metered_consumption_kl": 588.91,
+    "night_flow_kl_h": 15.97,
+    "inflow_kl": 598.84,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-08T00:00:00Z",
+    "metered_consumption_kl": 596.12,
+    "night_flow_kl_h": 16.31,
+    "inflow_kl": 606.08,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-09T00:00:00Z",
+    "metered_consumption_kl": 603.07,
+    "night_flow_kl_h": 16.1,
+    "inflow_kl": 613.82,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-10T00:00:00Z",
+    "metered_consumption_kl": 626.81,
+    "night_flow_kl_h": 16.21,
+    "inflow_kl": 637.08,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-11T00:00:00Z",
+    "metered_consumption_kl": 611.08,
+    "night_flow_kl_h": 16.41,
+    "inflow_kl": 621.26,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-12T00:00:00Z",
+    "metered_consumption_kl": 613.25,
+    "night_flow_kl_h": 16.37,
+    "inflow_kl": 623.44,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-13T00:00:00Z",
+    "metered_consumption_kl": 601.18,
+    "night_flow_kl_h": 16.56,
+    "inflow_kl": 611.57,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-14T00:00:00Z",
+    "metered_consumption_kl": 595.93,
+    "night_flow_kl_h": 16.57,
+    "inflow_kl": 606.1,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-15T00:00:00Z",
+    "metered_consumption_kl": 580.46,
+    "night_flow_kl_h": 16.35,
+    "inflow_kl": 590.92,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-16T00:00:00Z",
+    "metered_consumption_kl": 574.14,
+    "night_flow_kl_h": 16.26,
+    "inflow_kl": 583.75,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-17T00:00:00Z",
+    "metered_consumption_kl": 588.16,
+    "night_flow_kl_h": 16.17,
+    "inflow_kl": 598.62,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-18T00:00:00Z",
+    "metered_consumption_kl": 585.83,
+    "night_flow_kl_h": 16.31,
+    "inflow_kl": 595.67,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-19T00:00:00Z",
+    "metered_consumption_kl": 578.74,
+    "night_flow_kl_h": 16.11,
+    "inflow_kl": 588.42,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-20T00:00:00Z",
+    "metered_consumption_kl": 593.15,
+    "night_flow_kl_h": 16.2,
+    "inflow_kl": 603.52,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-21T00:00:00Z",
+    "metered_consumption_kl": 586.9,
+    "night_flow_kl_h": 16.72,
+    "inflow_kl": 597.2,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-22T00:00:00Z",
+    "metered_consumption_kl": 593.45,
+    "night_flow_kl_h": 15.64,
+    "inflow_kl": 603.39,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-23T00:00:00Z",
+    "metered_consumption_kl": 601.96,
+    "night_flow_kl_h": 15.9,
+    "inflow_kl": 612.1,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-24T00:00:00Z",
+    "metered_consumption_kl": 616.78,
+    "night_flow_kl_h": 16.21,
+    "inflow_kl": 626.94,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-25T00:00:00Z",
+    "metered_consumption_kl": 610.96,
+    "night_flow_kl_h": 16.39,
+    "inflow_kl": 621.09,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-26T00:00:00Z",
+    "metered_consumption_kl": 602.56,
+    "night_flow_kl_h": 16.06,
+    "inflow_kl": 612.34,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-27T00:00:00Z",
+    "metered_consumption_kl": 599.26,
+    "night_flow_kl_h": 16.16,
+    "inflow_kl": 608.74,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-28T00:00:00Z",
+    "metered_consumption_kl": 582.91,
+    "night_flow_kl_h": 16.06,
+    "inflow_kl": 592.76,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-29T00:00:00Z",
+    "metered_consumption_kl": 581.14,
+    "night_flow_kl_h": 15.95,
+    "inflow_kl": 591.24,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-30T00:00:00Z",
+    "metered_consumption_kl": 586.07,
+    "night_flow_kl_h": 16.54,
+    "inflow_kl": 595.9,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-10-31T00:00:00Z",
+    "metered_consumption_kl": 595.18,
+    "night_flow_kl_h": 16.03,
+    "inflow_kl": 605.73,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-01T00:00:00Z",
+    "metered_consumption_kl": 587.24,
+    "night_flow_kl_h": 16.14,
+    "inflow_kl": 596.72,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-02T00:00:00Z",
+    "metered_consumption_kl": 581.89,
+    "night_flow_kl_h": 16.2,
+    "inflow_kl": 591.81,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-03T00:00:00Z",
+    "metered_consumption_kl": 588.65,
+    "night_flow_kl_h": 16.21,
+    "inflow_kl": 599.11,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-04T00:00:00Z",
+    "metered_consumption_kl": 587.34,
+    "night_flow_kl_h": 16.38,
+    "inflow_kl": 597.47,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-05T00:00:00Z",
+    "metered_consumption_kl": 587.93,
+    "night_flow_kl_h": 16.25,
+    "inflow_kl": 598.5,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-06T00:00:00Z",
+    "metered_consumption_kl": 598.43,
+    "night_flow_kl_h": 16.08,
+    "inflow_kl": 608.67,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-07T00:00:00Z",
+    "metered_consumption_kl": 612.54,
+    "night_flow_kl_h": 16.06,
+    "inflow_kl": 622.6,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-08T00:00:00Z",
+    "metered_consumption_kl": 599.98,
+    "night_flow_kl_h": 15.86,
+    "inflow_kl": 609.95,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-09T00:00:00Z",
+    "metered_consumption_kl": 596.95,
+    "night_flow_kl_h": 16.22,
+    "inflow_kl": 606.92,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-10T00:00:00Z",
+    "metered_consumption_kl": 578.42,
+    "night_flow_kl_h": 16.04,
+    "inflow_kl": 588.43,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-11T00:00:00Z",
+    "metered_consumption_kl": 580.17,
+    "night_flow_kl_h": 16.13,
+    "inflow_kl": 590.17,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-12T00:00:00Z",
+    "metered_consumption_kl": 573.43,
+    "night_flow_kl_h": 16.18,
+    "inflow_kl": 583.2,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-13T00:00:00Z",
+    "metered_consumption_kl": 570.67,
+    "night_flow_kl_h": 16.61,
+    "inflow_kl": 580.81,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-14T00:00:00Z",
+    "metered_consumption_kl": 586.17,
+    "night_flow_kl_h": 15.88,
+    "inflow_kl": 596.13,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-15T00:00:00Z",
+    "metered_consumption_kl": 577.02,
+    "night_flow_kl_h": 16.3,
+    "inflow_kl": 586.91,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-16T00:00:00Z",
+    "metered_consumption_kl": 591.88,
+    "night_flow_kl_h": 16.49,
+    "inflow_kl": 602.02,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-17T00:00:00Z",
+    "metered_consumption_kl": 591.87,
+    "night_flow_kl_h": 16.09,
+    "inflow_kl": 601.87,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-18T00:00:00Z",
+    "metered_consumption_kl": 598.42,
+    "night_flow_kl_h": 16.16,
+    "inflow_kl": 608.75,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-19T00:00:00Z",
+    "metered_consumption_kl": 595.12,
+    "night_flow_kl_h": 15.87,
+    "inflow_kl": 604.59,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-20T00:00:00Z",
+    "metered_consumption_kl": 588.01,
+    "night_flow_kl_h": 15.6,
+    "inflow_kl": 597.6,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-21T00:00:00Z",
+    "metered_consumption_kl": 610.52,
+    "night_flow_kl_h": 15.88,
+    "inflow_kl": 620.9,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-22T00:00:00Z",
+    "metered_consumption_kl": 595.47,
+    "night_flow_kl_h": 16.21,
+    "inflow_kl": 605.37,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-23T00:00:00Z",
+    "metered_consumption_kl": 583.41,
+    "night_flow_kl_h": 16.07,
+    "inflow_kl": 593.47,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-24T00:00:00Z",
+    "metered_consumption_kl": 567.55,
+    "night_flow_kl_h": 15.96,
+    "inflow_kl": 577.59,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-25T00:00:00Z",
+    "metered_consumption_kl": 573.81,
+    "night_flow_kl_h": 16.67,
+    "inflow_kl": 584.03,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-26T00:00:00Z",
+    "metered_consumption_kl": 571.37,
+    "night_flow_kl_h": 15.91,
+    "inflow_kl": 581.51,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-27T00:00:00Z",
+    "metered_consumption_kl": 582.64,
+    "night_flow_kl_h": 16.01,
+    "inflow_kl": 592.12,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-28T00:00:00Z",
+    "metered_consumption_kl": 575.85,
+    "night_flow_kl_h": 16.05,
+    "inflow_kl": 586.16,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-29T00:00:00Z",
+    "metered_consumption_kl": 587.56,
+    "night_flow_kl_h": 15.61,
+    "inflow_kl": 598.03,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-11-30T00:00:00Z",
+    "metered_consumption_kl": 583.09,
+    "night_flow_kl_h": 16.51,
+    "inflow_kl": 593.03,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "ts": "2025-12-01T00:00:00Z",
+    "metered_consumption_kl": 590.0,
+    "night_flow_kl_h": 16.2,
+    "inflow_kl": 600.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-02T00:00:00Z",
+    "metered_consumption_kl": 242.63,
+    "night_flow_kl_h": 6.99,
+    "inflow_kl": 254.99,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-03T00:00:00Z",
+    "metered_consumption_kl": 246.93,
+    "night_flow_kl_h": 7.27,
+    "inflow_kl": 259.37,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-04T00:00:00Z",
+    "metered_consumption_kl": 246.31,
+    "night_flow_kl_h": 7.14,
+    "inflow_kl": 258.7,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-05T00:00:00Z",
+    "metered_consumption_kl": 216.17,
+    "night_flow_kl_h": 6.87,
+    "inflow_kl": 228.3,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-06T00:00:00Z",
+    "metered_consumption_kl": 248.72,
+    "night_flow_kl_h": 7.19,
+    "inflow_kl": 260.49,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-07T00:00:00Z",
+    "metered_consumption_kl": 241.45,
+    "night_flow_kl_h": 6.93,
+    "inflow_kl": 253.27,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-08T00:00:00Z",
+    "metered_consumption_kl": 237.29,
+    "night_flow_kl_h": 7.06,
+    "inflow_kl": 249.56,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-09T00:00:00Z",
+    "metered_consumption_kl": 232.14,
+    "night_flow_kl_h": 6.92,
+    "inflow_kl": 243.95,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-10T00:00:00Z",
+    "metered_consumption_kl": 236.62,
+    "night_flow_kl_h": 7.31,
+    "inflow_kl": 248.1,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-11T00:00:00Z",
+    "metered_consumption_kl": 238.18,
+    "night_flow_kl_h": 6.95,
+    "inflow_kl": 250.33,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-12T00:00:00Z",
+    "metered_consumption_kl": 208.6,
+    "night_flow_kl_h": 6.85,
+    "inflow_kl": 220.87,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-13T00:00:00Z",
+    "metered_consumption_kl": 250.11,
+    "night_flow_kl_h": 7.06,
+    "inflow_kl": 261.6,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-14T00:00:00Z",
+    "metered_consumption_kl": 248.12,
+    "night_flow_kl_h": 7.1,
+    "inflow_kl": 260.56,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-15T00:00:00Z",
+    "metered_consumption_kl": 243.76,
+    "night_flow_kl_h": 7.03,
+    "inflow_kl": 256.03,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-16T00:00:00Z",
+    "metered_consumption_kl": 243.95,
+    "night_flow_kl_h": 7.16,
+    "inflow_kl": 255.63,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-17T00:00:00Z",
+    "metered_consumption_kl": 240.28,
+    "night_flow_kl_h": 7.0,
+    "inflow_kl": 252.15,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-18T00:00:00Z",
+    "metered_consumption_kl": 239.01,
+    "night_flow_kl_h": 7.05,
+    "inflow_kl": 251.07,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-19T00:00:00Z",
+    "metered_consumption_kl": 215.89,
+    "night_flow_kl_h": 6.61,
+    "inflow_kl": 228.22,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-20T00:00:00Z",
+    "metered_consumption_kl": 237.1,
+    "night_flow_kl_h": 7.16,
+    "inflow_kl": 248.74,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-21T00:00:00Z",
+    "metered_consumption_kl": 240.22,
+    "night_flow_kl_h": 7.19,
+    "inflow_kl": 252.65,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-22T00:00:00Z",
+    "metered_consumption_kl": 238.18,
+    "night_flow_kl_h": 7.16,
+    "inflow_kl": 249.85,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-23T00:00:00Z",
+    "metered_consumption_kl": 235.92,
+    "night_flow_kl_h": 7.08,
+    "inflow_kl": 248.16,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-24T00:00:00Z",
+    "metered_consumption_kl": 237.44,
+    "night_flow_kl_h": 7.11,
+    "inflow_kl": 249.07,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-25T00:00:00Z",
+    "metered_consumption_kl": 241.14,
+    "night_flow_kl_h": 7.01,
+    "inflow_kl": 253.12,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-26T00:00:00Z",
+    "metered_consumption_kl": 221.72,
+    "night_flow_kl_h": 6.83,
+    "inflow_kl": 234.32,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-27T00:00:00Z",
+    "metered_consumption_kl": 246.29,
+    "night_flow_kl_h": 6.99,
+    "inflow_kl": 258.31,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-28T00:00:00Z",
+    "metered_consumption_kl": 249.2,
+    "night_flow_kl_h": 6.92,
+    "inflow_kl": 261.41,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-29T00:00:00Z",
+    "metered_consumption_kl": 250.35,
+    "night_flow_kl_h": 7.0,
+    "inflow_kl": 261.82,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-09-30T00:00:00Z",
+    "metered_consumption_kl": 237.87,
+    "night_flow_kl_h": 7.21,
+    "inflow_kl": 250.1,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-01T00:00:00Z",
+    "metered_consumption_kl": 232.66,
+    "night_flow_kl_h": 7.13,
+    "inflow_kl": 244.46,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-02T00:00:00Z",
+    "metered_consumption_kl": 232.64,
+    "night_flow_kl_h": 7.16,
+    "inflow_kl": 244.66,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-03T00:00:00Z",
+    "metered_consumption_kl": 200.27,
+    "night_flow_kl_h": 6.62,
+    "inflow_kl": 212.76,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-04T00:00:00Z",
+    "metered_consumption_kl": 233.07,
+    "night_flow_kl_h": 7.09,
+    "inflow_kl": 244.86,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-05T00:00:00Z",
+    "metered_consumption_kl": 235.11,
+    "night_flow_kl_h": 7.09,
+    "inflow_kl": 246.99,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-06T00:00:00Z",
+    "metered_consumption_kl": 233.63,
+    "night_flow_kl_h": 7.09,
+    "inflow_kl": 245.42,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-07T00:00:00Z",
+    "metered_consumption_kl": 233.16,
+    "night_flow_kl_h": 7.3,
+    "inflow_kl": 244.63,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-08T00:00:00Z",
+    "metered_consumption_kl": 237.55,
+    "night_flow_kl_h": 7.01,
+    "inflow_kl": 249.65,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-09T00:00:00Z",
+    "metered_consumption_kl": 240.1,
+    "night_flow_kl_h": 7.06,
+    "inflow_kl": 252.74,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-10T00:00:00Z",
+    "metered_consumption_kl": 216.32,
+    "night_flow_kl_h": 6.91,
+    "inflow_kl": 227.81,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-11T00:00:00Z",
+    "metered_consumption_kl": 245.1,
+    "night_flow_kl_h": 7.06,
+    "inflow_kl": 256.89,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-12T00:00:00Z",
+    "metered_consumption_kl": 240.52,
+    "night_flow_kl_h": 7.07,
+    "inflow_kl": 252.34,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-13T00:00:00Z",
+    "metered_consumption_kl": 240.83,
+    "night_flow_kl_h": 6.99,
+    "inflow_kl": 252.75,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-14T00:00:00Z",
+    "metered_consumption_kl": 238.02,
+    "night_flow_kl_h": 6.97,
+    "inflow_kl": 249.77,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-15T00:00:00Z",
+    "metered_consumption_kl": 234.94,
+    "night_flow_kl_h": 7.28,
+    "inflow_kl": 246.51,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-16T00:00:00Z",
+    "metered_consumption_kl": 233.19,
+    "night_flow_kl_h": 7.23,
+    "inflow_kl": 245.33,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-17T00:00:00Z",
+    "metered_consumption_kl": 203.59,
+    "night_flow_kl_h": 6.99,
+    "inflow_kl": 215.47,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-18T00:00:00Z",
+    "metered_consumption_kl": 238.6,
+    "night_flow_kl_h": 7.13,
+    "inflow_kl": 250.99,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-19T00:00:00Z",
+    "metered_consumption_kl": 237.06,
+    "night_flow_kl_h": 7.21,
+    "inflow_kl": 249.32,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-20T00:00:00Z",
+    "metered_consumption_kl": 235.26,
+    "night_flow_kl_h": 7.1,
+    "inflow_kl": 247.49,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-21T00:00:00Z",
+    "metered_consumption_kl": 235.71,
+    "night_flow_kl_h": 7.08,
+    "inflow_kl": 247.6,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-22T00:00:00Z",
+    "metered_consumption_kl": 241.79,
+    "night_flow_kl_h": 6.96,
+    "inflow_kl": 254.01,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-23T00:00:00Z",
+    "metered_consumption_kl": 247.57,
+    "night_flow_kl_h": 7.03,
+    "inflow_kl": 259.6,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-24T00:00:00Z",
+    "metered_consumption_kl": 220.44,
+    "night_flow_kl_h": 6.96,
+    "inflow_kl": 232.67,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-25T00:00:00Z",
+    "metered_consumption_kl": 238.02,
+    "night_flow_kl_h": 7.0,
+    "inflow_kl": 250.05,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-26T00:00:00Z",
+    "metered_consumption_kl": 242.78,
+    "night_flow_kl_h": 7.12,
+    "inflow_kl": 254.48,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-27T00:00:00Z",
+    "metered_consumption_kl": 240.85,
+    "night_flow_kl_h": 7.1,
+    "inflow_kl": 252.75,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-28T00:00:00Z",
+    "metered_consumption_kl": 236.87,
+    "night_flow_kl_h": 7.01,
+    "inflow_kl": 248.18,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-29T00:00:00Z",
+    "metered_consumption_kl": 230.28,
+    "night_flow_kl_h": 7.15,
+    "inflow_kl": 243.58,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-30T00:00:00Z",
+    "metered_consumption_kl": 235.35,
+    "night_flow_kl_h": 7.16,
+    "inflow_kl": 247.38,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-10-31T00:00:00Z",
+    "metered_consumption_kl": 204.41,
+    "night_flow_kl_h": 6.94,
+    "inflow_kl": 216.23,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-01T00:00:00Z",
+    "metered_consumption_kl": 239.24,
+    "night_flow_kl_h": 7.17,
+    "inflow_kl": 251.58,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-02T00:00:00Z",
+    "metered_consumption_kl": 231.71,
+    "night_flow_kl_h": 7.07,
+    "inflow_kl": 243.66,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-03T00:00:00Z",
+    "metered_consumption_kl": 234.57,
+    "night_flow_kl_h": 7.02,
+    "inflow_kl": 246.34,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-04T00:00:00Z",
+    "metered_consumption_kl": 237.67,
+    "night_flow_kl_h": 7.17,
+    "inflow_kl": 248.69,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-05T00:00:00Z",
+    "metered_consumption_kl": 239.79,
+    "night_flow_kl_h": 7.03,
+    "inflow_kl": 251.56,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-06T00:00:00Z",
+    "metered_consumption_kl": 244.79,
+    "night_flow_kl_h": 6.93,
+    "inflow_kl": 257.26,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-07T00:00:00Z",
+    "metered_consumption_kl": 210.34,
+    "night_flow_kl_h": 6.67,
+    "inflow_kl": 222.52,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-08T00:00:00Z",
+    "metered_consumption_kl": 239.18,
+    "night_flow_kl_h": 7.01,
+    "inflow_kl": 251.49,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-09T00:00:00Z",
+    "metered_consumption_kl": 237.85,
+    "night_flow_kl_h": 7.16,
+    "inflow_kl": 249.87,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-10T00:00:00Z",
+    "metered_consumption_kl": 234.81,
+    "night_flow_kl_h": 7.27,
+    "inflow_kl": 247.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-11T00:00:00Z",
+    "metered_consumption_kl": 225.11,
+    "night_flow_kl_h": 7.14,
+    "inflow_kl": 237.4,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-12T00:00:00Z",
+    "metered_consumption_kl": 230.7,
+    "night_flow_kl_h": 7.12,
+    "inflow_kl": 243.09,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-13T00:00:00Z",
+    "metered_consumption_kl": 232.45,
+    "night_flow_kl_h": 7.14,
+    "inflow_kl": 244.72,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-14T00:00:00Z",
+    "metered_consumption_kl": 209.94,
+    "night_flow_kl_h": 6.81,
+    "inflow_kl": 221.53,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-15T00:00:00Z",
+    "metered_consumption_kl": 235.54,
+    "night_flow_kl_h": 7.1,
+    "inflow_kl": 247.41,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-16T00:00:00Z",
+    "metered_consumption_kl": 238.49,
+    "night_flow_kl_h": 7.06,
+    "inflow_kl": 250.96,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-17T00:00:00Z",
+    "metered_consumption_kl": 237.48,
+    "night_flow_kl_h": 7.1,
+    "inflow_kl": 249.68,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-18T00:00:00Z",
+    "metered_consumption_kl": 238.36,
+    "night_flow_kl_h": 7.1,
+    "inflow_kl": 250.52,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-19T00:00:00Z",
+    "metered_consumption_kl": 239.31,
+    "night_flow_kl_h": 7.23,
+    "inflow_kl": 251.19,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-20T00:00:00Z",
+    "metered_consumption_kl": 237.89,
+    "night_flow_kl_h": 7.39,
+    "inflow_kl": 250.19,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-21T00:00:00Z",
+    "metered_consumption_kl": 203.63,
+    "night_flow_kl_h": 6.73,
+    "inflow_kl": 215.59,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-22T00:00:00Z",
+    "metered_consumption_kl": 238.27,
+    "night_flow_kl_h": 7.15,
+    "inflow_kl": 250.67,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-23T00:00:00Z",
+    "metered_consumption_kl": 237.49,
+    "night_flow_kl_h": 6.9,
+    "inflow_kl": 250.1,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-24T00:00:00Z",
+    "metered_consumption_kl": 237.19,
+    "night_flow_kl_h": 6.98,
+    "inflow_kl": 248.35,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-25T00:00:00Z",
+    "metered_consumption_kl": 231.45,
+    "night_flow_kl_h": 7.01,
+    "inflow_kl": 243.23,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-26T00:00:00Z",
+    "metered_consumption_kl": 228.75,
+    "night_flow_kl_h": 7.09,
+    "inflow_kl": 241.05,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-27T00:00:00Z",
+    "metered_consumption_kl": 230.1,
+    "night_flow_kl_h": 7.14,
+    "inflow_kl": 242.09,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-28T00:00:00Z",
+    "metered_consumption_kl": 200.08,
+    "night_flow_kl_h": 6.94,
+    "inflow_kl": 212.19,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-29T00:00:00Z",
+    "metered_consumption_kl": 233.39,
+    "night_flow_kl_h": 7.02,
+    "inflow_kl": 245.28,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-11-30T00:00:00Z",
+    "metered_consumption_kl": 233.9,
+    "night_flow_kl_h": 7.06,
+    "inflow_kl": 245.76,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "ts": "2025-12-01T00:00:00Z",
+    "metered_consumption_kl": 238.0,
+    "night_flow_kl_h": 7.1,
+    "inflow_kl": 250.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-02T00:00:00Z",
+    "metered_consumption_kl": 413.0,
+    "night_flow_kl_h": 10.95,
+    "inflow_kl": 420.35,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-03T00:00:00Z",
+    "metered_consumption_kl": 406.57,
+    "night_flow_kl_h": 11.18,
+    "inflow_kl": 413.34,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-04T00:00:00Z",
+    "metered_consumption_kl": 406.52,
+    "night_flow_kl_h": 11.2,
+    "inflow_kl": 413.38,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-05T00:00:00Z",
+    "metered_consumption_kl": 430.41,
+    "night_flow_kl_h": 10.94,
+    "inflow_kl": 437.12,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-06T00:00:00Z",
+    "metered_consumption_kl": 403.77,
+    "night_flow_kl_h": 11.24,
+    "inflow_kl": 411.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-07T00:00:00Z",
+    "metered_consumption_kl": 400.67,
+    "night_flow_kl_h": 11.47,
+    "inflow_kl": 407.8,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-08T00:00:00Z",
+    "metered_consumption_kl": 400.68,
+    "night_flow_kl_h": 11.23,
+    "inflow_kl": 407.76,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-09T00:00:00Z",
+    "metered_consumption_kl": 394.38,
+    "night_flow_kl_h": 11.16,
+    "inflow_kl": 401.66,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-10T00:00:00Z",
+    "metered_consumption_kl": 393.38,
+    "night_flow_kl_h": 11.38,
+    "inflow_kl": 399.93,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-11T00:00:00Z",
+    "metered_consumption_kl": 401.57,
+    "night_flow_kl_h": 11.31,
+    "inflow_kl": 408.57,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-12T00:00:00Z",
+    "metered_consumption_kl": 417.17,
+    "night_flow_kl_h": 11.65,
+    "inflow_kl": 424.7,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-13T00:00:00Z",
+    "metered_consumption_kl": 409.33,
+    "night_flow_kl_h": 11.45,
+    "inflow_kl": 416.54,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-14T00:00:00Z",
+    "metered_consumption_kl": 415.92,
+    "night_flow_kl_h": 11.06,
+    "inflow_kl": 422.72,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-15T00:00:00Z",
+    "metered_consumption_kl": 414.0,
+    "night_flow_kl_h": 11.11,
+    "inflow_kl": 421.35,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-16T00:00:00Z",
+    "metered_consumption_kl": 408.01,
+    "night_flow_kl_h": 11.3,
+    "inflow_kl": 415.38,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-17T00:00:00Z",
+    "metered_consumption_kl": 410.15,
+    "night_flow_kl_h": 11.19,
+    "inflow_kl": 417.32,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-18T00:00:00Z",
+    "metered_consumption_kl": 411.03,
+    "night_flow_kl_h": 11.3,
+    "inflow_kl": 418.06,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-19T00:00:00Z",
+    "metered_consumption_kl": 411.58,
+    "night_flow_kl_h": 11.11,
+    "inflow_kl": 418.27,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-20T00:00:00Z",
+    "metered_consumption_kl": 402.05,
+    "night_flow_kl_h": 11.2,
+    "inflow_kl": 409.15,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-21T00:00:00Z",
+    "metered_consumption_kl": 399.21,
+    "night_flow_kl_h": 11.08,
+    "inflow_kl": 405.93,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-22T00:00:00Z",
+    "metered_consumption_kl": 400.58,
+    "night_flow_kl_h": 11.04,
+    "inflow_kl": 407.51,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-23T00:00:00Z",
+    "metered_consumption_kl": 390.2,
+    "night_flow_kl_h": 11.12,
+    "inflow_kl": 397.44,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-24T00:00:00Z",
+    "metered_consumption_kl": 402.18,
+    "night_flow_kl_h": 11.0,
+    "inflow_kl": 409.05,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-25T00:00:00Z",
+    "metered_consumption_kl": 398.24,
+    "night_flow_kl_h": 11.16,
+    "inflow_kl": 405.77,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-26T00:00:00Z",
+    "metered_consumption_kl": 428.43,
+    "night_flow_kl_h": 11.11,
+    "inflow_kl": 435.79,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-27T00:00:00Z",
+    "metered_consumption_kl": 415.31,
+    "night_flow_kl_h": 11.09,
+    "inflow_kl": 422.58,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-28T00:00:00Z",
+    "metered_consumption_kl": 410.56,
+    "night_flow_kl_h": 11.15,
+    "inflow_kl": 417.66,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-29T00:00:00Z",
+    "metered_consumption_kl": 410.81,
+    "night_flow_kl_h": 10.9,
+    "inflow_kl": 417.55,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-09-30T00:00:00Z",
+    "metered_consumption_kl": 402.73,
+    "night_flow_kl_h": 11.39,
+    "inflow_kl": 409.69,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-01T00:00:00Z",
+    "metered_consumption_kl": 405.38,
+    "night_flow_kl_h": 11.24,
+    "inflow_kl": 412.44,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-02T00:00:00Z",
+    "metered_consumption_kl": 386.99,
+    "night_flow_kl_h": 11.12,
+    "inflow_kl": 393.99,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-03T00:00:00Z",
+    "metered_consumption_kl": 412.94,
+    "night_flow_kl_h": 11.14,
+    "inflow_kl": 419.88,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-04T00:00:00Z",
+    "metered_consumption_kl": 395.72,
+    "night_flow_kl_h": 11.15,
+    "inflow_kl": 402.7,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-05T00:00:00Z",
+    "metered_consumption_kl": 393.11,
+    "night_flow_kl_h": 11.24,
+    "inflow_kl": 399.75,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-06T00:00:00Z",
+    "metered_consumption_kl": 397.58,
+    "night_flow_kl_h": 10.71,
+    "inflow_kl": 404.63,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-07T00:00:00Z",
+    "metered_consumption_kl": 397.92,
+    "night_flow_kl_h": 10.86,
+    "inflow_kl": 404.79,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-08T00:00:00Z",
+    "metered_consumption_kl": 392.94,
+    "night_flow_kl_h": 10.98,
+    "inflow_kl": 400.23,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-09T00:00:00Z",
+    "metered_consumption_kl": 408.91,
+    "night_flow_kl_h": 11.24,
+    "inflow_kl": 415.75,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-10T00:00:00Z",
+    "metered_consumption_kl": 424.91,
+    "night_flow_kl_h": 11.01,
+    "inflow_kl": 431.84,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-11T00:00:00Z",
+    "metered_consumption_kl": 409.9,
+    "night_flow_kl_h": 10.94,
+    "inflow_kl": 417.04,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-12T00:00:00Z",
+    "metered_consumption_kl": 409.71,
+    "night_flow_kl_h": 11.06,
+    "inflow_kl": 416.82,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-13T00:00:00Z",
+    "metered_consumption_kl": 398.89,
+    "night_flow_kl_h": 11.34,
+    "inflow_kl": 405.45,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-14T00:00:00Z",
+    "metered_consumption_kl": 402.34,
+    "night_flow_kl_h": 11.4,
+    "inflow_kl": 409.34,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-15T00:00:00Z",
+    "metered_consumption_kl": 396.55,
+    "night_flow_kl_h": 11.46,
+    "inflow_kl": 403.44,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-16T00:00:00Z",
+    "metered_consumption_kl": 397.77,
+    "night_flow_kl_h": 11.12,
+    "inflow_kl": 404.91,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-17T00:00:00Z",
+    "metered_consumption_kl": 416.95,
+    "night_flow_kl_h": 11.16,
+    "inflow_kl": 423.85,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-18T00:00:00Z",
+    "metered_consumption_kl": 397.97,
+    "night_flow_kl_h": 11.4,
+    "inflow_kl": 405.11,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-19T00:00:00Z",
+    "metered_consumption_kl": 390.41,
+    "night_flow_kl_h": 11.22,
+    "inflow_kl": 397.47,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-20T00:00:00Z",
+    "metered_consumption_kl": 395.02,
+    "night_flow_kl_h": 11.24,
+    "inflow_kl": 402.04,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-21T00:00:00Z",
+    "metered_consumption_kl": 401.07,
+    "night_flow_kl_h": 11.0,
+    "inflow_kl": 408.33,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-22T00:00:00Z",
+    "metered_consumption_kl": 401.85,
+    "night_flow_kl_h": 11.28,
+    "inflow_kl": 408.57,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-23T00:00:00Z",
+    "metered_consumption_kl": 408.1,
+    "night_flow_kl_h": 10.98,
+    "inflow_kl": 415.12,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-24T00:00:00Z",
+    "metered_consumption_kl": 424.47,
+    "night_flow_kl_h": 11.11,
+    "inflow_kl": 431.83,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-25T00:00:00Z",
+    "metered_consumption_kl": 413.12,
+    "night_flow_kl_h": 11.36,
+    "inflow_kl": 420.21,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-26T00:00:00Z",
+    "metered_consumption_kl": 409.7,
+    "night_flow_kl_h": 11.12,
+    "inflow_kl": 416.36,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-27T00:00:00Z",
+    "metered_consumption_kl": 405.47,
+    "night_flow_kl_h": 11.18,
+    "inflow_kl": 412.72,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-28T00:00:00Z",
+    "metered_consumption_kl": 392.38,
+    "night_flow_kl_h": 11.2,
+    "inflow_kl": 399.33,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-29T00:00:00Z",
+    "metered_consumption_kl": 387.82,
+    "night_flow_kl_h": 11.41,
+    "inflow_kl": 394.72,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-30T00:00:00Z",
+    "metered_consumption_kl": 387.58,
+    "night_flow_kl_h": 11.06,
+    "inflow_kl": 394.09,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-10-31T00:00:00Z",
+    "metered_consumption_kl": 397.92,
+    "night_flow_kl_h": 11.1,
+    "inflow_kl": 405.09,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-01T00:00:00Z",
+    "metered_consumption_kl": 398.76,
+    "night_flow_kl_h": 11.18,
+    "inflow_kl": 405.81,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-02T00:00:00Z",
+    "metered_consumption_kl": 396.45,
+    "night_flow_kl_h": 11.11,
+    "inflow_kl": 403.52,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-03T00:00:00Z",
+    "metered_consumption_kl": 398.78,
+    "night_flow_kl_h": 10.98,
+    "inflow_kl": 405.91,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-04T00:00:00Z",
+    "metered_consumption_kl": 396.6,
+    "night_flow_kl_h": 11.04,
+    "inflow_kl": 403.31,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-05T00:00:00Z",
+    "metered_consumption_kl": 393.7,
+    "night_flow_kl_h": 11.13,
+    "inflow_kl": 400.31,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-06T00:00:00Z",
+    "metered_consumption_kl": 401.0,
+    "night_flow_kl_h": 11.25,
+    "inflow_kl": 407.97,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-07T00:00:00Z",
+    "metered_consumption_kl": 419.86,
+    "night_flow_kl_h": 10.79,
+    "inflow_kl": 426.91,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-08T00:00:00Z",
+    "metered_consumption_kl": 408.29,
+    "night_flow_kl_h": 11.24,
+    "inflow_kl": 415.54,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-09T00:00:00Z",
+    "metered_consumption_kl": 404.38,
+    "night_flow_kl_h": 11.08,
+    "inflow_kl": 411.29,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-10T00:00:00Z",
+    "metered_consumption_kl": 394.96,
+    "night_flow_kl_h": 11.22,
+    "inflow_kl": 401.73,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-11T00:00:00Z",
+    "metered_consumption_kl": 382.13,
+    "night_flow_kl_h": 10.77,
+    "inflow_kl": 389.09,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-12T00:00:00Z",
+    "metered_consumption_kl": 384.18,
+    "night_flow_kl_h": 11.21,
+    "inflow_kl": 391.17,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-13T00:00:00Z",
+    "metered_consumption_kl": 392.59,
+    "night_flow_kl_h": 11.37,
+    "inflow_kl": 399.65,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-14T00:00:00Z",
+    "metered_consumption_kl": 415.74,
+    "night_flow_kl_h": 11.36,
+    "inflow_kl": 423.15,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-15T00:00:00Z",
+    "metered_consumption_kl": 390.33,
+    "night_flow_kl_h": 11.38,
+    "inflow_kl": 397.42,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-16T00:00:00Z",
+    "metered_consumption_kl": 402.77,
+    "night_flow_kl_h": 11.31,
+    "inflow_kl": 409.82,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-17T00:00:00Z",
+    "metered_consumption_kl": 399.2,
+    "night_flow_kl_h": 11.42,
+    "inflow_kl": 406.22,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-18T00:00:00Z",
+    "metered_consumption_kl": 394.47,
+    "night_flow_kl_h": 11.1,
+    "inflow_kl": 401.48,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-19T00:00:00Z",
+    "metered_consumption_kl": 404.63,
+    "night_flow_kl_h": 10.92,
+    "inflow_kl": 411.55,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-20T00:00:00Z",
+    "metered_consumption_kl": 396.68,
+    "night_flow_kl_h": 10.89,
+    "inflow_kl": 403.42,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-21T00:00:00Z",
+    "metered_consumption_kl": 422.39,
+    "night_flow_kl_h": 11.0,
+    "inflow_kl": 429.21,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-22T00:00:00Z",
+    "metered_consumption_kl": 404.35,
+    "night_flow_kl_h": 11.03,
+    "inflow_kl": 411.3,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-23T00:00:00Z",
+    "metered_consumption_kl": 398.05,
+    "night_flow_kl_h": 11.39,
+    "inflow_kl": 405.35,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-24T00:00:00Z",
+    "metered_consumption_kl": 393.61,
+    "night_flow_kl_h": 11.11,
+    "inflow_kl": 400.57,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-25T00:00:00Z",
+    "metered_consumption_kl": 389.36,
+    "night_flow_kl_h": 11.15,
+    "inflow_kl": 396.08,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-26T00:00:00Z",
+    "metered_consumption_kl": 382.79,
+    "night_flow_kl_h": 10.71,
+    "inflow_kl": 389.39,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-27T00:00:00Z",
+    "metered_consumption_kl": 386.1,
+    "night_flow_kl_h": 11.35,
+    "inflow_kl": 393.09,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-28T00:00:00Z",
+    "metered_consumption_kl": 399.46,
+    "night_flow_kl_h": 11.15,
+    "inflow_kl": 406.55,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-29T00:00:00Z",
+    "metered_consumption_kl": 395.6,
+    "night_flow_kl_h": 11.31,
+    "inflow_kl": 402.78,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-11-30T00:00:00Z",
+    "metered_consumption_kl": 398.81,
+    "night_flow_kl_h": 10.89,
+    "inflow_kl": 405.56,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "ts": "2025-12-01T00:00:00Z",
+    "metered_consumption_kl": 398.0,
+    "night_flow_kl_h": 11.2,
+    "inflow_kl": 405.0,
+    "data_quality_flags": [
+      "ok"
+    ],
+    "ground_truth_tag": null
+  }
+]

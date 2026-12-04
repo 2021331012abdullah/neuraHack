@@ -1,0 +1,158 @@
+{
+    "metrics": {
+        "http_req_blocked": {
+            "avg": 0.007070695791750995,
+            "min": 0,
+            "med": 0,
+            "max": 3.961,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_sending": {
+            "avg": 0.0031371833344964756,
+            "min": 0,
+            "med": 0,
+            "max": 2.1008,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "vus": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "http_reqs": {
+            "count": 14329,
+            "rate": 235.80704096620477
+        },
+        "vus_max": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 14329,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "iterations": {
+            "count": 14329,
+            "rate": 235.80704096620477
+        },
+        "http_req_duration": {
+            "med": 4.237,
+            "max": 117.9128,
+            "p(90)": 6.915360000000001,
+            "p(95)": 8.837239999999992,
+            "avg": 5.12145747086328,
+            "min": 1.0461
+        },
+        "data_received": {
+            "count": 1469043195,
+            "rate": 24175499.25776323
+        },
+        "http_req_connecting": {
+            "p(95)": 0,
+            "avg": 0.006298925256472886,
+            "min": 0,
+            "med": 0,
+            "max": 3.961,
+            "p(90)": 0
+        },
+        "http_req_receiving": {
+            "min": 0,
+            "med": 0.5272,
+            "max": 6.0212,
+            "p(90)": 0.7472000000000011,
+            "p(95)": 1.07436,
+            "avg": 0.46020572963919354
+        },
+        "accepted_report_writes": {
+            "count": 12,
+            "rate": 0.197479551370958,
+            "thresholds": {
+                "count>0": false
+            }
+        },
+        "http_req_waiting": {
+            "avg": 4.658114557889605,
+            "min": 1.0245,
+            "med": 3.7248,
+            "max": 117.9128,
+            "p(90)": 6.376680000000001,
+            "p(95)": 8.15208
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 14329,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "http_req_duration{endpoint:queue}": {
+            "min": 1.0461,
+            "med": 4.2366,
+            "max": 117.4604,
+            "p(90)": 6.90656,
+            "p(95)": 8.762719999999982,
+            "avg": 5.073251344555423,
+            "thresholds": {
+                "p(95)<250": false
+            }
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 4.237,
+            "max": 117.9128,
+            "p(90)": 6.915360000000001,
+            "p(95)": 8.837239999999992,
+            "avg": 5.12145747086328,
+            "min": 1.0461
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0
+        },
+        "iteration_duration": {
+            "avg": 209.767224760974,
+            "min": 201.3137,
+            "med": 204.8141,
+            "max": 5122.0904,
+            "p(90)": 207.5956,
+            "p(95)": 209.43959999999998
+        },
+        "data_sent": {
+            "count": 1149370,
+            "rate": 18914.755996603166
+        }
+    },
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "ranked response": {
+                "name": "ranked response",
+                "path": "::ranked response",
+                "id": "ed1e1a2995d90bf9d7f726f874f326e0",
+                "passes": 14317,
+                "fails": 0
+            },
+            "one report accepted": {
+                "fails": 0,
+                "name": "one report accepted",
+                "path": "::one report accepted",
+                "id": "621e387be1b3a24e5e660f3b8b7b639c",
+                "passes": 12
+            }
+        },
+        "name": "",
+        "path": ""
+    }
+}

@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    image: neurahack-waterops:desk-v4.1
+    ports:
+      - "127.0.0.1:${NEURAHACK_PORT:-8000}:8000"
+    environment:
+      GEMINI_MODE: ${GEMINI_MODE:-race}
+      GEMINI_MODELS: ${GEMINI_MODELS:-gemini-3.1-flash-lite,gemini-3.5-flash,gemini-3.5-flash-lite}
+      GEMINI_API_KEYS: ${GEMINI_API_KEYS:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_TIMEOUT_SECONDS: ${GEMINI_TIMEOUT_SECONDS:-10}
+      NEURAHACK_DB: /state/desk.sqlite3
+    volumes:
+      - desk-state:/state
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  k6:
+    image: grafana/k6:2.4.0
+    profiles: ["loadtest"]
+    depends_on:
+      app:
+        condition: service_healthy
+    volumes:
+      - ./tests/queue.k6.js:/tests/queue.k6.js:ro
+    entrypoint: ["k6", "run", "/tests/queue.k6.js"]
+    environment:
+      QUEUE_URL: http://app:8000/api/queue
+volumes:
+  desk-state:

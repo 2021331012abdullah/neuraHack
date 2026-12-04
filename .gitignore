@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+state/
+*.pyc
+*.pyo
+*.db
+*.sqlite3
+*.log
+.env
+.env.*
+gemini/
+gemini_first_suggestion.html
+gemini_first_suggestion_files/
+codex_submission_v4.zip
+onnx_embed_bundle_v4.zip

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <meta name="description" content="NeuraHack operator desk for water-loss investigations, crew assignment and scenario replay">
+  <title>Water Operations · NeuraHack</title>
+  <link rel="stylesheet" href="/static/desk.css">
+  <script src="/static/desk.js" defer></script>
+  <script src="/static/review.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="brand"><span class="mark" aria-hidden="true">W</span><div>Water Operations<small>NEURAHACK 2026</small></div></div>
+      <nav aria-label="Operator views">
+        <button data-view="queue" aria-current="page">Shift queue</button>
+        <button data-view="map">DMA map</button>
+        <button data-view="cases">Cases &amp; audit</button>
+        <button data-view="replay">Replay lab</button>
+      </nav>
+      <div id="live-status" class="system-status" role="status">Connecting</div>
+    </div>
+  </header>
+  <main>
+    <div id="notice" role="status" hidden></div>
+    <div id="overview"></div>
+    <div id="replay-toolbar"></div>
+    <div id="replay-notice" role="status"></div>
+    <div id="workspace" aria-busy="true"><p>Loading the shift…</p></div>
+  </main>
+  <dialog id="review-dialog" aria-labelledby="review-heading"><div class="panel-head"><h2 id="review-heading"></h2><button class="btn" type="button">Close</button></div><div class="review-body" aria-live="polite"></div></dialog>
+  <footer><span>Synthetic utility data</span><span id="version"></span></footer>
+</body>
+</html>

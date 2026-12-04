@@ -1,0 +1,91 @@
+{
+  "model_id": "kazalbrur/bangla-embed-e5-small-banglish",
+  "finetuned": true,
+  "embedding_dim": 1024,
+  "max_length": 128,
+  "prefix_passage": "passage: ",
+  "prefix_query": "query: ",
+  "pad_token_id": 1,
+  "pad_token": "<pad>",
+  "accepts_token_type_ids": false,
+  "onnx_file": "model_int8.onnx",
+  "quantization": "qint8",
+  "recommended_dup_threshold": 0.713,
+  "split_audit": {
+    "seed": 42,
+    "components": 277,
+    "train_pairs": 11000,
+    "val_pairs": 1481,
+    "shared_texts": 0,
+    "shared_pairs": 0,
+    "scenario_b_text_collisions": 0
+  },
+  "scenario_b": {
+    "tfidf": {
+      "threshold": 0.7,
+      "direct_found": 3,
+      "direct_total": 4,
+      "transitive_found": 3,
+      "transitive_total": 6,
+      "unannotated_candidates": 0,
+      "candidates": 6,
+      "cross_script_found": false
+    },
+    "onnx": {
+      "threshold": 0.713,
+      "direct_found": 4,
+      "direct_total": 4,
+      "transitive_found": 6,
+      "transitive_total": 6,
+      "unannotated_candidates": 14,
+      "candidates": 24,
+      "cross_script_found": true
+    }
+  },
+  "training_data_summary": {
+    "synthetic_batch_files": [
+      "dhaka_nrw_synth_batch_01.json",
+      "dhaka_nrw_synth_batch_02.json",
+      "dhaka_nrw_synth_batch_03.json",
+      "dhaka_nrw_synth_batch_04.json",
+      "dhaka_nrw_synth_batch_05.json"
+    ],
+    "datapack_loaded": true,
+    "train_pairs": 11000,
+    "val_pairs": 1481,
+    "merged_gazetteer_entries": 107
+  },
+  "validation": {
+    "base_pytorch": {
+      "roc_auc": 0.7903,
+      "best_f1": 0.4242,
+      "best_threshold": 0.5,
+      "pos_mean_sim": 0.4328,
+      "neg_mean_sim": 0.3042,
+      "hard_neg_mean_sim": 0.352,
+      "pos_minus_hard_neg_margin": 0.0808
+    },
+    "finetuned_pytorch": {
+      "roc_auc": 0.9279,
+      "best_f1": 0.8895,
+      "best_threshold": 0.68,
+      "pos_mean_sim": 0.7964,
+      "neg_mean_sim": 0.6234,
+      "hard_neg_mean_sim": 0.6677,
+      "pos_minus_hard_neg_margin": 0.1286
+    },
+    "final_onnx": {
+      "candidate_precision_at_threshold": 0.8464203233256351,
+      "candidate_recall_at_threshold": 0.8993865030674847,
+      "onnx_roc_auc": 0.9228,
+      "onnx_best_f1": 0.8785,
+      "onnx_f1_optimal_threshold": 0.69,
+      "recommended_dup_threshold": 0.713,
+      "pos_mean_sim": 0.7966,
+      "hard_neg_mean_sim": 0.6814,
+      "cpu_latency_batch1_ms": 3.08,
+      "cpu_latency_batch16_ms": 43.48,
+      "cpu_latency_per_report_in_burst_ms": 2.72
+    }
+  }
+}

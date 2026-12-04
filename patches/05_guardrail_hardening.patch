@@ -1,0 +1,292 @@
+diff --git a/codex/README.md b/codex/README.md
+index 0699350..ef7bacd 100644
+--- a/codex/README.md
++++ b/codex/README.md
+@@ -160,7 +160,7 @@ docker compose --profile loadtest run --rm -e VUS=10 k6
+ docker compose --profile loadtest run --rm -e VUS=25 k6
+ ```
+ 
+-- **Automated test suite:** **39 passed** in `codex/` (`tests/test_desk.py`, `tests/test_diagnostics.py`, `tests/test_review_workflow.py`), covering opening rank/scores, Scenarios A–E, both B+C orders, `invalid_ingest.csv` rejections, label-leakage isolation, PII log redaction, non-punitive bilingual templates, concurrent crew locks, work blocks, repeated-sensor telemetry follow-ups, partial first meter rows, analyst merge/separation persistence, and causal diagnostics parity.
++- **Automated test suite:** **41 passed** in `codex/` (`tests/test_desk.py`, `tests/test_diagnostics.py`, `tests/test_review_workflow.py`), covering opening rank/scores, Scenarios A–E, both B+C orders, `invalid_ingest.csv` rejections, label-leakage isolation, PII log redaction, non-punitive bilingual templates, concurrent crew locks, work blocks, repeated-sensor telemetry follow-ups, partial first meter rows, analyst merge/separation persistence, causal diagnostics parity, and strict LLM schema/citation/review-flag guardrails.
+ - **Role ablation ([`docs/ABLATION.md`](docs/ABLATION.md)):** Withholding individual evidence sources shows active queue sensitivity — withholding Temporal replaces acoustic actions with telemetry checks; withholding Citizen removes callback actions (`DMA-GUL-014:callback`, `DMA-DHN-003:callback`); withholding Service exposure shifts scores across 5–7 actions; fallback ordering moves 3–5 ranks by SLA urgency.
+ - **Container load & restart verification ([`docs/LOAD_TEST.md`](docs/LOAD_TEST.md)):** Verified on Linux Docker Compose (`neurahack-waterops:desk-v4.1`, `uvicorn --timeout-keep-alive 30`, SQLite WAL volume) across three 60-second `k6` trials with **0 HTTP errors** and **0 failed content checks**:
+   - `10` readers: `2,913` reqs (`48.41 RPS`), `3.92 ms` median, **`6.81 ms` p95**.
+diff --git a/codex/app/handoff.py b/codex/app/handoff.py
+index 0be647b..b778365 100644
+--- a/codex/app/handoff.py
++++ b/codex/app/handoff.py
+@@ -35,17 +35,37 @@ async def make_handoff(snapshot, key, chooser=choose_layout):
+         en, bn = "Review the case with its owner before further work.", "পরবর্তী কাজের আগে দায়িত্বপ্রাপ্ত ব্যক্তির সঙ্গে কেসটি যাচাই করুন।"
+     else:
+         en, bn = row["next_step"], BN_ACTION[action]
++        if needs_review:
++            en += " Human verification required before acting."
++            bn += " পদক্ষেপ নেওয়ার আগে মানব যাচাই প্রয়োজন।"
+     if row and row.get("crew_skill") and not row["eligible_crews"] and status == "unassigned":
+         en += " No crew is eligible for assignment."
+         bn += " বর্তমানে কোনো উপযুক্ত ক্রু নিয়োগ করা যাবে না।"
+     owner = case.get("owner")
+-    refs = row.get("evidence_refs")
++    refs = list(row.get("evidence_refs") or []) if "evidence_refs" in row else None
+     if refs is None:
+         order = next((o for o in area["work_orders"] if o["wo_id"] == case.get("wo_id")), None)
+-        refs = decision_references(area, action, order, None, snapshot["as_of"])
++        refs = list(decision_references(area, action, order, None, snapshot["as_of"]))
++    count = area["reports"]["raw"]
++    if count and not any(r["kind"] == "Citizen report group" for r in refs):
++        items = {item["report_id"]: item for item in area["reports"]["items"]}
++        for group_id, ids in area["reports"]["groups"].items():
++            group_items = [items[key_id] for key_id in ids if key_id in items]
++            if group_items:
++                refs.append({
++                    "kind": "Citizen report group",
++                    "id": group_id,
++                    "usage": "Resolved reports in six-hour window",
++                    "at": max(item["ts"] for item in group_items),
++                    "fields": {
++                        "report_ids": ids,
++                        "channels": sorted({item["channel"] for item in group_items}),
++                        "location_methods": sorted({item["location_method"] for item in group_items}),
++                    },
++                })
+     lines = []
+-    def add(en, bn, kind):
+-        lines.append({"en": en, "bn": bn, "refs": [i for i,r in enumerate(refs) if r["kind"] == kind]})
++    def add(en, bn, *kinds):
++        lines.append({"en": en, "bn": bn, "refs": [i for i, r in enumerate(refs) if r["kind"] in kinds]})
+     current = area["temporal"]["latest"]
+     if current:
+         stamp = current["ts"]
+@@ -55,14 +75,25 @@ async def make_handoff(snapshot, key, chooser=choose_layout):
+         gap = area["temporal"]["gap"]
+         if gap is not None:
+             add(f"Water-balance gap {gap} kL/day.", f"পানির হিসাবের ব্যবধান {gap} কিলোলিটার/দিন।", "Meter observation")
+-    count = area["reports"]["raw"]
+-    add(f"{count} reports in six hours.", f"গত ছয় ঘণ্টায় {count}টি অভিযোগ।", "Citizen report group")
++    if count:
++        add(f"{count} reports in six hours.", f"গত ছয় ঘণ্টায় {count}টি অভিযোগ।", "Citizen report group")
++    else:
++        add("No citizen reports in six hours.", "গত ছয় ঘণ্টায় কোনো অভিযোগ আসেনি।")
+     if choice["layout"]["order"] == "reports_first":
+         lines.insert(0, lines.pop())
+     pressure = area["pressure"]["status"]
+     confidence = area["physical_confidence"]
++    pressure_kinds = [k for k in ("Pressure feed status", "Pressure event") if any(r["kind"] == k for r in refs)]
++    if not pressure_kinds and any(r["kind"] == "Meter observation" for r in refs):
++        pressure_kinds = ["Meter observation"]
+     add(f"Pressure feed {pressure}. Physical confidence {confidence}.",
+-        f"চাপের তথ্যের অবস্থা { {'live':'সচল','offline':'বন্ধ','stale':'পুরোনো'}.get(pressure,'অজানা') }। ভৌত প্রমাণের আস্থা {BN_CONF.get(confidence,'অনিশ্চিত')}।", "Pressure feed status")
++        f"চাপের তথ্যের অবস্থা { {'live':'সচল','offline':'বন্ধ','stale':'পুরোনো'}.get(pressure,'অজানা') }। ভৌত প্রমাণের আস্থা {BN_CONF.get(confidence,'অনিশ্চিত')}।",
++        *pressure_kinds)
++    unavailable = snapshot.get("unavailable_roles") or []
++    if unavailable or row.get("fallback"):
++        labels = ", ".join(unavailable) if unavailable else "ranker"
++        add(f"System fallback active ({labels} unavailable). Generic safeguard: verify evidence manually before acting.",
++            "সিস্টেম বিকল্প মোডে চলছে। সাধারণ সতর্কতা: পদক্ষেপ নেওয়ার আগে নিজে প্রমাণ যাচাই করুন।")
+     return {"case_id": key, "owner": owner, "status": status, "dma": area["name"],
+             "snapshot_id": snapshot["snapshot_id"], "as_of": snapshot["as_of"], "generation": choice,
+             "heading_en": "Shift handoff" if choice["layout"]["style"] == "shift" else "Case brief",
+diff --git a/codex/app/llm.py b/codex/app/llm.py
+index d7636d7..9c02abb 100644
+--- a/codex/app/llm.py
++++ b/codex/app/llm.py
+@@ -2,8 +2,8 @@
+ import asyncio
+ from dataclasses import dataclass, field
+ import json
++import math
+ import os
+-import re
+ import sys
+ 
+ import httpx
+@@ -33,9 +33,12 @@ class Settings:
+         keys = tuple(dict.fromkeys(part.split()[-1] for part in raw.split(",") if part.strip()))
+         models = tuple(dict.fromkeys(x.strip() for x in os.getenv("GEMINI_MODELS", ",".join(MODELS)).split(",") if x.strip()))
+         mode = os.getenv("GEMINI_MODE", "race").strip().lower()
+-        if mode not in {"race", "single", "off"} or not all(m in MODELS for m in models):
++        if mode not in {"race", "single", "off"} or not models or not all(m in MODELS for m in models):
+             raise ValueError("Invalid Gemini mode or model selection")
+-        return cls(keys[:7], models, mode, min(30, max(1, float(os.getenv("GEMINI_TIMEOUT_SECONDS", 10)))))
++        raw_timeout = float(os.getenv("GEMINI_TIMEOUT_SECONDS", 10))
++        if not math.isfinite(raw_timeout):
++            raise ValueError("Invalid Gemini timeout")
++        return cls(keys[:7], models, mode, min(30, max(1, raw_timeout)))
+ 
+     def targets(self):
+         if self.mode == "off":
+@@ -47,7 +50,8 @@ class Settings:
+ async def generate(client, key, model, context):
+     schema = {"type": "object", "properties": {
+         "style": {"type": "string", "enum": list(STYLES)},
+-        "order": {"type": "string", "enum": list(ORDERS)}}, "required": ["style", "order"]}
++        "order": {"type": "string", "enum": list(ORDERS)}},
++        "required": ["style", "order"], "additionalProperties": False}
+     response = await client.post(
+         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+         headers={"x-goog-api-key": key}, json={
+@@ -55,10 +59,14 @@ async def generate(client, key, model, context):
+             "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": schema,
+                                  "temperature": 0, "maxOutputTokens": 256}})
+     response.raise_for_status()
+-    candidate = response.json()["candidates"][0]
+-    if candidate.get("finishReason") != "STOP":
++    payload = response.json()
++    candidate = payload["candidates"][0]
++    if not isinstance(candidate, dict) or candidate.get("finishReason") != "STOP":
+         raise ValueError("Incomplete response")
+-    return json.loads("".join(p.get("text", "") for p in candidate["content"]["parts"] if not p.get("thought")))
++    parts = candidate["content"]["parts"]
++    if not isinstance(parts, list):
++        raise ValueError("Malformed response parts")
++    return json.loads("".join(p.get("text", "") for p in parts if isinstance(p, dict) and not p.get("thought")))
+ 
+ 
+ async def choose_layout(context, settings=None, sender=generate):
+@@ -74,7 +82,7 @@ async def choose_layout(context, settings=None, sender=generate):
+                 if (isinstance(result, dict) and set(result) == {"style", "order"}
+                         and result["style"] in STYLES and result["order"] in ORDERS):
+                     return {"layout": result, "source": "gemini", "model": model, "attempts": len(targets)}
+-            except (httpx.HTTPError, KeyError, IndexError, ValueError, TypeError):
++            except (httpx.HTTPError, KeyError, IndexError, ValueError, TypeError, AttributeError, asyncio.TimeoutError):
+                 pass
+         tasks = [asyncio.create_task(attempt(key, model)) for key, model in targets]
+         try:
+@@ -88,4 +96,4 @@ async def choose_layout(context, settings=None, sender=generate):
+             for task in tasks:
+                 task.cancel()
+             await asyncio.gather(*tasks, return_exceptions=True)
+-    return fallback
++    return fallback
+diff --git a/codex/app/static/review.js b/codex/app/static/review.js
+index bfc704e..9929a46 100644
+--- a/codex/app/static/review.js
++++ b/codex/app/static/review.js
+@@ -21,17 +21,21 @@ function refDetails(ref) {
+ function renderHandoff(h) {
+   return '<p class="small muted">' + safe([h.dma,h.case_id,h.snapshot_id,h.as_of].join(' · ')) +
+     '</p><p>Owner / দায়িত্বে · ' + safe(h.owner || 'Unassigned / অনির্ধারিত') + ' · ' + safe(h.status) +
++    (h.review_required ? ' · <span class="pill warn">Human review required</span>' : '') +
+     '</p><div class="handoff-languages">' + ['en','bn'].map(lang => '<section lang="' + lang +
+     '"><h3>' + safe(h['heading_'+lang]) + '</h3><p><strong>' + safe(h['next_'+lang]) +
+     '</strong></p>' + h.lines.map(line => '<p>' + safe(line[lang]) + ' ' + line.refs.map(i =>
+     '<a href="#handoff-ref-' + i + '" data-open-ref="' + i + '">[' + (i+1) + ']</a>').join(' ') +
+     '</p>').join('') + '</section>').join('') + '</div><h3>Evidence at handoff</h3>' +
+     h.references.map((ref,i) => '<div id="handoff-ref-'+i+'">'+refDetails(ref)+'</div>').join('') +
+-    '<p class="small muted">Presentation · ' + safe(h.generation.model || 'Local template') + '</p>';
++    '<p class="small muted">Presentation · ' + safe(h.generation.model ? 'Gemini validated layout · ' + h.generation.model : 'Local template (LLM not used)') + '</p>';
+ }
+ reviewDialog.addEventListener('click', e => {
+   const link = e.target.closest('[data-open-ref]');
+-  if (link) reviewDialog.querySelector('#handoff-ref-'+link.dataset.openRef+' details').open = true;
++  if (!link) return;
++  const idx = Number(link.dataset.openRef);
++  const details = Number.isInteger(idx) ? reviewDialog.querySelector('#handoff-ref-' + idx + ' details') : null;
++  if (details) details.open = true;
+ });
+ function compareFields(before, after) {
+   const names = {rank:'Queue rank',score:'Priority score',confidence:'Confidence',review_required:'Review required',
+diff --git a/codex/tests/test_review_workflow.py b/codex/tests/test_review_workflow.py
+index 6347428..e5dbc3f 100644
+--- a/codex/tests/test_review_workflow.py
++++ b/codex/tests/test_review_workflow.py
+@@ -137,3 +137,99 @@ def test_templates_remain_nonpunitive_all_replays(tmp_path,monkeypatch):
+                 h = api.post("/api/handoff/"+row["id"],params={"snapshot_id":snapshot["snapshot_id"]}).json()
+                 texts = [row["reason"],h["next_en"],h["next_bn"],*(line[k] for line in h["lines"] for k in ("en","bn"))]
+                 assert not any(banned.search(t) for t in texts)
++
++
++def test_generate_http_validation_env_and_timeout_isolation(monkeypatch):
++    import json
++    import pytest
++
++    monkeypatch.setenv("GEMINI_API_KEYS", "personal test-key-1")
++    monkeypatch.setenv("GEMINI_MODELS", " , ")
++    with pytest.raises(ValueError):
++        llm.Settings.load()
++    monkeypatch.setenv("GEMINI_MODELS", llm.MODELS[0])
++    monkeypatch.setenv("GEMINI_TIMEOUT_SECONDS", "nan")
++    with pytest.raises(ValueError):
++        llm.Settings.load()
++    monkeypatch.delenv("GEMINI_TIMEOUT_SECONDS", raising=False)
++    loaded = llm.Settings.load()
++    assert loaded.keys == ("test-key-1",) and loaded.models == (llm.MODELS[0],)
++
++    class FakeResponse:
++        def __init__(self, payload):
++            self._payload = payload
++        def raise_for_status(self):
++            return None
++        def json(self):
++            return self._payload
++
++    class FakeClient:
++        def __init__(self, payload):
++            self._payload = payload
++            self.calls = []
++        async def post(self, url, headers=None, json=None):
++            self.calls.append((url, headers, json))
++            return FakeResponse(self._payload)
++
++    async def exercise():
++        valid_payload = {"candidates": [{"finishReason": "STOP", "content": {"parts": [
++            {"thought": True, "text": "ignoring"},
++            {"text": json.dumps({"style": "brief", "order": "reports_first"})},
++        ]}}]}
++        client = FakeClient(valid_payload)
++        parsed = await llm.generate(client, "secret-key", llm.MODELS[0], {"action": "callback"})
++        assert parsed == {"style": "brief", "order": "reports_first"}
++        url, headers, body = client.calls[0]
++        assert "secret-key" not in url and headers == {"x-goog-api-key": "secret-key"}
++        schema = body["generationConfig"]["responseJsonSchema"]
++        assert schema["additionalProperties"] is False
++
++        for bad_payload in (
++            {"candidates": [{"finishReason": "SAFETY", "content": {"parts": []}}]},
++            {"candidates": [{"finishReason": "STOP", "content": {"parts": [None]}}]},
++            ["unexpected-list"],
++        ):
++            async def bad_sender(_, k, m, ctx):
++                return await llm.generate(FakeClient(bad_payload), k, m, ctx)
++            reply = await llm.choose_layout({}, llm.Settings(("k1",), mode="single", timeout=.5), bad_sender)
++            assert reply["source"] == "template"
++
++        async def mixed_timeout_sender(_, k, m, ctx):
++            if (k, m) == ("k0", llm.MODELS[0]):
++                raise TimeoutError("per-attempt timeout")
++            await asyncio.sleep(.01)
++            return {"style": "shift", "order": "reports_first"}
++
++        race_cfg = llm.Settings(("k0", "k1"), models=(llm.MODELS[0],), mode="race", timeout=.5)
++        raced = await llm.choose_layout({}, race_cfg, mixed_timeout_sender)
++        assert raced["source"] == "gemini" and raced["layout"]["order"] == "reports_first"
++
++    asyncio.run(exercise())
++
++
++def test_handoff_citations_and_review_required_visibility(tmp_path, monkeypatch):
++    monkeypatch.setenv("GEMINI_MODE", "off")
++    with TestClient(create_app(db_path=tmp_path / "desk.db")) as api:
++        opening = api.get("/api/queue").json()
++        open_handoff = api.post("/api/handoff/DMA-GUL-014:acoustic", params={"snapshot_id": opening["snapshot_id"]}).json()
++        pressure_line = next(line for line in open_handoff["lines"] if line["en"].startswith("Pressure feed "))
++        assert pressure_line["refs"], "Expected opening pressure/confidence line to cite snapshot evidence"
++
++        b_snap = api.post("/api/replays", json={"scenarios": ["B"]}).json()
++        b_handoff = api.post("/api/handoff/DMA-DHN-003:callback", params={"snapshot_id": b_snap["snapshot_id"]}).json()
++        assert b_handoff["review_required"] is True
++        assert "Human verification required" in b_handoff["next_en"]
++        assert "মানব যাচাই" in b_handoff["next_bn"]
++        report_line = next(line for line in b_handoff["lines"] if "reports in six hours" in line["en"])
++        assert report_line["refs"]
++        assert all(b_handoff["references"][i]["kind"] == "Citizen report group" for i in report_line["refs"])
++
++        c_snap = api.post("/api/replays", json={"scenarios": ["C"]}).json()
++        tel_handoff = api.post("/api/handoff/DMA-GUL-014:telemetry", params={"snapshot_id": c_snap["snapshot_id"]}).json()
++        tel_reports = next(line for line in tel_handoff["lines"] if "reports in six hours" in line["en"])
++        assert tel_reports["refs"], "Non-callback telemetry handoff must still cite resolved report groups when count > 0"
++
++        fallback_snap = api.post("/api/outage", json={"component": "ranker"}).json()
++        fb_handoff = api.post("/api/handoff/DMA-GUL-014:telemetry", params={"snapshot_id": fallback_snap["snapshot_id"]}).json()
++        assert fb_handoff["review_required"] is True
++        assert any("Generic safeguard:" in line["en"] for line in fb_handoff["lines"])

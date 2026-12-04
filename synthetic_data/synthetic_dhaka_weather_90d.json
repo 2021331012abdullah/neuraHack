@@ -1,0 +1,667 @@
+[
+  {
+    "date_utc": "2025-08-30",
+    "dhaka_tmax_c": 34.7,
+    "dhaka_humidity_pct": 60,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-08-31",
+    "dhaka_tmax_c": 34.3,
+    "dhaka_humidity_pct": 55,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-01",
+    "dhaka_tmax_c": 34.5,
+    "dhaka_humidity_pct": 63,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-02",
+    "dhaka_tmax_c": 34.3,
+    "dhaka_humidity_pct": 65,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-03",
+    "dhaka_tmax_c": 35.0,
+    "dhaka_humidity_pct": 63,
+    "rainfall_mm": 13.8,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-04",
+    "dhaka_tmax_c": 34.7,
+    "dhaka_humidity_pct": 60,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-05",
+    "dhaka_tmax_c": 33.8,
+    "dhaka_humidity_pct": 58,
+    "rainfall_mm": 0.0,
+    "is_friday": 1
+  },
+  {
+    "date_utc": "2025-09-06",
+    "dhaka_tmax_c": 33.2,
+    "dhaka_humidity_pct": 71,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-07",
+    "dhaka_tmax_c": 32.2,
+    "dhaka_humidity_pct": 66,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-08",
+    "dhaka_tmax_c": 30.2,
+    "dhaka_humidity_pct": 70,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-09",
+    "dhaka_tmax_c": 28.5,
+    "dhaka_humidity_pct": 76,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-10",
+    "dhaka_tmax_c": 29.7,
+    "dhaka_humidity_pct": 71,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-11",
+    "dhaka_tmax_c": 31.0,
+    "dhaka_humidity_pct": 63,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-12",
+    "dhaka_tmax_c": 32.9,
+    "dhaka_humidity_pct": 69,
+    "rainfall_mm": 0.0,
+    "is_friday": 1
+  },
+  {
+    "date_utc": "2025-09-13",
+    "dhaka_tmax_c": 35.2,
+    "dhaka_humidity_pct": 63,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-14",
+    "dhaka_tmax_c": 35.9,
+    "dhaka_humidity_pct": 55,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-15",
+    "dhaka_tmax_c": 35.8,
+    "dhaka_humidity_pct": 60,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-16",
+    "dhaka_tmax_c": 33.4,
+    "dhaka_humidity_pct": 67,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-17",
+    "dhaka_tmax_c": 33.6,
+    "dhaka_humidity_pct": 63,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-18",
+    "dhaka_tmax_c": 32.8,
+    "dhaka_humidity_pct": 72,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-19",
+    "dhaka_tmax_c": 31.8,
+    "dhaka_humidity_pct": 63,
+    "rainfall_mm": 0.0,
+    "is_friday": 1
+  },
+  {
+    "date_utc": "2025-09-20",
+    "dhaka_tmax_c": 31.2,
+    "dhaka_humidity_pct": 72,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-21",
+    "dhaka_tmax_c": 30.6,
+    "dhaka_humidity_pct": 73,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-22",
+    "dhaka_tmax_c": 30.3,
+    "dhaka_humidity_pct": 75,
+    "rainfall_mm": 8.4,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-23",
+    "dhaka_tmax_c": 28.9,
+    "dhaka_humidity_pct": 77,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-24",
+    "dhaka_tmax_c": 31.6,
+    "dhaka_humidity_pct": 67,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-25",
+    "dhaka_tmax_c": 31.6,
+    "dhaka_humidity_pct": 70,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-26",
+    "dhaka_tmax_c": 34.2,
+    "dhaka_humidity_pct": 65,
+    "rainfall_mm": 0.0,
+    "is_friday": 1
+  },
+  {
+    "date_utc": "2025-09-27",
+    "dhaka_tmax_c": 35.8,
+    "dhaka_humidity_pct": 64,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-28",
+    "dhaka_tmax_c": 36.3,
+    "dhaka_humidity_pct": 56,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-29",
+    "dhaka_tmax_c": 34.4,
+    "dhaka_humidity_pct": 63,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-09-30",
+    "dhaka_tmax_c": 31.8,
+    "dhaka_humidity_pct": 76,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-01",
+    "dhaka_tmax_c": 30.7,
+    "dhaka_humidity_pct": 68,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-02",
+    "dhaka_tmax_c": 30.6,
+    "dhaka_humidity_pct": 72,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-03",
+    "dhaka_tmax_c": 31.3,
+    "dhaka_humidity_pct": 70,
+    "rainfall_mm": 0.0,
+    "is_friday": 1
+  },
+  {
+    "date_utc": "2025-10-04",
+    "dhaka_tmax_c": 30.0,
+    "dhaka_humidity_pct": 72,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-05",
+    "dhaka_tmax_c": 28.3,
+    "dhaka_humidity_pct": 77,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-06",
+    "dhaka_tmax_c": 28.9,
+    "dhaka_humidity_pct": 81,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-07",
+    "dhaka_tmax_c": 28.8,
+    "dhaka_humidity_pct": 73,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-08",
+    "dhaka_tmax_c": 30.1,
+    "dhaka_humidity_pct": 68,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-09",
+    "dhaka_tmax_c": 32.1,
+    "dhaka_humidity_pct": 68,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-10",
+    "dhaka_tmax_c": 34.0,
+    "dhaka_humidity_pct": 63,
+    "rainfall_mm": 0.0,
+    "is_friday": 1
+  },
+  {
+    "date_utc": "2025-10-11",
+    "dhaka_tmax_c": 34.7,
+    "dhaka_humidity_pct": 61,
+    "rainfall_mm": 8.4,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-12",
+    "dhaka_tmax_c": 33.8,
+    "dhaka_humidity_pct": 65,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-13",
+    "dhaka_tmax_c": 31.7,
+    "dhaka_humidity_pct": 67,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-14",
+    "dhaka_tmax_c": 30.9,
+    "dhaka_humidity_pct": 66,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-15",
+    "dhaka_tmax_c": 29.2,
+    "dhaka_humidity_pct": 76,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-16",
+    "dhaka_tmax_c": 29.3,
+    "dhaka_humidity_pct": 69,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-17",
+    "dhaka_tmax_c": 29.9,
+    "dhaka_humidity_pct": 77,
+    "rainfall_mm": 0.0,
+    "is_friday": 1
+  },
+  {
+    "date_utc": "2025-10-18",
+    "dhaka_tmax_c": 29.6,
+    "dhaka_humidity_pct": 71,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-19",
+    "dhaka_tmax_c": 28.9,
+    "dhaka_humidity_pct": 79,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-20",
+    "dhaka_tmax_c": 29.1,
+    "dhaka_humidity_pct": 73,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-21",
+    "dhaka_tmax_c": 29.3,
+    "dhaka_humidity_pct": 82,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-22",
+    "dhaka_tmax_c": 30.9,
+    "dhaka_humidity_pct": 72,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-23",
+    "dhaka_tmax_c": 33.5,
+    "dhaka_humidity_pct": 66,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-24",
+    "dhaka_tmax_c": 33.6,
+    "dhaka_humidity_pct": 65,
+    "rainfall_mm": 0.0,
+    "is_friday": 1
+  },
+  {
+    "date_utc": "2025-10-25",
+    "dhaka_tmax_c": 34.1,
+    "dhaka_humidity_pct": 58,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-26",
+    "dhaka_tmax_c": 33.0,
+    "dhaka_humidity_pct": 63,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-27",
+    "dhaka_tmax_c": 32.1,
+    "dhaka_humidity_pct": 71,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-28",
+    "dhaka_tmax_c": 28.0,
+    "dhaka_humidity_pct": 79,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-29",
+    "dhaka_tmax_c": 26.7,
+    "dhaka_humidity_pct": 77,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-30",
+    "dhaka_tmax_c": 27.8,
+    "dhaka_humidity_pct": 84,
+    "rainfall_mm": 4.1,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-10-31",
+    "dhaka_tmax_c": 28.5,
+    "dhaka_humidity_pct": 72,
+    "rainfall_mm": 0.0,
+    "is_friday": 1
+  },
+  {
+    "date_utc": "2025-11-01",
+    "dhaka_tmax_c": 29.8,
+    "dhaka_humidity_pct": 67,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-02",
+    "dhaka_tmax_c": 29.1,
+    "dhaka_humidity_pct": 78,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-03",
+    "dhaka_tmax_c": 29.9,
+    "dhaka_humidity_pct": 74,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-04",
+    "dhaka_tmax_c": 30.4,
+    "dhaka_humidity_pct": 70,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-05",
+    "dhaka_tmax_c": 30.1,
+    "dhaka_humidity_pct": 66,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-06",
+    "dhaka_tmax_c": 32.4,
+    "dhaka_humidity_pct": 65,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-07",
+    "dhaka_tmax_c": 32.9,
+    "dhaka_humidity_pct": 62,
+    "rainfall_mm": 0.0,
+    "is_friday": 1
+  },
+  {
+    "date_utc": "2025-11-08",
+    "dhaka_tmax_c": 33.1,
+    "dhaka_humidity_pct": 65,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-09",
+    "dhaka_tmax_c": 31.1,
+    "dhaka_humidity_pct": 72,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-10",
+    "dhaka_tmax_c": 28.8,
+    "dhaka_humidity_pct": 69,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-11",
+    "dhaka_tmax_c": 25.7,
+    "dhaka_humidity_pct": 80,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-12",
+    "dhaka_tmax_c": 26.0,
+    "dhaka_humidity_pct": 85,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-13",
+    "dhaka_tmax_c": 27.9,
+    "dhaka_humidity_pct": 73,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-14",
+    "dhaka_tmax_c": 27.5,
+    "dhaka_humidity_pct": 75,
+    "rainfall_mm": 0.0,
+    "is_friday": 1
+  },
+  {
+    "date_utc": "2025-11-15",
+    "dhaka_tmax_c": 28.8,
+    "dhaka_humidity_pct": 76,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-16",
+    "dhaka_tmax_c": 30.2,
+    "dhaka_humidity_pct": 65,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-17",
+    "dhaka_tmax_c": 31.7,
+    "dhaka_humidity_pct": 73,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-18",
+    "dhaka_tmax_c": 31.0,
+    "dhaka_humidity_pct": 73,
+    "rainfall_mm": 11.8,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-19",
+    "dhaka_tmax_c": 31.8,
+    "dhaka_humidity_pct": 64,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-20",
+    "dhaka_tmax_c": 31.8,
+    "dhaka_humidity_pct": 71,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-21",
+    "dhaka_tmax_c": 31.4,
+    "dhaka_humidity_pct": 73,
+    "rainfall_mm": 0.0,
+    "is_friday": 1
+  },
+  {
+    "date_utc": "2025-11-22",
+    "dhaka_tmax_c": 30.6,
+    "dhaka_humidity_pct": 72,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-23",
+    "dhaka_tmax_c": 28.9,
+    "dhaka_humidity_pct": 71,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-24",
+    "dhaka_tmax_c": 27.6,
+    "dhaka_humidity_pct": 68,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-25",
+    "dhaka_tmax_c": 25.7,
+    "dhaka_humidity_pct": 73,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-26",
+    "dhaka_tmax_c": 25.9,
+    "dhaka_humidity_pct": 72,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-27",
+    "dhaka_tmax_c": 26.5,
+    "dhaka_humidity_pct": 83,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-28",
+    "dhaka_tmax_c": 27.1,
+    "dhaka_humidity_pct": 77,
+    "rainfall_mm": 0.0,
+    "is_friday": 1
+  },
+  {
+    "date_utc": "2025-11-29",
+    "dhaka_tmax_c": 29.8,
+    "dhaka_humidity_pct": 73,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-11-30",
+    "dhaka_tmax_c": 30.0,
+    "dhaka_humidity_pct": 76,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-12-01",
+    "dhaka_tmax_c": 30.3,
+    "dhaka_humidity_pct": 72,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  },
+  {
+    "date_utc": "2025-12-02",
+    "dhaka_tmax_c": 29.6,
+    "dhaka_humidity_pct": 74,
+    "rainfall_mm": 0.0,
+    "is_friday": 0
+  }
+]

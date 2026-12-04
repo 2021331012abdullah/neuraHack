@@ -1,0 +1,58 @@
+{
+  "batches_loaded": 5,
+  "total_clusters": 150,
+  "train_clusters": 120,
+  "val_clusters": 30,
+  "total_unique_messages": 1200,
+  "train_val_text_overlap": 0,
+  "issue_type_counts": {
+    "pipe_burst": 19,
+    "billing_dispute": 15,
+    "underground_leak": 16,
+    "valve_joint_leak": 18,
+    "scheduled_maintenance": 12,
+    "low_pressure": 15,
+    "water_quality": 14,
+    "no_water_outage": 14,
+    "viral_rumor_unverified": 13,
+    "heat_demand_drop": 14
+  },
+  "dma_counts": {
+    "DMA-GUL-014": 23,
+    "DMA-DHN-003": 20,
+    "DMA-MOT-012": 18,
+    "DMA-BRD-005": 20,
+    "DMA-JTR-002": 18,
+    "DMA-MDP-007": 17,
+    "DMA-MDP-019": 16,
+    "DMA-UTT-011": 18
+  },
+  "train_pair_stats": {
+    "pool_positives": 3360,
+    "pool_hard_negatives": 4422,
+    "pool_easy_negatives": 5090,
+    "selected_positives": 2450,
+    "selected_hard_negatives": 3150,
+    "selected_easy_negatives": 1400,
+    "selected_total": 7000
+  },
+  "train_max_pair_stats": {
+    "pool_positives": 3360,
+    "pool_hard_negatives": 4422,
+    "pool_easy_negatives": 5090,
+    "selected_positives": 3360,
+    "selected_hard_negatives": 4320,
+    "selected_easy_negatives": 1920,
+    "selected_total": 9600
+  },
+  "val_pair_stats": {
+    "pool_positives": 840,
+    "pool_hard_negatives": 258,
+    "pool_easy_negatives": 331,
+    "selected_positives": 840,
+    "selected_hard_negatives": 258,
+    "selected_easy_negatives": 331,
+    "selected_total": 1429
+  },
+  "gazetteer_entries": 89
+}

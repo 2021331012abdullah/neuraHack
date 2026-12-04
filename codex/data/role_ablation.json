@@ -1,0 +1,339 @@
+{
+  "Opening": {
+    "full": [
+      "DMA-GUL-014:acoustic",
+      "DMA-MDP-007:acoustic",
+      "DMA-JTR-002:review",
+      "DMA-GUL-014:callback",
+      "DMA-DHN-003:review"
+    ],
+    "variants": {
+      "Temporal": {
+        "top_five": [
+          "DMA-GUL-014:telemetry",
+          "DMA-JTR-002:telemetry",
+          "DMA-MDP-007:telemetry",
+          "DMA-DHN-003:telemetry",
+          "DMA-MDP-019:telemetry"
+        ],
+        "entered": [
+          "DMA-DHN-003:telemetry",
+          "DMA-GUL-014:telemetry",
+          "DMA-JTR-002:telemetry",
+          "DMA-MDP-007:telemetry",
+          "DMA-MDP-019:telemetry"
+        ],
+        "left": [
+          "DMA-DHN-003:review",
+          "DMA-GUL-014:acoustic",
+          "DMA-GUL-014:callback",
+          "DMA-JTR-002:review",
+          "DMA-MDP-007:acoustic"
+        ],
+        "rank_changes": 1
+      },
+      "Pressure": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-MDP-007:acoustic",
+          "DMA-JTR-002:review",
+          "DMA-GUL-014:callback",
+          "DMA-DHN-003:review"
+        ],
+        "entered": [],
+        "left": [],
+        "rank_changes": 0
+      },
+      "Citizen": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-MDP-007:acoustic",
+          "DMA-JTR-002:review",
+          "DMA-DHN-003:review"
+        ],
+        "entered": [],
+        "left": [
+          "DMA-GUL-014:callback"
+        ],
+        "rank_changes": 1
+      },
+      "Service exposure": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-MDP-007:acoustic",
+          "DMA-JTR-002:review",
+          "DMA-GUL-014:callback",
+          "DMA-DHN-003:review"
+        ],
+        "entered": [],
+        "left": [],
+        "rank_changes": 0
+      },
+      "Fallback ordering": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-JTR-002:review",
+          "DMA-MDP-007:acoustic",
+          "DMA-DHN-003:review",
+          "DMA-GUL-014:callback"
+        ],
+        "entered": [],
+        "left": [],
+        "rank_changes": 4
+      }
+    }
+  },
+  "B": {
+    "full": [
+      "DMA-GUL-014:acoustic",
+      "DMA-MDP-007:acoustic",
+      "DMA-DHN-003:callback",
+      "DMA-JTR-002:review",
+      "DMA-GUL-014:callback"
+    ],
+    "variants": {
+      "Temporal": {
+        "top_five": [
+          "DMA-GUL-014:telemetry",
+          "DMA-JTR-002:telemetry",
+          "DMA-MDP-007:telemetry",
+          "DMA-DHN-003:telemetry",
+          "DMA-MDP-019:telemetry"
+        ],
+        "entered": [
+          "DMA-DHN-003:telemetry",
+          "DMA-GUL-014:telemetry",
+          "DMA-JTR-002:telemetry",
+          "DMA-MDP-007:telemetry",
+          "DMA-MDP-019:telemetry"
+        ],
+        "left": [
+          "DMA-DHN-003:callback",
+          "DMA-GUL-014:acoustic",
+          "DMA-GUL-014:callback",
+          "DMA-JTR-002:review",
+          "DMA-MDP-007:acoustic"
+        ],
+        "rank_changes": 2
+      },
+      "Pressure": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-MDP-007:acoustic",
+          "DMA-DHN-003:callback",
+          "DMA-JTR-002:review",
+          "DMA-GUL-014:callback"
+        ],
+        "entered": [],
+        "left": [],
+        "rank_changes": 0
+      },
+      "Citizen": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-MDP-007:acoustic",
+          "DMA-JTR-002:review",
+          "DMA-DHN-003:review"
+        ],
+        "entered": [
+          "DMA-DHN-003:review"
+        ],
+        "left": [
+          "DMA-DHN-003:callback",
+          "DMA-GUL-014:callback"
+        ],
+        "rank_changes": 1
+      },
+      "Service exposure": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-MDP-007:acoustic",
+          "DMA-DHN-003:callback",
+          "DMA-JTR-002:review",
+          "DMA-GUL-014:callback"
+        ],
+        "entered": [],
+        "left": [],
+        "rank_changes": 0
+      },
+      "Fallback ordering": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-JTR-002:review",
+          "DMA-MDP-007:acoustic",
+          "DMA-DHN-003:callback",
+          "DMA-GUL-014:callback"
+        ],
+        "entered": [],
+        "left": [],
+        "rank_changes": 3
+      }
+    }
+  },
+  "C": {
+    "full": [
+      "DMA-GUL-014:acoustic",
+      "DMA-GUL-014:telemetry",
+      "DMA-MDP-007:acoustic",
+      "DMA-MDP-007:telemetry",
+      "DMA-JTR-002:review"
+    ],
+    "variants": {
+      "Temporal": {
+        "top_five": [
+          "DMA-GUL-014:telemetry",
+          "DMA-JTR-002:telemetry",
+          "DMA-MDP-007:telemetry",
+          "DMA-DHN-003:telemetry",
+          "DMA-MDP-019:telemetry"
+        ],
+        "entered": [
+          "DMA-DHN-003:telemetry",
+          "DMA-JTR-002:telemetry",
+          "DMA-MDP-019:telemetry"
+        ],
+        "left": [
+          "DMA-GUL-014:acoustic",
+          "DMA-JTR-002:review",
+          "DMA-MDP-007:acoustic"
+        ],
+        "rank_changes": 2
+      },
+      "Pressure": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-GUL-014:telemetry",
+          "DMA-MDP-007:acoustic",
+          "DMA-MDP-007:telemetry",
+          "DMA-JTR-002:review"
+        ],
+        "entered": [],
+        "left": [],
+        "rank_changes": 0
+      },
+      "Citizen": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-GUL-014:telemetry",
+          "DMA-MDP-007:acoustic",
+          "DMA-MDP-007:telemetry",
+          "DMA-JTR-002:review"
+        ],
+        "entered": [],
+        "left": [],
+        "rank_changes": 1
+      },
+      "Service exposure": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-GUL-014:telemetry",
+          "DMA-MDP-007:acoustic",
+          "DMA-MDP-007:telemetry",
+          "DMA-JTR-002:review"
+        ],
+        "entered": [],
+        "left": [],
+        "rank_changes": 0
+      },
+      "Fallback ordering": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-GUL-014:telemetry",
+          "DMA-JTR-002:review",
+          "DMA-MDP-007:acoustic",
+          "DMA-MDP-007:telemetry"
+        ],
+        "entered": [],
+        "left": [],
+        "rank_changes": 5
+      }
+    }
+  },
+  "B+C": {
+    "full": [
+      "DMA-GUL-014:acoustic",
+      "DMA-GUL-014:telemetry",
+      "DMA-MDP-007:acoustic",
+      "DMA-MDP-007:telemetry",
+      "DMA-DHN-003:callback"
+    ],
+    "variants": {
+      "Temporal": {
+        "top_five": [
+          "DMA-GUL-014:telemetry",
+          "DMA-JTR-002:telemetry",
+          "DMA-MDP-007:telemetry",
+          "DMA-DHN-003:telemetry",
+          "DMA-MDP-019:telemetry"
+        ],
+        "entered": [
+          "DMA-DHN-003:telemetry",
+          "DMA-JTR-002:telemetry",
+          "DMA-MDP-019:telemetry"
+        ],
+        "left": [
+          "DMA-DHN-003:callback",
+          "DMA-GUL-014:acoustic",
+          "DMA-MDP-007:acoustic"
+        ],
+        "rank_changes": 4
+      },
+      "Pressure": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-GUL-014:telemetry",
+          "DMA-MDP-007:acoustic",
+          "DMA-MDP-007:telemetry",
+          "DMA-DHN-003:callback"
+        ],
+        "entered": [],
+        "left": [],
+        "rank_changes": 0
+      },
+      "Citizen": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-GUL-014:telemetry",
+          "DMA-MDP-007:acoustic",
+          "DMA-MDP-007:telemetry",
+          "DMA-JTR-002:review"
+        ],
+        "entered": [
+          "DMA-JTR-002:review"
+        ],
+        "left": [
+          "DMA-DHN-003:callback"
+        ],
+        "rank_changes": 1
+      },
+      "Service exposure": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-GUL-014:telemetry",
+          "DMA-MDP-007:acoustic",
+          "DMA-MDP-007:telemetry",
+          "DMA-DHN-003:callback"
+        ],
+        "entered": [],
+        "left": [],
+        "rank_changes": 0
+      },
+      "Fallback ordering": {
+        "top_five": [
+          "DMA-GUL-014:acoustic",
+          "DMA-GUL-014:telemetry",
+          "DMA-JTR-002:review",
+          "DMA-MDP-007:acoustic",
+          "DMA-MDP-007:telemetry"
+        ],
+        "entered": [
+          "DMA-JTR-002:review"
+        ],
+        "left": [
+          "DMA-DHN-003:callback"
+        ],
+        "rank_changes": 4
+      }
+    }
+  }
+}

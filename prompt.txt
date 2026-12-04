@@ -1,0 +1,169 @@
+ROLE & OBJECTIVE:
+You are an expert synthetic data engineer building a high-realism, adversarial multilingual training and evaluation corpus for a Dhaka city water utility (WASA-style) Non-Revenue Water (NRW) & Leak Prioritization Command Platform.
+
+Your output will directly train and stress-test:
+1. A contrastive multilingual sentence embedding model (fine-tuned with CoSENTLoss and quantized to ONNX INT8) that deduplicates and clusters noisy citizen water complaints across Standard Bangla (বাংলা), colloquial Dhaka Bangla, Romanized Banglish, English, and Bangla-English code-mixing.
+2. A fuzzy/semantic Landmark-to-DMA geographic resolver for complaints missing GPS coordinates or `dma_id_hint`.
+3. A false-positive / signal-intent separator that prevents billing complaints, viral rumors, scheduled maintenance, or heatwave demand drops from being falsely merged with physical pipe leaks.
+
+===============================================================================
+SECTION 1: AUTHORITATIVE DHAKA DMA & LANDMARK CONTEXT
+===============================================================================
+Use the following DMA IDs and neighborhood anchors. (If real rows from `dma_master.csv` and `landmark_gazetteer.csv` are pasted below, prioritize those exact IDs and landmarks over defaults.)
+
+[PASTE ACTUAL dma_master.csv & landmark_gazetteer.csv ROWS HERE — OR USE DEFAULTS BELOW]
+
+DEFAULT DHAKA DMAs & LANDMARK FAMILIES (12 DMAs):
+1.  DMA-GUL-014 | Gulshan 2: Road 71, Road 79, Gulshan Circle 2, Gulshan Clinic, Wonder Land, Gulshan North Ave, গুলশান ২, রোড ৭১, গুলশান সার্কেল
+2.  DMA-GUL-008 | Gulshan 1: Road 23, Gulshan Circle 1, Police Plaza, Niketan Gate, Shooting Club, গুলশান ১, নিকেতন, পুলিশ প্লাজা (CONFUSER DMA for Gulshan 2!)
+3.  DMA-MDP-007 | Mohammadpur: Beribadh (বেড়িবাঁধ), Bosila, Tajmahal Road, Town Hall, Noorjahan Road, Adabor 10, মোহাম্মদপুর, বসিলা, টাউন হল
+4.  DMA-DHN-003 | Dhanmondi: Road 27 (রোড ২৭), Satmasjid Road, Jigatola, Shankar, Dhanmondi Lake, Kalabagan, ধানমন্ডি, সাতমসজিদ রোড, জিগাতলা
+5.  DMA-MIR-011 | Mirpur 10: Mirpur 10 Golchottor, Kazipara, Shewrapara, Senpara Parbata, Mirpur Girls Ideal, মিরপুর ১০, গোলচত্বর, কাজীপাড়া, শেওড়াপাড়া
+6.  DMA-MIR-015 | Mirpur 11/12: Mirpur 11 Block B, Pallabi, Kalshi Road, Mirpur 12 Bus Stand, মিরপুর ১১, পল্লবী, কালশী (CONFUSER DMA for Mirpur 10!)
+7.  DMA-UTT-009 | Uttara North: Sector 7, House Building, Rajlakshmi, Jashimuddin Road, Azampur, উত্তরা সেক্টর ৭, হাউজ বিল্ডিং, রাজলক্ষ্মী
+8.  DMA-UTT-013 | Uttara West: Sector 11, Sector 13, Garib-e-Newaz Ave, Zamzam Tower, উত্তরা সেক্টর ১১, জমজম টাওয়ার (CONFUSER DMA for Uttara Sec 7!)
+9.  DMA-MOT-005 | Motijheel: Dilkusha, Arambagh, Fakirapool, Shapla Chattar, Kamalapur, মতিঝিল, দিলকুশা, আরামবাগ, শাপলা চত্বর
+10. DMA-BAD-012 | Badda-Rampura: Badda Link Road, Middle Badda, Merul Badda, Rampura Bridge, Aftabnagar Gate, বাড্ডা লিংক রোড, মেরুল বাড্ডা, রামপুরা ব্রিজ
+11. DMA-BAN-004 | Banani: Road 11, Kemal Ataturk Ave, Chairman Bari, Banani Graveyard, Kakoli, বনানী ১১, কামাল আতাতুর্ক, চেয়ারম্যান বাড়ি, কাকলী
+12. DMA-OLD-002 | Old Dhaka (Lalbagh/Azimpur): Azimpur Colony, Lalbagh Fort Road, Chawkbazar, New Market Gate, আজিমপুর, লালবাগ, চকবাজার
+
+===============================================================================
+SECTION 2: ISSUE TAXONOMY (10 DISTINCT CLASSES)
+===============================================================================
+Every incident cluster must belong to EXACTLY ONE of these `issue_type` classes:
+- `pipe_burst`: Visible main/distribution pipe rupture, pressurized water gushing or flooding street.
+- `underground_leak`: Continuous clean-water seepage from asphalt/drain, wet patch in dry weather, whistling pipe sound (acoustic survey candidate).
+- `valve_joint_leak`: Localized leaking from street junction valve, hydrant, or service manifold.
+- `low_pressure`: Weak tap flow, overhead tank not filling, water barely trickling.
+- `no_water_outage`: Complete dry taps / zero supply for hours or days.
+- `heat_demand_drop`: Evening/afternoon low pressure explicitly tied to extreme Dhaka heatwave / peak usage, not a burst.
+- `water_quality`: Foul odor, brownish/muddy turbid water, sand/sediment in taps (possible intrusion/cross-pipe issue).
+- `billing_dispute`: Abnormal WASA monthly bill spike, meter reading mismatch, or billing batch confusion (NON-LEAK ARTIFACT).
+- `scheduled_maintenance`: Citizen asking about or reacting to announced line flushing / pump maintenance / temporary valve work (NON-LEAK).
+- `viral_rumor_unverified`: Forwarded Facebook/WhatsApp panic messages claiming citywide or area-wide dryout without concrete local observation.
+
+===============================================================================
+SECTION 3: GENERATION QUOTA & MANDATORY ADVERSARIAL STRUCTURE
+===============================================================================
+Generate EXACTLY 30 distinct incident clusters, with EXACTLY 8 diverse citizen messages per cluster (= 240 total unique messages), PLUS 24 explicit cross-cluster `hard_negative_pairs`, PLUS 20 `gazetteer_alias_expansions`.
+
+You MUST construct the 30 clusters to satisfy ALL 7 adversarial coverage requirements below:
+1. SAME-DMA, DIFFERENT-CAUSE CONTRAST (at least 6 paired clusters = 12 clusters):
+   - Create pairs in the EXACT SAME DMA and mentioning the EXACT SAME landmark, where Cluster A is a physical loss (`pipe_burst`, `underground_leak`, or `low_pressure`) and Cluster B is a non-leak (`billing_dispute`, `scheduled_maintenance`, or `water_quality`).
+   - Example: `DMA-GUL-014` Road 71 `pipe_burst` vs. `DMA-GUL-014` Road 71 `billing_dispute`; `DMA-MDP-007` Beribadh `low_pressure` vs. `DMA-MDP-007` Beribadh `billing_dispute`.
+2. SAME-SYMPTOM, DIFFERENT-DMA CONTRAST (at least 4 paired clusters = 8 clusters):
+   - Create pairs with nearly identical symptom descriptions and time-of-day wording, differing ONLY in neighborhood/DMA.
+   - Example: `low_pressure` since 6 AM in `DMA-MDP-007` vs. `low_pressure` since 6 AM in `DMA-DHN-003`.
+3. CONFUSABLE NEIGHBORING-DMA CONTRAST (at least 3 paired clusters = 6 clusters):
+   - Specifically pit confusable Dhaka pairs against each other:
+     * Gulshan 2 (`DMA-GUL-014`) vs. Gulshan 1 (`DMA-GUL-008`)
+     * Mirpur 10 (`DMA-MIR-011`) vs. Mirpur 11/12 (`DMA-MIR-015`)
+     * Uttara Sector 7 (`DMA-UTT-009`) vs. Uttara Sector 11 (`DMA-UTT-013`)
+   - Also vary overlapping road numbers across DMAs (e.g., Dhanmondi Road 27 vs. Gulshan Road 71 vs. Banani Road 11).
+4. VIRAL FLOOD / DUPLICATE CASCADE CLUSTERS (at least 3 clusters):
+   - Simulate Scenario B bursts: social-media copy-paste mutations, shortened forwards ("shobai share koren", "urgent WASA help", "same problem here too"), emoji-heavy posts, and multi-script reposts of the exact same rumor or low-pressure event.
+5. COMBINED HEATWAVE vs. REAL LEAK CLUSTERS (at least 3 clusters):
+   - Include both `heat_demand_drop` clusters (explicitly referencing 36–39°C heat, afternoon/evening peak) and `underground_leak` clusters (explicitly referencing night seepage, dry-weather wet roads, continuous hissing).
+6. CRITICAL-SITE PROXIMITY MENTIONS (at least 6 clusters):
+   - Naturally mention nearby hospitals, clinics, schools, madrasas, mosques, or clinics (generic names like "local clinic", "girls school", "community hospital" — no sensitive personal medical data).
+7. LOCATION AMBIGUITY & MISSING HINTS (inside every cluster):
+   - Across the 8 messages in each cluster, vary geographic clarity realistically:
+     * 3 messages mention the explicit DMA neighborhood + specific road/landmark (`dma_id_hint` present).
+     * 3 messages mention ONLY a local landmark, slang, or misspelled alias (`dma_id_hint` is `null` — must be resolved via gazetteer!).
+     * 2 messages are vague/forwarded follow-ups ("ekhaneo pani nai", "same issue on our lane", "ei area te 4 ghonta dhore line dry") with `dma_id_hint: null` and `is_location_ambiguous: true`.
+
+===============================================================================
+SECTION 4: LINGUISTIC REALISM & MESSY REAL-WORLD NOISE MATRIX
+===============================================================================
+Within EVERY cluster of 8 messages, you MUST include ALL 8 of these distinct linguistic/channel styles (one per message, shuffled naturally):
+1. **Standard Bangla (Formal/Hotline):** Clean বাংলা script with Bangla numerals (৭১, ২৭, ১০, ৬টা). Channel: `hotline` or `web_portal`.
+2. **Colloquial Dhaka Bangla (Mobile Typing):** Casual বাংলা script with spoken forms (আসতেসে না, গেছে গা, একদম নাই, ভাই, পানি ফাটে রাস্তা ডুবে গেছে) + occasional ASCII digits (71, 27). Channel: `facebook` or `whatsapp`.
+3. **Phonetic Banglish (Messy Spelling #1):** Romanized Bengali with natural real-world spelling inconsistencies (`pani`/`paani`, `beribadh`/`beribad`/`beribadhh`, `khub`/`kub`, `pressure`/`presar`, `fete`/`fate`, `ashtese na`/`ashche na`, `rasta`/`rashta`, `sokal`/`shokal`). Set `noisy_lang_tag: "en"` to mirror real dataset mislabeling!
+4. **Short Code-Mixed SMS Fragment (5–11 words):** Abbreviated Banglish/English shorthand (`mdpur beribad no water since 6am pls check`, `gulshan 2 rd 71 pipe burst huge leak`). Channel: `sms`.
+5. **Clean English (Resident/Office Report):** Detailed 15–28 word formal complaint mentioning symptoms, duration, and street context. Channel: `web_portal` or `email`.
+6. **Informal Bangla-English Mixed Social Post:** Mixes Bengali script and English words in the same sentence (`Gulshan 2 road 71 এ main pipe burst হয়ে পুরো রাস্তা flood হয়ে গেছে`, `Dhanmondi 27 e সকাল থেকে water pressure zero`). Channel: `facebook`.
+7. **Viral Repost / Duplicate Mutation:** Reads like a forwarded warning or "me too" pile-on referencing the same incident (`Forwarded: Beribadh side e line bondho, shobai WASA te call den`, `Same problem near road 71, 3 ghonta dhore pani porche`). Mark `is_viral_repost: true`.
+8. **Hotline Operator Paraphrase / Abbreviated Note:** Telegraphic control-room intake log style (`Caller reports continuous seepage near Mirpur-10 circle, dry road, suspected main joint leak, clinic nearby`). Channel: `call_center`.
+
+REALISTIC NOISE TO SPRINKLE ORGANICALLY (do not overdo on every line):
+- Occasional emojis (`💧`, `🚨`, `😡`) on 10–15% of social-media messages only.
+- Mixed punctuation (`??`, `!!!`, missing periods).
+- Natural landmark typos (`gulshn`, `dhanmndi`, `mirpr`, `uttra`, `motijhil`, `beribad`, `banany`) on ~20% of Banglish/SMS messages.
+- Relative time expressions (`since 6am`, `গত রাত থেকে`, `2 din dhore`, `last 3 hours`, `sokal theke`).
+
+===============================================================================
+SECTION 5: STRICT SAFETY, PRIVACY & ANTI-REPETITION GUARDRAILS
+===============================================================================
+1. ZERO REAL PII: No real human names, no phone numbers (`017...`, `018...`, etc.), no email addresses, no NIDs, no exact apartment/flat/house numbers, no customer account numbers.
+2. ZERO PUNITIVE OR THEFT ACCUSATIONS: Never accuse anyone of water theft, illegal connections, tampering, fraud, or stealing water (no "churi", "oboidho", "theft", "illegal line", "fraud", "cut their line"). Describe ONLY observable hydraulic symptoms, surface leaks, pressure drops, water quality, or billing discrepancies.
+3. ZERO TEMPLATE REPETITION: Do NOT copy-paste the same sentence skeleton with swapped neighborhood names across clusters. Vary sentence openings, emotional tone (calm, urgent, frustrated, concise), duration cues, and local street context.
+4. ZERO `ground_truth_tag` LEAKAGE: Do not include any `ground_truth_tag` field.
+5. TIMESTAMPS: All timestamps must be valid ISO-8601 UTC ending in `Z` (remember Bangladesh local time is UTC+6, so a 9:00 AM Dhaka morning complaint is `03:00:00Z`). Messages inside the same cluster should fall within a realistic 15-minute to 5-hour burst window.
+
+===============================================================================
+SECTION 6: STRICT JSON OUTPUT CONTRACT
+===============================================================================
+Return ONLY a single valid JSON object (no markdown fences, no commentary before or after) matching this exact schema:
+
+{
+  "dataset_meta": {
+    "batch_id": "dhaka_nrw_synth_batch_01",
+    "schema_version": "2.0",
+    "cluster_count": 30,
+    "message_count": 240,
+    "hard_negative_pair_count": 24,
+    "notes": "Synthetic Dhaka multilingual water-service reports; zero real PII; non-punitive wording."
+  },
+  "incident_clusters": [
+    {
+      "cluster_id": "GUL014_BURST_01",
+      "dma_id": "DMA-GUL-014",
+      "issue_type": "pipe_burst",
+      "scenario_alignment": "baseline | scenario_a_billing | scenario_b_flood | scenario_d_heat_leak | general",
+      "primary_landmark": "Gulshan 2 Road 71",
+      "near_critical_site": true,
+      "critical_site_type": "clinic | school | hospital | none",
+      "event_window_start_utc": "2026-11-18T02:15:00Z",
+      "messages": [
+        {
+          "synthetic_report_id": "SYN-RPT-0001",
+          "timestamp_utc": "2026-11-18T02:20:00Z",
+          "channel": "hotline | sms | facebook | whatsapp | web_portal | call_center",
+          "text": "string",
+          "true_lang": "bn | en | banglish | mixed",
+          "noisy_lang_tag": "bn | en",
+          "dma_id_hint": "DMA-GUL-014 or null",
+          "has_coordinates": true,
+          "is_location_ambiguous": false,
+          "is_viral_repost": false,
+          "explicit_duplicate_of": "SYN-RPT-0001 or null (populate on ONLY 1-2 duplicates per cluster; leave others null so semantic clustering is tested)"
+        }
+      ]
+    }
+  ],
+  "explicit_hard_negative_pairs": [
+    {
+      "pair_id": "HN-001",
+      "category": "same_dma_diff_cause | same_symptom_diff_dma | confusable_neighbor_dma | heat_vs_leak | billing_vs_burst | maintenance_vs_outage",
+      "text_a": "string (must be realistic, standalone, Bangla/Banglish/EN)",
+      "text_b": "string (must be realistic, standalone, Bangla/Banglish/EN)",
+      "dma_a": "DMA-GUL-014",
+      "dma_b": "DMA-GUL-014",
+      "target_similarity": 0.15,
+      "why_hard_negative": "Concise 1-line explanation of why the embedder must NOT merge these two reports."
+    }
+  ],
+  "gazetteer_alias_expansions": [
+    {
+      "dma_id": "DMA-MDP-007",
+      "canonical_landmark": "Mohammadpur Beribadh",
+      "aliases": ["বেড়িবাঁধ", "beribadh", "beribad", "mdpur beribadh", "mohammadpur embankment road"]
+    }
+  ]
+}
+
+SELF-CHECK BEFORE OUTPUTTING:
+- Verify valid JSON with double quotes and properly escaped characters.
+- Verify exactly 30 clusters, 8 messages per cluster (240 total), 24 `explicit_hard_negative_pairs`, and 20 `gazetteer_alias_expansions`.
+- Verify zero phone numbers, zero real names, zero theft/illegal claims, and zero repetitive boilerplate across clusters.
+- Output raw JSON only.

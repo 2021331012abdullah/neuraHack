@@ -1,0 +1,660 @@
+[
+  {
+    "landmark_id": "LM-001",
+    "landmark": "Beribadh",
+    "aliases": "বেড়িবাঁধ|বেড়িবাধ|Beribadh|Beri Bandh|Beribandh|মোহাম্মদপুর|Mohammadpur",
+    "dma_id": "DMA-GUL-014",
+    "lat": 23.7563,
+    "lon": 90.3689
+  },
+  {
+    "landmark_id": "LM-002",
+    "landmark": "Dhanmondi 27",
+    "aliases": "ধানমন্ডি ২৭|ধানমন্ডি 27|Dhanmondi 27|Dhanmondi Road 27|Dhanmondi|ধানমন্ডি",
+    "dma_id": "DMA-DHN-003",
+    "lat": 23.7461,
+    "lon": 90.3824
+  },
+  {
+    "landmark_id": "LM-003",
+    "landmark": "Mirpur-10",
+    "aliases": "মিরপুর ১০|মিরপুর-১০|Mirpur 10|Mirpur-10",
+    "dma_id": "DMA-MDP-007",
+    "lat": 23.8066,
+    "lon": 90.3683
+  },
+  {
+    "landmark_id": "LM-004",
+    "landmark": "Jatrabari",
+    "aliases": "যাত্রাবাড়ী|কদমতলী|Jatrabari|Kadamtali",
+    "dma_id": "DMA-JTR-002",
+    "lat": 23.7102,
+    "lon": 90.4431
+  },
+  {
+    "landmark_id": "LM-005",
+    "landmark": "Uttara Sector 7",
+    "aliases": "উত্তরা সেক্টর ৭|Uttara Sector 7|Uttara",
+    "dma_id": "DMA-UTT-011",
+    "lat": 23.8748,
+    "lon": 90.3985
+  },
+  {
+    "landmark_id": "LM-006",
+    "landmark": "Johnson Road",
+    "aliases": "জনসন রোড|Johnson Road",
+    "dma_id": "DMA-BRD-005",
+    "lat": 23.724,
+    "lon": 90.4112
+  },
+  {
+    "landmark_id": "LM-007",
+    "landmark": "Motijheel",
+    "aliases": "মতিঝিল|Motijheel",
+    "dma_id": "DMA-MOT-012",
+    "lat": 23.7308,
+    "lon": 90.4175
+  },
+  {
+    "landmark_id": "LM-008",
+    "landmark": "Mirpur-12",
+    "aliases": "মিরপুর ১২|মিরপুর-১২|পল্লবী|Mirpur 12|Pallabi",
+    "dma_id": "DMA-MDP-019",
+    "lat": 23.8221,
+    "lon": 90.3567
+  },
+  {
+    "landmark": "Mohammadpur Beribadh",
+    "aliases": "Mohammadpur Beribadh|beribad|mohammadpur embankment",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Tajmahal Road & Town Hall",
+    "aliases": "Tajmahal Road & Town Hall|তাজমহল রোড|টাউন হল|tajmahal road|town hall|mdpur town hall|mohammadpur town hall",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Bosila & Adabor",
+    "aliases": "Bosila & Adabor|বসিলা|আদাবর|নূরজাহান রোড|bosila|adabor|adbor|noorjahan road",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Dhanmondi Road 27 West",
+    "aliases": "Dhanmondi Road 27 West|dhanmndi 27|rd 27 west",
+    "dma_id": "DMA-DHN-003",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Satmasjid Road & Jigatola",
+    "aliases": "Satmasjid Road & Jigatola|সাতমসজিদ রোড|জিগাতলা|শংকর|satmasjid road|satmasjid rd|jigatola|shankar|jigatola bus stand",
+    "dma_id": "DMA-DHN-003",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Kalabagan & Dhanmondi Lake",
+    "aliases": "Kalabagan & Dhanmondi Lake|কলাবাগান|ধানমন্ডি লেক|kalabagan|dhanmondi lake|lake side kalabagan",
+    "dma_id": "DMA-DHN-003",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Dilkusha & Shapla Chattar",
+    "aliases": "Dilkusha & Shapla Chattar|দিলকুশা|শাপলা চত্বর|dilkusha|shapla chattar|motijhil dilkusha|motijheel commercial",
+    "dma_id": "DMA-MOT-012",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Arambagh & Fakirapool",
+    "aliases": "Arambagh & Fakirapool|আরামবাগ|ফকিরাপুল|arambagh|fakirapool|arambagh crossing",
+    "dma_id": "DMA-MOT-012",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Kamalapur Commercial Corridor",
+    "aliases": "Kamalapur Commercial Corridor|কমলাপুর|kamalapur|motijhil",
+    "dma_id": "DMA-MOT-012",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Johnson Road & Ray Shaheb Bazar",
+    "aliases": "Johnson Road & Ray Shaheb Bazar|রায় সাহেব বাজার|jhonson rd|ray shaheb bazar|rai shaheb bazar",
+    "dma_id": "DMA-BRD-005",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Nawabpur & Bahadur Shah Park",
+    "aliases": "Nawabpur & Bahadur Shah Park|নবাবপুর|বাহাদুর শাহ পার্ক|nawabpur|nawabpur road|bahadur shah park",
+    "dma_id": "DMA-BRD-005",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Sadarghat Riverfront",
+    "aliases": "Sadarghat Riverfront|সদরঘাট|sadarghat|sadarghat terminal|johnson rd sadarghat",
+    "dma_id": "DMA-BRD-005",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Mirpur-10 Block A & Golchottor",
+    "aliases": "Mirpur-10 Block A & Golchottor|গোলচত্বর|mirpr 10|golchottor",
+    "dma_id": "DMA-MDP-007",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Kazipara & Shewrapara",
+    "aliases": "Kazipara & Shewrapara|কাজীপাড়া|শেওড়াপাড়া|সেনপাড়া পর্বতা|kazipara|shewrapara|senpara parbata",
+    "dma_id": "DMA-MDP-007",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Mirpur-12 Pallabi",
+    "aliases": "Mirpur-12 Pallabi|pallbi",
+    "dma_id": "DMA-MDP-019",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Kalshi Road & Mirpur 11 Block B",
+    "aliases": "Kalshi Road & Mirpur 11 Block B|কালশী রোড|মিরপুর ১১ ব্লক বি|kalshi road|kalshi rd|mirpur 11 block b|block b pallabi|বি ব্লক পল্লবী",
+    "dma_id": "DMA-MDP-019",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Uttara Sector 7 & Rajlakshmi",
+    "aliases": "Uttara Sector 7 & Rajlakshmi|রাজলক্ষ্মী|uttra sec 7|rajlakshmi",
+    "dma_id": "DMA-UTT-011",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "House Building, Azampur & Jashimuddin Road",
+    "aliases": "House Building, Azampur & Jashimuddin Road|হাউজ বিল্ডিং|আজমপুর|জসিমউদ্দিন রোড|house building|azampur|jashimuddin road",
+    "dma_id": "DMA-UTT-011",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Jatrabari & Kadamtali",
+    "aliases": "Jatrabari & Kadamtali|jatrabri|jatrabari general hospital",
+    "dma_id": "DMA-JTR-002",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Dholaipar & Shanir Akhra",
+    "aliases": "Dholaipar & Shanir Akhra|ধোলাইপাড়|শনির আখড়া|dholaipar|shanir akhra|dholaipar crossing",
+    "dma_id": "DMA-JTR-002",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Mirpur-10 Golchottor",
+    "aliases": "Mirpur-10 Golchottor|মিরপুর ১০ গোলচত্বর|১০ নম্বর গোলচত্বর|mirpur 10 circle|mirpr 10 golchottor|10 no circle|মিরপুর ১০ চত্বর",
+    "dma_id": "DMA-MDP-007",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Kazipara",
+    "aliases": "কাজিপাড়া|kazipara bus stand|kazi para|kazipara metro",
+    "dma_id": "DMA-MDP-007",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Shewrapara & Senpara Parbata",
+    "aliases": "Shewrapara & Senpara Parbata|sheorapara|mirpur 10 block a",
+    "dma_id": "DMA-MDP-007",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Mirpur-12 Pallabi",
+    "aliases": "মিরপুর ১২ পল্লবী|পল্লবি|mirpur 12 bus stand|pallabi phase 1|mirpr 12",
+    "dma_id": "DMA-MDP-019",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Kalshi Road",
+    "aliases": "কালশি|kalshi mor|kalshi flyover",
+    "dma_id": "DMA-MDP-019",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Mirpur 11 Block B",
+    "aliases": "১১ নম্বর ব্লক বি|mirpur 11 b block|11 block b|pallabi block b|mirpur11-b",
+    "dma_id": "DMA-MDP-019",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Mohammadpur Beribadh",
+    "aliases": "mdpur embankment|মোহাম্মদপুর বাঁধ",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Bosila & Adabor",
+    "aliases": "bosila road|boshila|adabor 10|adabar",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Tajmahal & Noorjahan Road",
+    "aliases": "Tajmahal & Noorjahan Road|town hall mdpur|tajmahal rd|noorjahan rd",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Dhanmondi 27 West",
+    "aliases": "Dhanmondi 27 West|২৭ নং রোড",
+    "dma_id": "DMA-DHN-003",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Satmasjid Road & Shankar",
+    "aliases": "Satmasjid Road & Shankar|shankar bus stand|shonkor",
+    "dma_id": "DMA-DHN-003",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Jigatola & Kalabagan",
+    "aliases": "Jigatola & Kalabagan|লেক সার্কাস|lake circus|dhanmondi lake side|jigatola mor|kolabagan",
+    "dma_id": "DMA-DHN-003",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Uttara Sector 7",
+    "aliases": "sector 7 lake drive|sec-7 uttara|উত্তরা ৭ নং সেক্টর",
+    "dma_id": "DMA-UTT-011",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "House Building & Azampur",
+    "aliases": "House Building & Azampur|jashimuddin rd",
+    "dma_id": "DMA-UTT-011",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Jatrabari Kadamtali",
+    "aliases": "jatrabari flyover|kadamtali mor|jatrabari chourasta",
+    "dma_id": "DMA-JTR-002",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Dholaipar & Shanir Akhra",
+    "aliases": "dholaipar mor|shonir akhra",
+    "dma_id": "DMA-JTR-002",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Johnson Road & Ray Shaheb Bazar",
+    "aliases": "রায়সাহেব বাজার|johnson rd|raishaheb bazar",
+    "dma_id": "DMA-BRD-005",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Nawabpur & Bahadur Shah Park",
+    "aliases": "victoria park",
+    "dma_id": "DMA-BRD-005",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Motijheel Shapla Chattar",
+    "aliases": "Motijheel Shapla Chattar|dilkusha c/a",
+    "dma_id": "DMA-MOT-012",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Arambagh & Fakirapool",
+    "aliases": "arambagh mor|fakirapul",
+    "dma_id": "DMA-MOT-012",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Jatrabari General Hospital",
+    "aliases": "যাত্রাবাড়ী জেনারেল হাসপাতাল|jatrabari hosp gate|jatrabri hospital mor|kadamtali hospital road",
+    "dma_id": "DMA-JTR-002",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Kadamtali Crossing",
+    "aliases": "Kadamtali Crossing|কদমতলী মোড়|kadamtali link lane|kadamtoli crossing",
+    "dma_id": "DMA-JTR-002",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Shanir Akhra Dholaipar Link",
+    "aliases": "Shanir Akhra Dholaipar Link|dholairpar",
+    "dma_id": "DMA-JTR-002",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Dhanmondi Diagnostic Center",
+    "aliases": "Dhanmondi Diagnostic Center|ধানমন্ডি ডায়াগনস্টিক সেন্টার|27 diagnostic clinic|diagnostic center gate rd 27",
+    "dma_id": "DMA-DHN-003",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Dhanmondi 27 West Corner",
+    "aliases": "Dhanmondi 27 West Corner|ধানমন্ডি ২৭ পশ্চিম|satmasjid jigatola mor",
+    "dma_id": "DMA-DHN-003",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Shankar Lake Lane",
+    "aliases": "Shankar Lake Lane|শংকর বাসস্ট্যান্ড|ধানমন্ডি লেক পাড়|dhanmondi lake road|kalabagan corner",
+    "dma_id": "DMA-DHN-003",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Mohammadpur Community Clinic",
+    "aliases": "Mohammadpur Community Clinic|মোহাম্মদপুর কমিউনিটি ক্লিনিক|bosila clinic mor|adabor community clinic lane",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Beribadh Govt Primary School",
+    "aliases": "Beribadh Govt Primary School|বেড়িবাঁধ সরকারি প্রাথমিক বিদ্যালয়|beribadh primary school|beri bandh school gate|beribad school goli",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Bosila Beribadh Embankment Junction",
+    "aliases": "Bosila Beribadh Embankment Junction|বসিলা মোড়|mdpur bosila road",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Tajmahal Road Town Hall Intersection",
+    "aliases": "Tajmahal Road Town Hall Intersection|টাউন হল বাজার|tajmahal rd town hall|noorjahan road adabor",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Mirpur-10 High School",
+    "aliases": "Mirpur-10 High School|মিরপুর-১০ হাই স্কুল|mirpur 10 school mor|mirpr 10 high school goli",
+    "dma_id": "DMA-MDP-007",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Mirpur-10 Golchottor Block A",
+    "aliases": "Mirpur-10 Golchottor Block A|block a circle mirpur 10",
+    "dma_id": "DMA-MDP-007",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Kazipara Shewrapara Metro Corridor",
+    "aliases": "Kazipara Shewrapara Metro Corridor|kazipra|shewrapara metro station",
+    "dma_id": "DMA-MDP-007",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Pallabi Mirpur-12 Bus Stand",
+    "aliases": "Pallabi Mirpur-12 Bus Stand|পল্লবী মিরপুর ১২|pallabi bus stand|palabi mor|mirpr 12 pallabi",
+    "dma_id": "DMA-MDP-019",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Uttara Sector 7 Rajlakshmi Crossing",
+    "aliases": "Uttara Sector 7 Rajlakshmi Crossing|উত্তরা সেক্টর ৭ রাজলক্ষ্মী|rajlakshmi crossing|uttra sec 7 rajlakshmi",
+    "dma_id": "DMA-UTT-011",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "House Building Azampur Footbridge",
+    "aliases": "House Building Azampur Footbridge|আজমপুর মোড়|house building jashimuddin road|azampur footbridge",
+    "dma_id": "DMA-UTT-011",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Johnson Road Ray Shaheb Bazar Mor",
+    "aliases": "Johnson Road Ray Shaheb Bazar Mor|জনসন রোড রায় সাহেব বাজার|ray shaheb bazar mor|jhonson rd nawabpur|nawabpur market lane",
+    "dma_id": "DMA-BRD-005",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Bahadur Shah Park Sadarghat Lane",
+    "aliases": "Bahadur Shah Park Sadarghat Lane|bahadur shah park corner|sadarghat johnson road",
+    "dma_id": "DMA-BRD-005",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Dilkusha Shapla Chattar Arambagh Loop",
+    "aliases": "Dilkusha Shapla Chattar Arambagh Loop|দিলকুশা শাপলা চত্বর|আরামবাগ ফকিরাপুল|kamalapur motijheel",
+    "dma_id": "DMA-MOT-012",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Mohammadpur Beribadh",
+    "aliases": "beri badh|mdpur beribadh",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Beribadh Govt Primary School & Bosila",
+    "aliases": "Beribadh Govt Primary School & Bosila|beribad ishkul gate|বেড়িবাঁধ প্রাইমারি স্কুল|bosila tin rasta",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Mohammadpur Community Clinic & Tajmahal Road",
+    "aliases": "Mohammadpur Community Clinic & Tajmahal Road|tajmohol road|town hall kachabazar|adabor noorjahan rd|কমিউনিটি ক্লিনিক মোহাম্মদপুর",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Dhanmondi 27 & Satmasjid Road",
+    "aliases": "Dhanmondi 27 & Satmasjid Road|dhanmondy road 27",
+    "dma_id": "DMA-DHN-003",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Dhanmondi Diagnostic Center & Shankar-Jigatola",
+    "aliases": "Dhanmondi Diagnostic Center & Shankar-Jigatola|dhanmondi diagnostic clinic|shonkor bus stand|jigatala more|kalabagan lake border",
+    "dma_id": "DMA-DHN-003",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Mirpur-10 Golchottor & High School",
+    "aliases": "Mirpur-10 Golchottor & High School|mirpur 10 high ishkul|মেট্রো পিলার ২৫৮",
+    "dma_id": "DMA-MDP-007",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Kazipara, Shewrapara & Senpara Parbata",
+    "aliases": "Kazipara, Shewrapara & Senpara Parbata",
+    "dma_id": "DMA-MDP-007",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Mirpur-12 Pallabi",
+    "aliases": "polobi|mirpr 12 metro stn",
+    "dma_id": "DMA-MDP-019",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Kalshi Road & Mirpur 11 Block B",
+    "aliases": "কালশী ফ্লাইওভার|mirpur 11 blk b|পল্লবী ব্লক বি",
+    "dma_id": "DMA-MDP-019",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Uttara Sector 7 & House Building",
+    "aliases": "Uttara Sector 7 & House Building|hauj bilding|house bldg bus bay",
+    "dma_id": "DMA-UTT-011",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Rajlakshmi & Azampur",
+    "aliases": "Rajlakshmi & Azampur|রাজলক্ষ্মী মার্কেট|azompur bazar|আজমপুর ওভারব্রিজ|rajlakshmi mor",
+    "dma_id": "DMA-UTT-011",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Jashimuddin Road",
+    "aliases": "জসীমউদ্দিন রোড|jashimuddin more|uttra airport road crossing",
+    "dma_id": "DMA-UTT-011",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Jatrabari Kadamtali",
+    "aliases": "kodomtoli bazar",
+    "dma_id": "DMA-JTR-002",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Dholaipar & Jatrabari General Hospital",
+    "aliases": "Dholaipar & Jatrabari General Hospital|দোলাইপাড়|dolaipar chorasta|জেনারেল হাসপাতাল যাত্রাবাড়ী|jatrabri hospital gate",
+    "dma_id": "DMA-JTR-002",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Shanir Akhra",
+    "aliases": "shonir akra|shanir akhra overbridge|শনির আখড়া বাজার",
+    "dma_id": "DMA-JTR-002",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Johnson Road & Bahadur Shah Park",
+    "aliases": "Johnson Road & Bahadur Shah Park|jonson rd|jhonson road",
+    "dma_id": "DMA-BRD-005",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Ray Shaheb Bazar & Nawabpur",
+    "aliases": "Ray Shaheb Bazar & Nawabpur|ray shaheb bazar hardware market|nawabpur bazar|নবাবপুর রোড",
+    "dma_id": "DMA-BRD-005",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Sadarghat",
+    "aliases": "sodorghat|sadarghat terminal approach|পুরান ঢাকা আদালত পাড়া",
+    "dma_id": "DMA-BRD-005",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Motijheel Dilkusha & Shapla Chattar",
+    "aliases": "Motijheel Dilkusha & Shapla Chattar|motijil|motejheel|shapla chottor",
+    "dma_id": "DMA-MOT-012",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Arambagh, Fakirapool & Kamalapur",
+    "aliases": "Arambagh, Fakirapool & Kamalapur|ফকিরাপুল ছাপাখানা গলি|arambag press goli|fakirapool mor",
+    "dma_id": "DMA-MOT-012",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Beribadh Tin Rasta & Saat Masjid Gate",
+    "aliases": "Beribadh Tin Rasta & Saat Masjid Gate|বেড়িবাঁধ তিন রাস্তা|sat mosjid gate beribad|beribandh embankment curve|বসিলা তিন রাস্তার মোড়",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Adabor Baitul Aman Mosque & Noorjahan Lane",
+    "aliases": "Adabor Baitul Aman Mosque & Noorjahan Lane|আদাবর মসজিদ গলি|adabor 12 mosjid lane|noorjahan road kachabazar|mdpur town hall market gate",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Tajmahal Road Eidgah Field & Clinic Alley",
+    "aliases": "Tajmahal Road Eidgah Field & Clinic Alley|তাজমহল রোড ঈদগাহ|tajmohol eidgah math|community clinic side lane mdpur|বেড়িবাঁধ স্কুল বাজার",
+    "dma_id": "DMA-GUL-014",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Dhanmondi 27 Meena Bazar & West Mosque Lane",
+    "aliases": "Dhanmondi 27 Meena Bazar & West Mosque Lane|ধানমন্ডি ২৭ মিনা বাজার|dhanmndi 27 bazar mor|27 west mosque lane|ধানমন্ডি ২৭ পশ্চিম মসজিদ গলি",
+    "dma_id": "DMA-DHN-003",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Jigatola Tanners Mor & Satmasjid Clinic Alley",
+    "aliases": "Jigatola Tanners Mor & Satmasjid Clinic Alley|জিগাতলা ট্যানারি মোড়|jigatala bazar gate|satmasjid rd clinic alley|শংকর প্লাজা গলি",
+    "dma_id": "DMA-DHN-003",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Kalabagan Krira Chakra & Lake Walkway",
+    "aliases": "Kalabagan Krira Chakra & Lake Walkway|কলাবাগান ক্রীড়া চক্র|kalabagan lake gate|dhanmondy lake west path|ধানমন্ডি লেক ওয়াকওয়ে",
+    "dma_id": "DMA-DHN-003",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Mirpur-10 Fire Service & Fruit Market Lane",
+    "aliases": "Mirpur-10 Fire Service & Fruit Market Lane|মিরপুর ১০ ফায়ার সার্ভিস গলি|mirpr 10 fol potti|10 no bazar gate|গোলচত্বর ফল মার্কেট",
+    "dma_id": "DMA-MDP-007",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Kazipara Jame Mosque & Senpara School Mor",
+    "aliases": "Kazipara Jame Mosque & Senpara School Mor|কাজীপাড়া জামে মসজিদ|kazipra mosjid goli|senpara porbota school mor|সেনপাড়া মসজিদ রোড",
+    "dma_id": "DMA-MDP-007",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Shewrapara Anandabazar & Block A Alley",
+    "aliases": "Shewrapara Anandabazar & Block A Alley|শেওড়াপাড়া আনন্দবাজার|sheorapara bazar goli|mirpur 10 blk a lane|মিরপুর ১০ ব্লক এ গলি",
+    "dma_id": "DMA-MDP-007",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Pallabi Shahi Mosque & Mirpur-12 Bazar",
+    "aliases": "Pallabi Shahi Mosque & Mirpur-12 Bazar|পল্লবী শাহী মসজিদ|polobi shahi mosjid|mirpr 12 bazar gate|মিরপুর ১২ কাঁচাবাজার",
+    "dma_id": "DMA-MDP-019",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Kalshi Balur Math & Block B Mosque Gate",
+    "aliases": "Kalshi Balur Math & Block B Mosque Gate|কালশী বালুর মাঠ|kalshi balur math mor|mirpur 11 block b mosjid|মিরপুর ১১ বি ব্লক গেট",
+    "dma_id": "DMA-MDP-019",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Uttara Sector 7 Lake Park & Mosque Lane",
+    "aliases": "Uttara Sector 7 Lake Park & Mosque Lane|উত্তরা সেক্টর ৭ লেক পার্ক|uttra sec 7 mosjid|sector 7 kachabazar lane|সেক্টর ৭ পার্ক গেট",
+    "dma_id": "DMA-UTT-011",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Azampur Railgate & Rajlakshmi Footbridge",
+    "aliases": "Azampur Railgate & Rajlakshmi Footbridge|আজমপুর রেলগেট|azompur railgate mor|rajlakshmi footover bridge|জসীমউদ্দিন বাজার গলি",
+    "dma_id": "DMA-UTT-011",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Jatrabari Fish Market & Flyover Ramp",
+    "aliases": "Jatrabari Fish Market & Flyover Ramp|যাত্রাবাড়ী মাছের আড়ত|jatrabri mach bazar|flyover ramp dholaipar|কদমতলী মসজিদ গলি",
+    "dma_id": "DMA-JTR-002",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Shanir Akhra Madrasa Road & Kadamtali Gate",
+    "aliases": "Shanir Akhra Madrasa Road & Kadamtali Gate|শনির আখড়া মাদ্রাসা রোড|shonir akhra madrasha goli|kadamtoli gate bazar|দোলাইপাড় মাজার গেট",
+    "dma_id": "DMA-JTR-002",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Dholaipar Hospital Back Gate & Mazar Lane",
+    "aliases": "Dholaipar Hospital Back Gate & Mazar Lane|ধোলাইপাড় হাসপাতাল পেছনের গেট|dolaipar hospital back gate|jatrabari clinic bazar|যাত্রাবাড়ী হাসপাতাল গলি",
+    "dma_id": "DMA-JTR-002",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Johnson Road Court Mosque & Victoria Park Gate",
+    "aliases": "Johnson Road Court Mosque & Victoria Park Gate|জনসন রোড কোর্ট মসজিদ|jonson rd court mosjid|bahadur shah park east gate|ভিক্টোরিয়া পার্ক মোড়",
+    "dma_id": "DMA-BRD-005",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Nawabpur Iron Market & Sadarghat Launch Gate",
+    "aliases": "Nawabpur Iron Market & Sadarghat Launch Gate|নবাবপুর লোহা মার্কেট|nawabpur hardware goli|sodorghat launch terminal gate|রায়সাহেব বাজার মসজিদ",
+    "dma_id": "DMA-BRD-005",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Motijheel Bank Colony & Shapla Chattar Mosque",
+    "aliases": "Motijheel Bank Colony & Shapla Chattar Mosque|মতিঝিল ব্যাংক কলোনি|motijil bank colony gate|shapla chottor mosjid|দিলকুশা বাণিজ্যিক গলি",
+    "dma_id": "DMA-MOT-012",
+    "origin": "synthetic"
+  },
+  {
+    "landmark": "Arambagh Bus Counter & Kamalapur Stadium Gate",
+    "aliases": "Arambagh Bus Counter & Kamalapur Stadium Gate|আরামবাগ বাস কাউন্টার|arambag counter mor|kamalapur stadium gate|ফকিরাপুল বাজার মোড়",
+    "dma_id": "DMA-MOT-012",
+    "origin": "synthetic"
+  }
+]

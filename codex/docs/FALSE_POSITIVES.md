@@ -1,0 +1,13 @@
+# When a water-loss alert needs another check
+
+| What the coordinator sees | Why it can mislead | What to check before acting |
+|---|---|---|
+| An unusually large or negative water-balance gap | A billing batch can change metered consumption without a matching change in inflow. | Open Scenario A, compare consumption, inflow, night flow and quality flags, then send the meter discrepancy to billing review. |
+| A burst of similar reports in several languages | One message may be reposted. Independent witnesses can also describe the same real incident in similar words. | Inspect time, channel and both original texts. Record a human merge or separation. In B, check the flat night flow and use a service callback. |
+| Surface water or low pressure near an unclear landmark | Drainage, intermittent supply and missing or conflicting location evidence can produce similar descriptions. The fixture contains no verified pump schedules or pipe topology. | Verify the location and symptom with the resident. Use a current pressure or acoustic observation before treating it as physical loss. |
+| A large gap with stale, offline or missing telemetry | A last-known reading can look current after a quality overlay. | Compare the observation time, flag-effective time and each sensor's last live timestamp. In C, check the crew hold on the affected DMA. |
+| High demand after a sustained increase in night flow | Consumption and a persistent loss signal can move together. | In D, inspect the daily consumption and inflow trend alongside the earlier gap. Keep both hypotheses visible. |
+| Apparent improvement immediately after a repair | Work-order closure precedes the next observed reading. | Step through E in timestamp order, then check the subsequent reading and owner history. |
+| A narrow-looking baseline from generated history | Generated data uses a scale assumption. Its precision cannot establish a calibrated physical leak volume or field performance. | Inspect provenance and eligible days. Before deployment, validate against measured utility history, confirmed repairs and independently reviewed report pairs. |
+
+The rank-ablation experiment measures how the current rules respond to the available evidence. The blind worksheet is a separate test of multilingual matching. The two-row partial metric holdout supplies useful contrasting cases, with too few labeled outcomes to estimate field calibration. Synthetic weather and ranking targets are available for future offline experiments. Promoting either into dispatch decisions would require independent validation. Establish real asset connectivity before introducing valve-crossover alerts.

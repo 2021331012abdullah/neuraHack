@@ -1,0 +1,23 @@
+{
+  "reviewer": "BN-LINGUIST-01",
+  "results": {
+    "ONNX v4": {
+      "known_reposts": 4,
+      "recovered": 4,
+      "suggestions": 10,
+      "independent_or_different_flagged": 4,
+      "uncertain_flagged": 2,
+      "precision": 0.5,
+      "recall": 1.0
+    },
+    "TF-IDF": {
+      "known_reposts": 4,
+      "recovered": 0,
+      "suggestions": 0,
+      "independent_or_different_flagged": 0,
+      "uncertain_flagged": 0,
+      "precision": null,
+      "recall": 0.0
+    }
+  }
+}

@@ -1,0 +1,332 @@
+diff --git a/codex/README.md b/codex/README.md
+index 00659b8..0699350 100644
+--- a/codex/README.md
++++ b/codex/README.md
+@@ -1,73 +1,190 @@
+-# NeuraHack Water Operations
+-
+-A CPU-only, local decision-support prototype for the organizer’s synthetic water utility. Open the shift queue to compare the two acoustic investigations. The evidence panel shows night flow, water-balance gap, pressure, reports, open work and the factors behind the rank. The replay lab uses the original challenge files.
+-
+-## Run
+-
+-Run these commands from this folder. The organizer's unmodified data archive is bundled in `data/Data_Pack.zip`.
+-
+-```powershell
+-python -m venv .venv
+-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+-```
+-
+-Use Python 3.11 or 3.12. Native state is in `state/desk.sqlite3`. Set `NEURAHACK_PACK` and `NEURAHACK_DB` to override paths. In Compose, run `docker compose up --build`. The app runs on CPU and needs no API key. [Operator desk](http://127.0.0.1:8000) · [Readiness](http://127.0.0.1:8000/ready) · [API documentation](http://127.0.0.1:8000/docs)
+-
+-## Operator tools
+-
+-- **Shift queue** compares the top acoustic candidates side by side. Search by DMA name or ID, then combine action and confidence or review filters. The crew capacity and role health panels show shift bookings, roster availability, and component status at the replay clock.
+-- **Evidence drawer** shows the weighted ranking factors, supporting signals, uncertainty and dual measurement trends. Expand the source references to see record IDs, fields, and observation or effective timestamps from the decision snapshot.
+-- **Replay toolbar** runs A–E and B+C directly from the console. Open the replay results to inspect which decisions changed.
+-- **DMA map** displays the supplied polygons, all eight centroids and five listed critical sites. It works offline.
+-- **Cases & audit** has a filterable timeline, decision-time evidence, JSON export and read-only access to prior snapshots, including previous demo runs.
+-- **Replay lab** accepts DMA meter, citizen report and pressure-event CSVs under the pack’s schemas. It displays row-level rejects and keeps accepted rows in the desk. Identical records are counted as duplicates. Conflicting records at the same key are rejected.
+-- **CLI** operates on the same database. Example commands include `python -m app.cli status`, `python -m app.cli replay B C`, `python -m app.cli replay E --closure-only`, and `python -m app.cli ingest citizen_reports reports.csv`.
+-
+-## Demonstrate
+-
+-1. Open GUL and MDP from the ranked shift queue. Compare their evidence and eligible crew.
+-2. Open **Replay lab** and choose **B** or **C**. The lab shows decision changes. Return to **Shift queue** to open the affected DMA. B+C can be run in one request or by applying the individual bundles to the same run.
+-3. Select an eligible acoustic recommendation and choose **CREW-N1** before recording an assignment. Use **Cases & audit** to acknowledge, act, escalate or close. After C the acoustic actions require fresh verification. Use a clean opening shift to demonstrate acoustic assignment.
+-4. Replay **E:closure**, then **E** to advance from the recorded repair to the following measurement. A demo reset starts a new run and clears the current demo cases and replays.
+-5. Run **invalid ingest** and open the six rejections. Disable the report role or ranker, then restore it and inspect the fallback.
+-
+-## Test
+-
+-```powershell
+-.\.venv\Scripts\python.exe -m pip install pytest httpx
+-.\.venv\Scripts\python.exe -m pytest
+-docker compose --profile loadtest run --rm -e VUS=10 k6
+-docker compose --profile loadtest run --rm -e VUS=25 k6
+-```
+-
+-Run C during the second load trial. The script tests the actual queue response shape and per-DMA status as well as HTTP errors and latency. Save the output and machine details for the competition.
+-
+-## Review reports and explain a decision
+-
+-Open **What changed?** in the acoustic crew comparison to compare the selected snapshot with another saved snapshot. The view reads the recorded ranks, weighted factors, meter timestamps, pressure freshness and eligible crew IDs. Open **Replay lab → Role ablation** for the separate controlled experiment. [Role checks](docs/ABLATION.md)
+-
+-The evidence drawer presents both original messages, time, location, model and cosine similarity. Enter an analyst ID and choose **Confirm repost** or **Keep separate**. Only an explicit link or a recorded human decision merges groups. The CPU model proposes pairs at the frozen validation cutoff of 0.713. The lexical fallback uses 0.70. To demonstrate fallback, choose **Disable ONNX** in Replay lab. The masked-link benchmark is a saved evaluation on ten reports. The regular B replay uses the organizer's supplied links. [Independent review worksheet](docs/REPORT_REVIEW.md)
+-
+-### Bilingual handoffs and Gemini configuration
+-
+-Click **Bilingual handoff** in the drawer or on a saved case. The app renders both languages from the selected snapshot. Gemini receives the action category, case status, review flag, pressure status and report count. It selects two allowlisted layout values. Case IDs, owner, free-text reports, measurements, next action and source references are rendered locally. An empty credential set, timeout, invalid output or unavailable provider selects a complete local template.
+-
+-| Setting | Behavior |
+-|---|---|
+-| `GEMINI_MODE=race` | Start all configured key/model combinations concurrently. The first response that passes schema and value checks wins. Seven distinct keys and three models produce 21 requests per handoff. Requests already received by the provider may still consume quota after client cancellation. |
+-| `GEMINI_MODE=single` | Use the first configured key and first configured model for one request. |
+-| `GEMINI_MODE=off` | Always render the local template. |
+-| `GEMINI_MODELS` | Comma-separated model IDs in priority order for single mode. Supported IDs are `gemini-3.1-flash-lite`, `gemini-3.5-flash` and `gemini-3.5-flash-lite`. |
+-| `GEMINI_API_KEYS` | Comma-separated keys, optionally prefixed by an account label and a space. The app discards labels and duplicate keys. `GEMINI_API_KEY` is also accepted. |
+-| `GEMINI_TIMEOUT_SECONDS` | Overall response deadline, default 10 seconds. |
+-
+-For one call, set `GEMINI_MODE=single` and `GEMINI_MODELS=gemini-3.5-flash-lite` in the process or Compose environment. On Windows, native Python also reads Windows Credential Manager via `python -m keyring set NeuraHack-WaterOps gemini-keys`. Docker uses its process environment. Refresh the app container after rotating credentials. Start a local-only Compose deployment with `docker compose up --build -d --wait`. Set `NEURAHACK_PORT` to override port 8000.
+-
+-### Validation and limits
+-
+-The automated tests exercise the organizer scenarios, both B+C replay orders, restart persistence, concurrent crew reservation, report review, masked labels, CSV redaction, bilingual holds, bounded Gemini racing and fallback. The load harness starts a fresh Compose project and restores its saved decisions after a real restart. See [load evidence](docs/LOAD_TEST.md), [operator walkthrough](docs/VALIDATION.md) and [failure modes](docs/FALSE_POSITIVES.md).
+-
+-## Data and decision boundaries
+-
+-The eight starter CSVs have 55 records. The backcast adds 224 labeled daily observations across eight DMAs. These rows provide a demonstration baseline. The reported water-balance gap is inflow minus metered consumption. A coordinator authorizes field work. The full system runs on CPU and all core workflows work with Gemini disabled.
++# NeuraHack Water Operations
++
++A CPU-only, local decision-support platform for the organizer’s synthetic city water utility (WASA-style Non-Revenue Water and leak prioritization). Open the shift queue to compare the top acoustic investigations side by side, inspect multi-role supporting and conflicting evidence, deduplicate multilingual Bangla/Banglish/English reports with analyst confirmation, enforce telemetry and crew-shift safety holds, and replay all challenge scenarios (`A`–`E` and `B+C`) against immutable, auditable snapshots.
++
++## 90-second judge evidence map
++
++| Rubric | Judge action | Direct evidence |
++|---|---|---|
++| **Intelligence and fusion · 25** | Open the ranked **Shift queue**, inspect GUL vs. MDP factors, then run **Replay lab → Role ablation** | [Intelligence & fusion](app/intelligence.py) · [Role ablation](docs/ABLATION.md) · [Blind review results](docs/BLIND_REVIEW_RESULTS.md) |
++| **Operator app and case workflow · 20** | Assign `CREW-N1` in **Shift queue**, inspect evidence, and step through **Cases & audit** (`/api/audit`) | [Case workflow](app/service.py) · [UI & drawer](app/static/desk.js) · [Operator walkthrough](docs/VALIDATION.md) |
++| **Data ingest and scenarios · 15** | Trigger **Run invalid ingest**, check `origin` provenance in the drawer, and run **Replay B+C → What changed?** | [Schema & backcast](app/data.py) · [Snapshot comparison](app/comparison.py) · [Scenario evidence](docs/VALIDATION.md) |
++| **Resilience and safe behavior · 15** | Replay **C** to see stale/offline crew holds, review report matches, and toggle **Disable ranker / ONNX** | [Fallback matcher](app/matcher.py) · [Bilingual handoff](app/handoff.py) · [Resilience guide](docs/FALSE_POSITIVES.md) |
++| **Deployment, observability and load test · 15** | Start with Compose, inspect `/health`, `/ready`, and `/metrics`, and review the 10/25/50-VU k6 trials | [Compose & service](compose.yaml) · [API & health](app/main.py) · [Load & restart report](docs/LOAD_TEST.md) |
++| **Documentation and problem understanding · 10** | Review the architecture diagram, 28-day backcast scale assumption, and false-positive boundaries | [Architecture & provenance](docs/VALIDATION.md#architecture-and-provenance) · [False positives](docs/FALSE_POSITIVES.md) · [Blind worksheet](docs/REPORT_REVIEW.md) |
++
++---
++
++## System architecture and decision pipeline
++
++The runtime executes as a single CPU FastAPI + SQLite WAL application (`app/main.py`, `app/service.py`) around an atomic snapshot contract (`SNAPSHOT_FORMAT = 8`, `POLICY = "1.0.2"`):
++
++```text
++Data_Pack.zip / CSV ingest ─▶ Draft 2020-12 Schema & DMA Validation (app/data.py)
++                                      │
++                                      ▼
++                     SQLite WAL State & Snapshots (app/service.py)
++       ┌──────────────────┬──────────────────┬──────────────────┐
++       ▼                  ▼                  ▼                  ▼
++Role 1: Temporal    Role 2: Pressure    Role 3: Citizen    Role 4: Impact
++28d Median/MAD +    & Freshness         Reports (NFC +     & Crew Roster
++OLS/CUSUM/IF        (live/stale/offline gazetteer/polygon  (sites, SLA, age,
++(app/intelligence,  + corroboration)    + ONNX v4 / TF-IDF shift capacity)
++ app/diagnostics)                       + analyst merge)
++       └──────────────────┴──────────────────┴──────────────────┘
++                                      │
++                                      ▼
++             Deterministic Fusion & Ranking Policy 1.0.2 (app/intelligence.py)
++             priority = 0.40*evidence + 0.25*impact + 0.20*sla + 0.15*age
++                                      │
++                                      ▼
++    Versioned Snapshot ─▶ Queue, Drawer, Map, Case Transitions & Bilingual Handoff
++```
++
++- **Snapshot isolation & auditability:** Every replay, CSV import, analyst merge decision, outage toggle, or human case transition executes inside a serialized SQLite `BEGIN IMMEDIATE` transaction (`timeout=10s`), increments the snapshot revision, and persists an immutable JSON snapshot. Both `GET /api/queue` and `GET /api/decisions/{id}` support `?snapshot_id=...` so list, detail, comparison (`app/comparison.py`), and bilingual handoff views (`app/handoff.py`) always read a consistent state.
++- **Event-time & quality-overlay separation:** All roles filter strictly by `ts <= as_of`. Quality overlays (`Scenario C`) record `quality_effective_at` separately from meter `ts`, keeping the original midnight readings intact while preventing future rows or evaluation labels (`ground_truth_tag`) from leaking into live features.
++
++---
++
++## Four intelligence roles and fusion policy (`1.0.2`)
++
++1. **Role 1 — Temporal / NRW anomaly ([`app/intelligence.py`](app/intelligence.py), [`app/diagnostics.py`](app/diagnostics.py)):**
++   - Computes 28-day causal median and median absolute deviation (MAD) baselines from clean eligible midnight days (`data_quality_flags == ["ok"]`, excluding prior elevated days and overlays effective `<= current_ts`).
++   - Triggers **elevated night flow** at `delta_flow >= max(0.10 * median, 1.0 kL/h, 3 * MAD)` and **widened balance gap** (`inflow_kl - metered_consumption_kl`) at `delta_gap >= max(0.25 * abs(median), 10 kL/day, 3 * MAD)`. Requires at least 7 eligible prior days.
++   - Detects **persistence** (same indicator elevated on consecutive UTC days), **demand growth** (preceding-day inflow and consumption up `>= 5%`, night-flow change `< 5%`, gap delta `<= max(5, 15% of previous abs gap)`), **billing signatures** (`billing_batch` flag or negative gap), and **recovery monitoring** (`ok` near-baseline reading following a `leak_repaired` closure).
++   - **Ported statistical evidence (`app/diagnostics.py`):** Exposes causal OLS slopes over actual elapsed calendar days (`kL/h/day` and `kL/d/day`), one-sided upper CUSUM (`σ`) initialized from eligible prior days through the replay cutoff, and a bounded (`maxsize=64`) prior-fit `IsolationForest` strictly as non-ranking evidence in the drawer. On `opening`, `CUSUM` cleanly separates sustained shifts (`DMA-GUL-014` `9.74 σ`, `DMA-MDP-007` `31.32 σ`, `D` `67.12 σ`) from stable (`DMA-DHN-003` `0.0 σ`) and billing (`DMA-JTR-002` `0.0 σ`) cases. Note that `IsolationForest(contamination="auto")` on 28 uniform backcast points increases `build_queue` latency (`8.60 ms` → `35.81 ms` warm / `180.08 ms` cold) and flags 5/6 normal DMAs as outliers (`-0.0038` to `-0.0505`), whereas `OLS+CUSUM` alone adds ~`1.11 ms` (`9.71 ms`) with zero false positives.
++2. **Role 2 — Pressure & freshness ([`app/intelligence.py`](app/intelligence.py)):**
++   - Evaluates open (`ts_end` absent or `> as_of`) vs. historical pressure events (`PE-4401` medium open event on `DMA-GUL-014`; ended high-severity event on `DMA-MDP-007`) and reconciles per-sensor feed status (`live`, `stale`, `offline`, `unknown`) by observation timestamp.
++   - Grants a `+10` acoustic corroboration bonus only when an open `medium`/`high` event is within 6 hours on a `live` sensor with non-degraded metering; any later `stale`/`offline` status cancels corroboration, keeps acoustic actions on hold, and creates `verify telemetry` actions (`80` evidence points).
++3. **Role 3 — Multilingual citizen reports & deduplication ([`app/intelligence.py`](app/intelligence.py), [`app/matcher.py`](app/matcher.py), [`app/embedder.py`](app/embedder.py)):**
++   - Filters reports to `[as_of - 6h, as_of]`, applies Unicode NFC normalization + Bengali numeral conversion (`০–৯` → `0–9`), resolves location via explicit `dma_id_hint`, longest-match `landmark_gazetteer.csv` aliases, and ray-casting against `dma_boundaries.geojson`, routing ambiguous/conflicting reports (`"Mirpur"`) to `unresolved_reports`.
++   - Resolves explicit `duplicate_of` edges first, respects analyst `merge` / `separate` decisions (blocking transitive merges across analyst-separated pairs), and runs the **CPU ONNX v4 INT8** sentence embedder (`0.713` cosine threshold, 45-minute window, up to 80 candidates/DMA) to propose candidate reposts for **human analyst review**. Automatically falls back to character 3–5-gram **TF-IDF** (`0.70` threshold) if ONNX is disabled or unavailable.
++4. **Role 4 — Service impact, SLA & crew constraints ([`app/intelligence.py`](app/intelligence.py)):**
++   - Scores potential service exposure (`hospital=60`, `clinic=45`, `school=30`, `+10` per extra site, `+30 * population_est / 61000`, capped at `100`), active SLA urgency (`100` overdue/`≤0h`, `80` `≤24h`, `60` `≤48h`, `40` `≤72h`, `20` `>72h`), and fractional open-work age (`min(100, open_days * 100 / 14)`).
++   - Enforces crew skill, active UTC shift window (`CREW-N1` Dec 1 16:00–Dec 2 02:00 UTC, max 2 jobs), roster status (`CREW-N2` busy), and concurrent booking conflict (`409`).
++5. **Deterministic fusion policy (`1.0.2`) & fallback ranker:**
++   - Combines action evidence (`acoustic=70..100`, `billing=85/50`, `telemetry=80`, `callback=75/45`, `verify=50`, `demand=45`, `recovery=40`, `review=25`) via `0.40 * evidence + 0.25 * impact + 0.20 * sla + 0.15 * age`.
++   - At the opening shift (`2025-12-01T18:00:00Z`), `DMA-GUL-014:acoustic` (`Mohammadpur Beribadh`, gap `72 kL/day`) ranks #1 at **85.29** ahead of `DMA-MDP-007:acoustic` (`Mirpur-10 Block A`, gap `160 kL/day`) at **61.05** because Mohammadpur has active pressure corroboration (`PE-4401`), recent reports, higher site exposure (clinic + school), shorter remaining SLA (`36h` vs `72h`), and longer open work (`WO-8831`).
++   - Any degraded feed/meter, missing required input, or failed role forces `review_required=True`, lowers confidence, strips `eligible_crews` on acoustic actions, and enforces `start_work_block` against execution. Disabling the ranker switches cleanly to SLA-urgency ordering (`fallback=True`).
++
++---
++
++## Data pack, synthetic backcast, and offline training corpora
++
++### 1. Organizer `Data_Pack.zip` & runtime 28-day backcast (`app/data.py`)
++
++- **Bundled source:** `data/Data_Pack.zip` (SHA-256 `99130d2d3519fb9639084c9ba8d3fd4ea1bdf6a6272268bff91acb3bceb75a9a`) holds `29` substantive files: `1` README, `10` Draft 2020-12 JSON schemas, `11` starter/validation files (`55` baseline CSV rows across `8` files, `2` GeoJSON polygons, `6` `invalid_ingest.csv` error cases, `2` `holdout_injection.csv` rows), and `7` scenario payloads across `A`–`E`.
++- **Deterministic 28-day backcast:** Because `dma_metrics.csv` provides only 4 days for 3 DMAs and 1 day for 5 DMAs (`17` rows total), `app/data.py:history()` extends each DMA **28 days before its earliest supplied observation** (`224` generated rows, `241` total pre-replay rows) using per-DMA seed `sha256("20261204" + dma_id)` with 14 paired symmetric perturbations (`±2%` consumption, `±5%` gap, `±2%` night flow), enforcing `0 <= night_flow_kl_h < inflow_kl / 24`. Generated rows carry `origin="generated"` and `generator_version="backcast-1"`. If an anchor row omits optional `inflow_kl`, `history()` generates night-flow and consumption baselines only and leaves generated `inflow_kl` and `water_balance_gap` unavailable without borrowing values from later rows.
++
++### 2. Offline synthetic multilingual & telemetry training corpora (external build artifacts)
++
++To train and stress-test the multilingual embedder and offline ranking experiments without touching the organizer's `Scenario B` burst during training, a three-stream synthetic corpus (`synth_data.zip`) was constructed offline under strict privacy and non-punitive guardrails (zero phone numbers, emails, account IDs, or theft/illegal wording):
++
++- **Stream 1 — Multilingual citizen complaint corpus (5 batches, 150 clusters, 1,200 messages):**
++  - `dhaka_nrw_synth_batch_01.json` through `05.json`: `30` distinct incident clusters per batch × `8` diverse messages per cluster (`1,200` unique messages total) spanning `10` classes (`pipe_burst` `19`, `valve_joint_leak` `18`, `underground_leak` `16`, `billing_dispute` `15`, `low_pressure` `15`, `no_water_outage` `14`, `water_quality` `14`, `heat_demand_drop` `14`, `viral_rumor_unverified` `13`, `scheduled_maintenance` `12`) across the 8 organizer DMAs (`16`–`23` clusters each).
++  - Every cluster includes all 8 linguistic/channel variants: formal Bangla hotline, colloquial Dhaka mobile Bangla, phonetic Banglish (`noisy_lang_tag: "en"`), 5–11 word code-mixed SMS shorthand, formal English, inline Bangla-English mixed social posts, viral repost mutations, and control-room paraphrases, plus `120` explicit hard-negative pairs (`24`/batch targeting same-DMA different-cause, same-symptom different-DMA, confusable neighboring DMAs, and heatwave vs. leak) and `89` deduplicated / `107` merged gazetteer alias expansions.
++- **Stream 2 — 90-day weather-conditioned telemetry (`737` rows):**
++  - `synthetic_dma_metrics_90d.json` (`720` generated rows across 8 DMAs + `17` starter rows) paired with deterministic Dhaka weather (`synthetic_dhaka_weather_90d.json`: daily `tmax`, humidity, rainfall, and Friday commercial/residential multipliers). Used solely for offline experiments; not loaded by the runtime desk.
++- **Stream 3 — 5,000-episode ranking/regression corpus (`4,000` train / `1,000` val):**
++  - `synthetic_lightgbm_ranking_train.json` (`4,000` rows = `500` consecutive 8-DMA shifts) and `synthetic_lightgbm_ranking_val.json` (`1,000` rows = `125` 8-DMA shifts) across 8 synthetic regimes (`40%` normal/hot ops, `25%` gradual/burst/heat leaks, `15%` billing artifacts, `10%` report floods with flat telemetry, `10%` stale/offline sensors).
++
++---
++
++## Role 3 ONNX v4 embedder: training, quantization, and held-out benchmarks
++
++The CPU embedder shipped in `data/onnx_v4/` (`model_int8.onnx`, `tokenizer.json`, `bundle_meta.json`, `scenario_b_benchmark.json`) was trained and exported in `water_loss_banglish_onnx_pipeline-v4.ipynb` on an **NVIDIA GeForce RTX 3050 Ti Laptop GPU** (`PyTorch 2.11.0+cu128`, `bf16=True`, wall time **326.1 s** / 5m 26s):
++
++1. **Base architecture & freezing:** Loaded `kazalbrur/bangla-embed-e5-small-banglish` (`1024`-dim normalized embeddings, `"passage: "` prefix, `max_length=128`, `ACCEPTS_TOKEN_TYPE_IDS=False` in exported inference wrapper). Froze token embeddings and the bottom 6 encoder layers (`11,188,864 / 118,048,000` parameters trainable = `9.5%`) to preserve pretrained Bangla–English semantic alignment while adapting domain pairs.
++2. **Leakage-free fold separation & DMA correction:** Corrected organizer DMA assignments (`Mohammadpur Beribadh → DMA-GUL-014`, `Mirpur-10 → DMA-MDP-007`; dropped unmapped Gulshan-2 seed texts), merged seed clusters, all 5 synthetic batches, explicit hard negatives, and starter `citizen_reports.csv` chains into a Union-Find graph (`277` connected components), and split strictly at the component level before generating pairs (`SEED=42`). Audited the final tables for **0** shared normalized texts, **0** shared unordered pairs, and **0** Scenario B text collisions across **11,000** training pairs (`35%` positive, `45%` hard negative, `20%` easy negative) and **1,481** validation pairs.
++3. **CoSENTLoss fine-tuning & validation gate:** Trained for `3` epochs (`batch_size=8`, `lr=2e-5`, `warmup_ratio=0.15`, `weight_decay=0.01`, `CoSENTLoss(scale=20.0)`):
++   - Zero-shot base PyTorch: `ROC-AUC = 0.7903`, `best_F1 = 0.4242` (`th=0.500`), positive mean `0.4328` vs. hard-negative `0.3520` (margin `0.0808`).
++   - Fine-tuned PyTorch: `ROC-AUC = 0.9279`, `best_F1 = 0.8895` (`th=0.680`), positive mean `0.7964` vs. hard-negative `0.6677` (margin `0.1286`) — passed auto-rollback guard.
++4. **ONNX FP32 export & selective INT8 quantization:** Wrapped Transformer + Pooling + Normalize with an explicit `eps=1e-12` L2 normalization node so empty/emoji inputs never emit `NaN`, exported a self-contained FP32 graph (`449.97 MB`), and benchmarked dynamic quantization (`MatMul`/`Gemm`) on CPU:
++   - `quint8` (`113.01 MB`): `min_parity = 0.96687` (rejected — below `0.97` parity gate).
++   - **`qint8` (`113.01 MB`, selected as `model_int8.onnx`):** `min_parity = 0.97437`, `mean_parity = 0.98124`, batch-8 latency `26.17 ms`, `0` NaN/Inf, NFC/NFD cosine parity `1.000000`.
++5. **Calibrated INT8 CPU metrics (`bundle_meta.json`):** `ROC-AUC = 0.9228`, `best_F1 = 0.8785` (`th=0.690`), calibrated cutoff **`recommended_dup_threshold = 0.713`** (`0.6 * best_f1_th + 0.4 * interquartile_midpoint`), validation candidate precision **`84.64%`**, recall **`89.94%`**, single-report CPU latency **`3.08 ms`**, 16-report burst **`43.48 ms`** (`2.72 ms/report`).
++6. **Held-out retrieval & blind human review results (frozen thresholds `0.713` ONNX / `0.70` TF-IDF):**
++   - **Scenario B masked-link benchmark ([`scenario_b_benchmark.json`](data/onnx_v4/scenario_b_benchmark.json)):** With explicit `duplicate_of` links hidden on the 10-report burst (`45` pairs within 45 min), `ONNX v4` recovered **`4/4`** direct links and **`6/6`** transitive links — notably lifting Bangla–English repost `RPT-B-0001` / `RPT-B-0003` from **`0.024`** (TF-IDF) to **`0.911`** — while surfacing `14` unannotated suggestions (`24` total) vs. `TF-IDF` (`3/4` direct, `3/6` transitive, `0` unannotated, `6` total).
++   - **Blind 12-pair human review ([`BLIND_REVIEW_RESULTS.md`](docs/BLIND_REVIEW_RESULTS.md), [`blind_review_results.json`](docs/blind_review_results.json)):** On 12 newly authored Bangla/Banglish/English pairs independently labeled by `BN-LINGUIST-01` (`4` `repost`, `4` `independent`, `2` `different`, `2` `uncertain`), `ONNX v4` (`0.713`) achieved **`4/4` recall (`1.000`)** and **`0.500` judged precision** (`4` true positives, `4` non-reposts flagged, plus `2` `uncertain` pairs flagged separately), while `TF-IDF` (`0.70`) recovered **`0/4` (`0.000` recall, `0` suggestions)**. Because ONNX over-suggests non-reposts across shared landmarks, the UI enforces **suggestion-only human confirmation** and never auto-merges without an explicit link or recorded analyst approval.
++
++---
++
++## Optional LightGBM shadow experiment (evaluated and discarded)
++
++An isolated CPU experiment (`lightgbm==4.7.0`, evaluated externally and kept out of the runtime dependencies and queue path) tested replacing or shadowing deterministic policy `1.0.2`:
++
++- **Group correction & strict feature allowlist:** In `synthetic_lightgbm_ranking_*.json`, each `episode_id` appears once (`4,000` train / `1,000` val), yielding zero pairwise comparisons if grouped by `episode_id`. Grouping by the generator's consecutive 8-DMA blocks gave `500` clean 8-DMA training shifts and `125` held-out validation shifts. Seventeen fields were excluded (generator targets `regime`, `recommended_action`, `relevance_grade`, `priority_score`, IDs, and features unavailable in `Data_Pack` such as `dhaka_tmax_c`, `consumption_temp_residual`, `pressure_drop_kpa`, and continuous report category shares), leaving **27 strictly replay-available features**.
++- **Synthetic validation vs. real `Data_Pack` safety gates:**
++  - *Synthetic 125-shift validation:* Deterministic `1.0.2` baseline (`NDCG@3 = 0.8990`, `Top-1 = 0.816`, `53` leak/non-leak inversions) vs. `LGBMRegressor` (`NDCG@3 = 0.9978`, `Top-1 = 0.984`, `0` inversions, `RMSE = 2.206`, `0.151 s` train, `0.429 ms` / 8-DMA inference) vs. `LGBMRanker` (`NDCG@3 = 0.9994`, `Top-1 = 1.000`, `0` inversions, `0.177 s` train, `0.421 ms` / 8-DMA inference).
++  - *Live `Data_Pack` shadow replay failures:* Both LightGBM models inverted the opening shift (`DMA-MDP-007` `95.55` above `DMA-GUL-014` `93.44`), stayed nearly blind to Scenario C `stale`/`offline` degradation (`DMA-MDP-007` `95.36` / `DMA-GUL-014` `90.68` regressor; unchanged `7.89 / 7.89` ranker), and under-ranked Scenario A billing audits (`9.09` vs. `95.55`). **Decision: discard learned-ranker promotion** and retain the audited deterministic policy `1.0.2`.
++
++---
++
++## Run
++
++Run these commands from this folder (`codex/`). The organizer's unmodified data archive is bundled in `data/Data_Pack.zip`.
++
++```powershell
++python -m venv .venv
++.\.venv\Scripts\python.exe -m pip install -r requirements.txt
++.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
++```
++
++Use Python 3.11 or 3.12. Native state is in `state/desk.sqlite3`. Set `NEURAHACK_PACK` and `NEURAHACK_DB` to override paths. In Compose, run `docker compose up --build`. The app runs on CPU and needs no API key. [Operator desk](http://127.0.0.1:8000) · [Readiness](http://127.0.0.1:8000/ready) · [API documentation](http://127.0.0.1:8000/docs)
++
++## Operator tools
++
++- **Shift queue** compares the top acoustic candidates side by side. Search by DMA name or ID, then combine action and confidence or review filters. The crew capacity and role health panels show shift bookings, roster availability, and component status at the replay clock.
++- **Evidence drawer** shows weighted ranking factors, supporting/conflicting signals, dual measurement trends, causal `OLS` / `CUSUM` / `IsolationForest` statistical diagnostics with baseline provenance and units, and expandable source references tied to the active snapshot ID.
++- **Replay toolbar** runs A–E and B+C directly from the console. Open the replay results to inspect which decisions changed.
++- **DMA map** displays the supplied polygons, all eight centroids and five listed critical sites. It works offline.
++- **Cases & audit** has a filterable timeline, decision-time evidence, JSON export and read-only access to prior snapshots, including previous demo runs.
++- **Replay lab** accepts DMA meter, citizen report and pressure-event CSVs under the pack’s schemas. It displays row-level rejects and keeps accepted rows in the desk. Identical records are counted as duplicates. Conflicting records at the same key are rejected.
++- **CLI** operates on the same database. Example commands include `python -m app.cli status`, `python -m app.cli replay B C`, `python -m app.cli replay E --closure-only`, and `python -m app.cli ingest citizen_reports reports.csv`.
++
++## Demonstrate
++
++1. Open GUL and MDP from the ranked shift queue. Compare their evidence (`85.29` vs. `61.05`, gap `72` vs. `160 kL/day`) and eligible crew (`CREW-N1`).
++2. Open **Replay lab** and choose **B** or **C**. The lab shows decision changes. Return to **Shift queue** to open the affected DMA. B+C can be run in one request or by applying the individual bundles in either order.
++3. Select an eligible acoustic recommendation and choose **CREW-N1** before recording an assignment. Use **Cases & audit** to acknowledge, act, escalate or close. After C the acoustic actions require fresh verification (`work_block`). Use a clean opening shift to demonstrate acoustic assignment.
++4. Replay **E:closure**, then **E** to advance from the recorded repair (`20:15 UTC`) to the following recovery measurement (`00:00 UTC`). A demo reset starts a new run and clears the current demo cases and replays.
++5. Run **invalid ingest** and open the six rejections. Disable the report role, ONNX matcher, or ranker, then restore it and inspect the fallback.
++
++## Test, ablation, and load evidence
++
++```powershell
++.\.venv\Scripts\python.exe -m pip install pytest httpx
++.\.venv\Scripts\python.exe -m pytest -v
++python tests/score_review.py docs/REPORT_REVIEW.md --port 8000
++docker compose --profile loadtest run --rm -e VUS=10 k6
++docker compose --profile loadtest run --rm -e VUS=25 k6
++```
++
++- **Automated test suite:** **39 passed** in `codex/` (`tests/test_desk.py`, `tests/test_diagnostics.py`, `tests/test_review_workflow.py`), covering opening rank/scores, Scenarios A–E, both B+C orders, `invalid_ingest.csv` rejections, label-leakage isolation, PII log redaction, non-punitive bilingual templates, concurrent crew locks, work blocks, repeated-sensor telemetry follow-ups, partial first meter rows, analyst merge/separation persistence, and causal diagnostics parity.
++- **Role ablation ([`docs/ABLATION.md`](docs/ABLATION.md)):** Withholding individual evidence sources shows active queue sensitivity — withholding Temporal replaces acoustic actions with telemetry checks; withholding Citizen removes callback actions (`DMA-GUL-014:callback`, `DMA-DHN-003:callback`); withholding Service exposure shifts scores across 5–7 actions; fallback ordering moves 3–5 ranks by SLA urgency.
++- **Container load & restart verification ([`docs/LOAD_TEST.md`](docs/LOAD_TEST.md)):** Verified on Linux Docker Compose (`neurahack-waterops:desk-v4.1`, `uvicorn --timeout-keep-alive 30`, SQLite WAL volume) across three 60-second `k6` trials with **0 HTTP errors** and **0 failed content checks**:
++  - `10` readers: `2,913` reqs (`48.41 RPS`), `3.92 ms` median, **`6.81 ms` p95**.
++  - `25` readers + live Scenario C replay at `20 s`: `7,277` reqs (`120.87 RPS`), `4.11 ms` median, **`7.57 ms` p95**.
++  - `49` readers + `1` live report ingest writer: `14,329` reqs (`235.81 RPS`, `12` report writes accepted), `4.24 ms` median, **`8.76 ms` queue p95**.
++  - Container restart checks (`docs/deployment.json`, `docs/case-restart.json`) verified preserved coordinator ownership, `CREW-N1` reservations, `B+C` work holds, and historical snapshot retrieval across restarts.
++
++## Review reports and bilingual handoffs
++
++Open **What changed?** in the acoustic crew comparison to compare the selected snapshot with another saved snapshot (`app/comparison.py`). It reads the recorded ranks, weighted factors, meter timestamps, pressure freshness and eligible crew IDs.
++
++Click **Bilingual handoff** in the drawer or on a saved case (`app/handoff.py`, `app/llm.py`). The app renders both English and Bangla exclusively from the selected snapshot. Gemini receives only coarse discrete context (`action`, `case_status`, `review_required`, `pressure`, `reports`) and selects two allowlisted layout enums (`style`: `shift` | `brief`; `order`: `readings_first` | `reports_first`) via `responseJsonSchema`. Case IDs, owner, free-text complaints, measurements, crew holds, next actions, and clickable source references are rendered locally. Any missing credentials, timeout, or schema mismatch falls back cleanly to a deterministic local template.
++
++| Setting | Behavior |
++|---|---|
++| `GEMINI_MODE=race` | Start all configured key/model combinations concurrently. The first response that passes schema and value checks wins and remaining tasks are cancelled. Seven distinct keys and three models produce 21 requests per handoff. |
++| `GEMINI_MODE=single` | Use the first configured key and first configured model for one request. |
++| `GEMINI_MODE=off` | Always render the local template (no external API calls). |
++| `GEMINI_MODELS` | Comma-separated model IDs in priority order for single mode (`gemini-3.1-flash-lite`, `gemini-3.5-flash`, `gemini-3.5-flash-lite`). |
++| `GEMINI_API_KEYS` | Comma-separated keys, optionally prefixed by an account label and a space. Labels and duplicate keys are discarded (`GEMINI_API_KEY` also accepted). Never hardcode keys in source or bundles; rotate keys after demo testing. |
++| `GEMINI_TIMEOUT_SECONDS` | Overall response deadline, default `10` seconds. |
++
++On Windows, native Python can also read Windows Credential Manager via `python -m keyring set NeuraHack-WaterOps gemini-keys`. Docker uses its process environment (`compose.yaml`). Start a local-only Compose deployment with `docker compose up --build -d --wait`. Set `NEURAHACK_PORT` to override port `8000`.
++
++## Validation, limits, and decision boundaries
++
++The eight starter CSVs have 55 records and the backcast adds 224 labeled daily observations (`origin="generated"`). Generated data relies on the earliest supplied observation as a scale assumption and cannot establish calibrated field loss volumes or verified valve topology. The reported water-balance gap is `inflow_kl - metered_consumption_kl`. Every dispatch, merge/separation, and case closure remains an explicit human decision; punitive enforcement, billing edits, and autonomous valve control remain out of scope. See [load evidence](docs/LOAD_TEST.md), [operator walkthrough](docs/VALIDATION.md), [failure modes](docs/FALSE_POSITIVES.md), and [blind review results](docs/BLIND_REVIEW_RESULTS.md).
+diff --git a/stage3_docs/docs/BLIND_REVIEW_RESULTS.md b/codex/docs/BLIND_REVIEW_RESULTS.md
+new file mode 100644
+index 0000000..ef3d8d5
+--- /dev/null
++++ b/codex/docs/BLIND_REVIEW_RESULTS.md
+@@ -0,0 +1,29 @@
++# Blind Bangla / Banglish human review results
++
++This evaluation measures the frozen-threshold report matchers on **12 newly authored Bangla, Banglish, and English pairs** (`P01`–`P12`) labeled independently by reviewer `BN-LINGUIST-01` before inspecting any model output. It is separate from the 10-report synthetic Scenario B masked-link benchmark ([Scenario B benchmark](../data/onnx_v4/scenario_b_benchmark.json)).
++
++## Label distribution and scoring protocol
++
++- **Total pairs:** 12 (`4` `repost`, `4` `independent`, `2` `different`, `2` `uncertain`)
++- **Judged pairs (used for precision and recall):** 10 (`P01`–`P04`, `P06`–`P08`, `P10`–`P12`)
++- **Uncertain pairs (excluded from precision/recall and tracked separately):** 2 (`P05`, `P09`)
++- **Frozen thresholds:** `ONNX v4` at **0.713**; `TF-IDF` at **0.70** (unchanged from validation/configuration)
++- **Worksheet & raw JSON:** [Completed worksheet](REPORT_REVIEW.md) · [Raw scorer output](blind_review_results.json)
++
++## Per-matcher results
++
++| Matcher | Frozen threshold | Known reposts recovered | Total suggestions | Independent/different flagged | Uncertain flagged (separate) | Precision (judged) | Recall (judged) |
++|---|---:|---:|---:|---:|---:|---:|---:|
++| **ONNX v4** | `0.713` | 4 / 4 | 10 | 4 | 2 (`P05`, `P09`) | 0.500 (4 / 8) | 1.000 (4 / 4) |
++| **TF-IDF** | `0.70` | 0 / 4 | 0 | 0 | 0 | — (0 suggestions) | 0.000 (0 / 4) |
++
++## Interpretation and limitations
++
++- **Cross-script recall vs. review burden:** `ONNX v4` recovered all 4 cross-script Bangla–English reposts (`P01`, `P04`, `P08`, `P10`) where character 3–5-gram `TF-IDF` suggested 0 pairs (`0.0` recall). However, `ONNX v4` also surfaced 4 `independent`/`different` pairs and both `uncertain` pairs (`0.500` judged precision), confirming that semantic similarity should only **propose pairs for analyst review** (`Confirm repost` / `Keep separate`) and never auto-merge reports.
++- **Limitations:** Sample size is small (`n = 12` pairs, `4` positive reposts), messages are newly authored synthetic narratives rather than historical utility logs, and labels reflect a single blind linguistic reviewer (`BN-LINGUIST-01`). Thresholds remain frozen (`0.713` / `0.70`) and were not retuned on this set.
++
++Re-run from `codex/` against a running desk:
++
++```powershell
++.\.venv\Scripts\python.exe tests/score_review.py docs/REPORT_REVIEW.md --port 8774
++```
+diff --git a/stage3_docs/docs/blind_review_results.json b/codex/docs/blind_review_results.json
+new file mode 100644
+index 0000000..8e08ee1
+--- /dev/null
++++ b/codex/docs/blind_review_results.json
+@@ -0,0 +1,23 @@
++{
++  "reviewer": "BN-LINGUIST-01",
++  "results": {
++    "ONNX v4": {
++      "known_reposts": 4,
++      "recovered": 4,
++      "suggestions": 10,
++      "independent_or_different_flagged": 4,
++      "uncertain_flagged": 2,
++      "precision": 0.5,
++      "recall": 1.0
++    },
++    "TF-IDF": {
++      "known_reposts": 4,
++      "recovered": 0,
++      "suggestions": 0,
++      "independent_or_different_flagged": 0,
++      "uncertain_flagged": 0,
++      "precision": null,
++      "recall": 0.0
++    }
++  }
++}

@@ -1,0 +1,569 @@
+{
+  "protocol": "Explicit links masked. Candidates for review only; other pairs are unannotated.",
+  "reports": 10,
+  "eligible_pairs": 45,
+  "summary": {
+    "tfidf": {
+      "threshold": 0.7,
+      "direct_found": 3,
+      "direct_total": 4,
+      "transitive_found": 3,
+      "transitive_total": 6,
+      "unannotated_candidates": 0,
+      "candidates": 6,
+      "cross_script_found": false
+    },
+    "onnx": {
+      "threshold": 0.713,
+      "direct_found": 4,
+      "direct_total": 4,
+      "transitive_found": 6,
+      "transitive_total": 6,
+      "unannotated_candidates": 14,
+      "candidates": 24,
+      "cross_script_found": true
+    }
+  },
+  "pairs": [
+    {
+      "pair": [
+        "RPT-B-0001",
+        "RPT-B-0002"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 1.0000000000000007,
+      "onnx": 1.000000238418579,
+      "label": "direct",
+      "tfidf_candidate": true,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0001",
+        "RPT-B-0003"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.023847225201489887,
+      "onnx": 0.9112680554389954,
+      "label": "direct",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0001",
+        "RPT-B-0004"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6427934169769287,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0001",
+        "RPT-B-0005"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.019768558238278302,
+      "onnx": 0.7757836580276489,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0001",
+        "RPT-B-0006"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.465872253232123,
+      "onnx": 0.9601837992668152,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0001",
+        "RPT-B-0007"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6486941576004028,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0001",
+        "RPT-B-0008"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 1.0000000000000007,
+      "onnx": 1.000000238418579,
+      "label": "direct",
+      "tfidf_candidate": true,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0001",
+        "RPT-B-0009"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6734108924865723,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0001",
+        "RPT-B-0010"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 1.0000000000000007,
+      "onnx": 1.000000238418579,
+      "label": "direct",
+      "tfidf_candidate": true,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0002",
+        "RPT-B-0003"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.023847225201489887,
+      "onnx": 0.9112680554389954,
+      "label": "transitive",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0002",
+        "RPT-B-0004"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6427934169769287,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0002",
+        "RPT-B-0005"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.019768558238278302,
+      "onnx": 0.7757836580276489,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0002",
+        "RPT-B-0006"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.465872253232123,
+      "onnx": 0.9601837992668152,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0002",
+        "RPT-B-0007"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6486941576004028,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0002",
+        "RPT-B-0008"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 1.0000000000000007,
+      "onnx": 1.000000238418579,
+      "label": "transitive",
+      "tfidf_candidate": true,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0002",
+        "RPT-B-0009"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6734108924865723,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0002",
+        "RPT-B-0010"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 1.0000000000000007,
+      "onnx": 1.000000238418579,
+      "label": "transitive",
+      "tfidf_candidate": true,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0003",
+        "RPT-B-0004"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6064039468765259,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0003",
+        "RPT-B-0005"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.34172435160784914,
+      "onnx": 0.8366726040840149,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0003",
+        "RPT-B-0006"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.014414379353302038,
+      "onnx": 0.9246399402618408,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0003",
+        "RPT-B-0007"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.23937658431072678,
+      "onnx": 0.6468323469161987,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0003",
+        "RPT-B-0008"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.023847225201489887,
+      "onnx": 0.9112680554389954,
+      "label": "transitive",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0003",
+        "RPT-B-0009"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.4806942295002892,
+      "onnx": 0.753214955329895,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0003",
+        "RPT-B-0010"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.023847225201489887,
+      "onnx": 0.9112680554389954,
+      "label": "transitive",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0004",
+        "RPT-B-0005"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.48161518573760986,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0004",
+        "RPT-B-0006"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6345641613006592,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0004",
+        "RPT-B-0007"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.8511122465133667,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0004",
+        "RPT-B-0008"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6427934169769287,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0004",
+        "RPT-B-0009"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.42227351665496826,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0004",
+        "RPT-B-0010"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6427934169769287,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0005",
+        "RPT-B-0006"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.011949042092183745,
+      "onnx": 0.7820343971252441,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0005",
+        "RPT-B-0007"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.21210104941027325,
+      "onnx": 0.6015686988830566,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0005",
+        "RPT-B-0008"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.019768558238278302,
+      "onnx": 0.7757836580276489,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0005",
+        "RPT-B-0009"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.23172624641056833,
+      "onnx": 0.7347867488861084,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0005",
+        "RPT-B-0010"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.019768558238278302,
+      "onnx": 0.7757836580276489,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0006",
+        "RPT-B-0007"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6442379951477051,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0006",
+        "RPT-B-0008"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.465872253232123,
+      "onnx": 0.9601837992668152,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0006",
+        "RPT-B-0009"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6849008202552795,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0006",
+        "RPT-B-0010"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.465872253232123,
+      "onnx": 0.9601837992668152,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0007",
+        "RPT-B-0008"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6486941576004028,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0007",
+        "RPT-B-0009"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.23651290418777876,
+      "onnx": 0.5656538605690002,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0007",
+        "RPT-B-0010"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6486941576004028,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0008",
+        "RPT-B-0009"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6734108924865723,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    },
+    {
+      "pair": [
+        "RPT-B-0008",
+        "RPT-B-0010"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 1.0000000000000007,
+      "onnx": 1.000000238418579,
+      "label": "transitive",
+      "tfidf_candidate": true,
+      "onnx_candidate": true
+    },
+    {
+      "pair": [
+        "RPT-B-0009",
+        "RPT-B-0010"
+      ],
+      "dma": "DMA-DHN-003",
+      "tfidf": 0.0,
+      "onnx": 0.6734108924865723,
+      "label": "unannotated",
+      "tfidf_candidate": false,
+      "onnx_candidate": false
+    }
+  ]
+}

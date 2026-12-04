@@ -1,0 +1,8 @@
+{
+  "image": "sha256:a0fdab1dea01ad1f41b68d76aa008df85d059d734849f0731abea3e21bb7413b",
+  "build": "desk-v4.1",
+  "initial_snapshot": "48907c60a0-0",
+  "restored_snapshot": "48907c60a0-13",
+  "audit_events": 13,
+  "restart_verified": true
+}
