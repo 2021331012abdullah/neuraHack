@@ -79,6 +79,24 @@ flowchart TD
   HOLD --> WF
 ```
 
+## Key Benchmarks & Component Trade-offs
+
+Full details and methodology live in [`codex/README.md`](codex/README.md).
+
+### 1. Citizen Report Deduplication: `ONNX v4` (Primary) vs. `TF-IDF` (Fallback)
+
+| Benchmark | `ONNX v4` (`0.713` cutoff) | `TF-IDF` (`0.70` fallback) | Operational takeaway |
+|---|---:|---:|---|
+| **Scenario B masked-link** (10 reports / 45 pairs) | **`4/4` direct**, **`6/6` transitive**, `14` unannotated (`24` total) | `3/4` direct, `3/6` transitive, `0` unannotated (`6` total) | `ONNX v4` catches cross-script reposts (`RPT-B-0001`/`RPT-B-0003`: **`0.911`** vs `0.024`) |
+| **Blind 12-pair Bangla/Banglish set** (`BN-LINGUIST-01`) | **`4/4` recall (`1.000`)**, **`0.500` precision**, `2` uncertain flagged separately | **`0/4` recall (`0.000`)**, `0` suggestions | High cross-script recall with human **`Confirm repost` / `Keep separate`** confirmation required |
+| **Held-out validation & CPU speed** | **`ROC-AUC 0.9228`**, **`F1 0.8785`**, `84.64%` P / `89.94%` R, **`3.08 ms`** single | Lexical fallback (`0` ML runtime dependency) | Serves **`235.81 RPS` / `8.76 ms` p95** with zero external LLM calls or complaint PII egress |
+
+### 2. Temporal Diagnostics (`CUSUM` / `IsolationForest`) & `LightGBM` Trade-offs
+
+- **Upper `CUSUM` + `OLS` (`codex/app/diagnostics.py`, active evidence-only):** Accumulates multi-day deviations above the clean 28-day median/MAD baseline (`sigma = max(1.4826 * MAD, 0.5)`, `0.5 * sigma` slack), cleanly separating sustained leaks (`DMA-GUL-014` `9.74 σ`, `DMA-MDP-007` `31.32 σ`, Scenario D `67.12 σ`) from stable (`DMA-DHN-003` `0.0 σ`) and billing-spike (`DMA-JTR-002` `0.0 σ`) cases at only `~1.11 ms` overhead (`9.71 ms` vs `8.60 ms` baseline), without changing deterministic ranks.
+- **`IsolationForest` (`codex/app/diagnostics.py`, active evidence-only):** Fits causally on clean prior 28-day history (`20` trees, `maxsize=64` cache) to check joint `(night_flow, gap, consumption)` outliers without Gaussian assumptions or leaking future rows. Because the 28-day synthetic backcast has narrow `±2%`/`±5%` variation, it over-flags `5/6` normal DMAs (`-0.0038` to `-0.0505`) and increases warm queue compute latency (`8.60 ms` -> `35.81 ms` warm / `180.08 ms` cold), so it is kept strictly informational rather than gating dispatch.
+- **`LightGBM` (`patches/04_lightgbm_experiment.patch`, discarded offline experiment):** On `125` held-out synthetic 8-DMA episodes (`27` replay-available features), `LGBMRanker` reached **`NDCG@3 = 0.9994` (`Top-1 = 1.000`, `0` inversions)** and `LGBMRegressor` reached **`NDCG@3 = 0.9978` (`0` inversions)** vs `0.8990` / `0.816` (`53` inversions) for deterministic Policy `1.0.2` at `~0.42 ms` CPU inference — proving learned ranking works well *when large labeled operational logs exist*. However, on live `Data_Pack` out-of-distribution checks, both models inverted the opening shift (`DMA-MDP-007` above `DMA-GUL-014`), ignored Scenario C stale/offline holds, and under-ranked Scenario A billing audits, so **`codex/` intentionally retains deterministic Policy `1.0.2`** for safety.
+
 ## Repository contents
 
 - [`codex/`](codex/README.md) — Complete FastAPI operator app, ONNX Runtime embedder, SQLite snapshot/audit store, scenario replays (`A`–`E`), UI, tests (`41 passed`), and validation/load-test docs ([`codex/docs/`](codex/docs)).
