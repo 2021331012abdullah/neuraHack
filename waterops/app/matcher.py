@@ -19,7 +19,8 @@ def embedding(path, text):
     return encoder(path).encode([text])[0]
 
 def score_window(rows, normalized, force_lexical=False):
-    enabled = os.getenv("NEURAHACK_MATCHER", "onnx") != "tfidf" and not force_lexical
+    default_matcher = "tfidf" if os.getenv("RENDER", "").lower() == "true" else "onnx"
+    enabled = (os.getenv("NEURAHACK_MATCHER") or default_matcher).lower() != "tfidf" and not force_lexical
     if enabled:
         try:
             path = os.getenv("NEURAHACK_ONNX_DIR") or str(BUNDLE)

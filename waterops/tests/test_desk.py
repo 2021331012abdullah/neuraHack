@@ -661,3 +661,22 @@ def test_partial_first_meter_row_keeps_history_and_isolates_later_snapshots(tmp_
     val_doc = (Path(__file__).resolve().parents[1] / "docs" / "VALIDATION.md").read_text(encoding="utf-8")
     assert f"policy {POLICY}" in val_doc
     assert POLICY == "1.0.2"
+
+
+def test_render_env_defaults_matcher_to_tfidf_unless_overridden(monkeypatch):
+    from app.matcher import score_window
+
+    rows = [
+        {"ts": "2025-12-03T18:00:00Z", "text": "Road 27 Dhanmondi leak"},
+        {"ts": "2025-12-03T18:10:00Z", "text": "Dhanmondi Road 27 water leak"},
+    ]
+    normalized = [r["text"].lower() for r in rows]
+
+    monkeypatch.setenv("RENDER", "true")
+    monkeypatch.delenv("NEURAHACK_MATCHER", raising=False)
+    _, _, method, fallback = score_window(rows, normalized)
+    assert (method, fallback) == ("TF-IDF", False)
+
+    monkeypatch.setenv("NEURAHACK_MATCHER", "onnx")
+    _, _, method_override, fallback_override = score_window(rows, normalized)
+    assert (method_override, fallback_override) == ("ONNX v4", False)
