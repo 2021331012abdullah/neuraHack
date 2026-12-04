@@ -2,7 +2,7 @@
 
 A CPU-only, local decision-support platform for the organizer’s synthetic city water utility (WASA-style Non-Revenue Water and leak prioritization). Open the shift queue to compare the top acoustic investigations side by side, inspect multi-role supporting and conflicting evidence, deduplicate multilingual Bangla/Banglish/English reports with analyst confirmation, enforce telemetry and crew-shift safety holds, and replay all challenge scenarios (`A`–`E` and `B+C`) against immutable, auditable snapshots.
 
-> **Live Demo (Render):** [https://neurahack.onrender.com/](https://neurahack.onrender.com/) ([`/ready`](https://neurahack.onrender.com/ready) · [`/health`](https://neurahack.onrender.com/health) · [`/metrics`](https://neurahack.onrender.com/metrics) · [`/docs`](https://neurahack.onrender.com/docs)) — runs on Render's `512 MiB` Free tier with automatic `TF-IDF` candidate retrieval (allow ~30–50 s cold-start spin-up if idle).
+> **Live Demo (Render):** [https://neurahack.onrender.com/](https://neurahack.onrender.com/) ([`/ready`](https://neurahack.onrender.com/ready) · [`/health`](https://neurahack.onrender.com/health) · [`/metrics`](https://neurahack.onrender.com/metrics) · [`/docs`](https://neurahack.onrender.com/docs)) [allow ~30–50 s cold-start spin-up if idle].
 
 > **Clone note (Git LFS):** The quantized INT8 multilingual ONNX model (`model_int8.onnx`, `113.01 MiB`) is stored with **Git LFS**. Run `git lfs install` and `git lfs pull` before running the app or tests from a fresh clone.
 
