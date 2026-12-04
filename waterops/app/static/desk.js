@@ -264,19 +264,102 @@ function pressurePill(status) {
   return pill('Pressure ' + status, status === 'stale' || status === 'offline' ? 'warn' : 'neutral');
 }
 
+const mapState = { zoom: 12, centerLon: null, centerLat: null, osm: true, hasTiles: false };
+const osmTiles = new Map();
+
+function mercX(lon, zoom) {
+  return (lon + 180) / 360 * Math.pow(2, zoom) * 256;
+}
+function mercY(lat, zoom) {
+  const s = Math.sin(lat * Math.PI / 180);
+  return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * Math.pow(2, zoom) * 256;
+}
+function unmercCenter(x, y, zoom) {
+  const world = 256 * Math.pow(2, zoom);
+  const lon = x / world * 360 - 180;
+  const n = Math.PI - 2 * Math.PI * y / world;
+  const lat = Math.atan(Math.sinh(n)) * 180 / Math.PI;
+  return [Math.max(89.9, Math.min(90.9, lon)), Math.max(23.4, Math.min(24.2, lat))];
+}
+function resetMapViewport(width = 520, height = 390) {
+  const areas = snapshot.areas;
+  const lons = areas.map(a => a.centroid_lon);
+  const lats = areas.map(a => a.centroid_lat);
+  const minLon = Math.min(...lons), maxLon = Math.max(...lons);
+  const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+  mapState.centerLon = (minLon + maxLon) / 2;
+  mapState.centerLat = (minLat + maxLat) / 2;
+  const dx = Math.max(1e-6, mercX(maxLon, 0) - mercX(minLon, 0));
+  const dy = Math.max(1e-6, mercY(minLat, 0) - mercY(maxLat, 0));
+  const zx = Math.log2((width - 90) / dx);
+  const zy = Math.log2((height - 90) / dy);
+  mapState.zoom = Math.max(11, Math.min(14.5, Math.min(zx, zy)));
+}
+function loadOsmTile(z, x, y) {
+  const key = `${z}/${x}/${y}`;
+  if (osmTiles.has(key)) return osmTiles.get(key);
+  if (osmTiles.size > 256) osmTiles.delete(osmTiles.keys().next().value);
+  const entry = { status: 'loading', img: null };
+  osmTiles.set(key, entry);
+  fetch(`/api/map-tiles/${z}/${x}/${y}.png`)
+    .then(res => res.status === 200 ? res.blob() : null)
+    .then(blob => blob ? createImageBitmap(blob) : null)
+    .then(bmp => {
+      if (bmp) {
+        entry.status = 'ready';
+        entry.img = bmp;
+        mapState.hasTiles = true;
+        if (view === 'map' && snapshot) {
+          const area = snapshot.areas.find(item => selected === 'area:' + item.dma_id) || snapshot.areas[0];
+          drawMap(area);
+        }
+      } else {
+        entry.status = 'empty';
+      }
+    })
+    .catch(() => { entry.status = 'empty'; });
+  return entry;
+}
+
 function renderMap() {
   const area = snapshot.areas.find(item => selected === 'area:' + item.dma_id) || snapshot.areas[0];
   const best = snapshot.entries.find(row => row.dma_id === area.dma_id);
-  workspace.innerHTML = '<div class="grid map-grid"><section class="panel"><h2>Synthetic DMA coverage</h2>' +
-    '<p class="small muted">Two supplied boundaries · six centroid-only areas</p>' +
-    '<div class="map-viewport"><canvas id="dma-map" aria-label="Synthetic DMA boundaries and critical sites"></canvas>' +
+  if (mapState.centerLon === null) resetMapViewport();
+  workspace.innerHTML = '<div class="grid map-grid"><section class="panel"><h2>Dhaka DMA map</h2>' +
+    '<p class="small muted">Interactive Web Mercator map · two supplied boundaries · six centroid-only areas</p>' +
+    '<div class="map-controls"><div class="map-controls-group">' +
+    '<button type="button" class="btn" data-map-action="in" aria-label="Zoom in">+</button>' +
+    '<button type="button" class="btn" data-map-action="out" aria-label="Zoom out">−</button>' +
+    '<button type="button" class="btn quiet" data-map-action="reset">Reset view</button></div>' +
+    '<button type="button" class="btn" data-map-action="osm" aria-pressed="' + mapState.osm + '">OpenStreetMap Dhaka</button></div>' +
+    '<div class="map-viewport"><canvas id="dma-map" aria-label="Interactive Dhaka DMA boundaries, OpenStreetMap basemap and critical sites"></canvas>' +
     '<div id="map-markers"></div></div><div class="map-key small"><span>▧ Supplied boundary</span>' +
-    '<span>● DMA center</span><span>✛ Critical site</span></div>' +
+    '<span>● DMA center</span><span>✛ Critical site</span>' +
+    '<span id="map-attribution">' + (mapState.osm && mapState.hasTiles ? '© OpenStreetMap contributors' : 'Offline schematic grid') + '</span></div>' +
     '<ul class="map-list">' + snapshot.areas.map(item => '<li><button class="area-row ' +
       (area.dma_id === item.dma_id ? 'selected' : '') + '" data-map="' + safe(item.dma_id) +
       '"><span class="main-text"><strong>' + safe(item.name) + '</strong><small>' + safe(item.dma_id) +
       '</small></span>' + pressurePill(item.pressure.status) + '</button></li>').join('') +
     '</ul></section><section class="panel" id="evidence">' + evidence(area, best) + '</section></div>';
+  const canvas = document.querySelector('#dma-map');
+  let drag = null;
+  canvas.addEventListener('pointerdown', e => {
+    drag = { x: e.clientX, y: e.clientY, cx: mercX(mapState.centerLon, mapState.zoom), cy: mercY(mapState.centerLat, mapState.zoom) };
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const [lon, lat] = unmercCenter(drag.cx - (e.clientX - drag.x), drag.cy - (e.clientY - drag.y), mapState.zoom);
+    mapState.centerLon = lon;
+    mapState.centerLat = lat;
+    drawMap(area);
+  });
+  canvas.addEventListener('pointerup', e => { drag = null; try { canvas.releasePointerCapture(e.pointerId); } catch {} });
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    mapState.zoom = Math.max(10.5, Math.min(16, mapState.zoom + (e.deltaY < 0 ? 0.5 : -0.5)));
+    drawMap(area);
+  }, { passive: false });
   drawMap(area);
   drawTrend(area.temporal.series);
 }
@@ -284,6 +367,7 @@ function renderMap() {
 function drawMap(active) {
   const canvas = document.querySelector('#dma-map');
   const markers = document.querySelector('#map-markers');
+  if (!canvas || !markers) return;
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
   const scale = window.devicePixelRatio || 1;
@@ -292,21 +376,50 @@ function drawMap(active) {
   const ctx = canvas.getContext('2d');
   ctx.scale(scale, scale);
   const areas = snapshot.areas;
-  const lons = areas.map(area => area.centroid_lon);
-  const lats = areas.map(area => area.centroid_lat);
-  const x0 = (Math.max(...lons) + Math.min(...lons)) / 2;
-  const y0 = (Math.max(...lats) + Math.min(...lats)) / 2;
-  const latitudeFactor = Math.cos(y0 * Math.PI / 180);
-  const zoom = Math.min((width - 54) / (Math.max(...lons) - Math.min(...lons)) / latitudeFactor,
-    (height - 52) / (Math.max(...lats) - Math.min(...lats)));
-  const point = (lon, lat) => [width / 2 + (lon - x0) * zoom * latitudeFactor, height / 2 - (lat - y0) * zoom];
-  ctx.strokeStyle = '#283b4a';
-  ctx.lineWidth = 1;
-  for (let x = width / 2 % 38; x < width; x += 38) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+  const cx = mercX(mapState.centerLon, mapState.zoom);
+  const cy = mercY(mapState.centerLat, mapState.zoom);
+  const point = (lon, lat) => [width / 2 + mercX(lon, mapState.zoom) - cx, height / 2 + mercY(lat, mapState.zoom) - cy];
+
+  ctx.fillStyle = '#101923';
+  ctx.fillRect(0, 0, width, height);
+
+  let drewOsm = false;
+  if (mapState.osm) {
+    const z = Math.min(16, Math.max(10, Math.round(mapState.zoom)));
+    const tilePx = 256 * Math.pow(2, mapState.zoom - z);
+    const n = 1 << z;
+    const leftX = (cx - width / 2) / tilePx;
+    const rightX = (cx + width / 2) / tilePx;
+    const topY = (cy - height / 2) / tilePx;
+    const botY = (cy + height / 2) / tilePx;
+    for (let tx = Math.max(0, Math.floor(leftX)); tx <= Math.min(n - 1, Math.floor(rightX)); tx++) {
+      for (let ty = Math.max(0, Math.floor(topY)); ty <= Math.min(n - 1, Math.floor(botY)); ty++) {
+        const entry = loadOsmTile(z, tx, ty);
+        if (entry.status === 'ready' && entry.img) {
+          const sx = width / 2 + tx * tilePx - cx;
+          const sy = height / 2 + ty * tilePx - cy;
+          ctx.drawImage(entry.img, sx, sy, tilePx + 0.5, tilePx + 0.5);
+          drewOsm = true;
+        }
+      }
+    }
+    if (drewOsm) {
+      ctx.fillStyle = 'rgba(11, 18, 27, 0.36)';
+      ctx.fillRect(0, 0, width, height);
+    }
   }
-  for (let y = height / 2 % 38; y < height; y += 38) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+  const attr = document.querySelector('#map-attribution');
+  if (attr) attr.textContent = drewOsm ? '© OpenStreetMap contributors' : 'Offline schematic grid';
+
+  if (!drewOsm) {
+    ctx.strokeStyle = '#283b4a';
+    ctx.lineWidth = 1;
+    for (let x = width / 2 % 38; x < width; x += 38) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+    }
+    for (let y = height / 2 % 38; y < height; y += 38) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+    }
   }
   for (const feature of snapshot.boundaries?.features || []) {
     const geometry = feature.geometry;
@@ -321,7 +434,9 @@ function drawMap(active) {
         });
         ctx.closePath();
       }
-      ctx.fillStyle = '#79c6ad50'; ctx.strokeStyle = '#75e4c8'; ctx.lineWidth = 2;
+      ctx.fillStyle = drewOsm ? 'rgba(44, 186, 155, 0.25)' : '#79c6ad50';
+      ctx.strokeStyle = '#75e4c8';
+      ctx.lineWidth = 2;
       ctx.fill('evenodd'); ctx.stroke();
     }
   }
@@ -329,10 +444,10 @@ function drawMap(active) {
   ctx.lineWidth = 2;
   for (const site of areas.flatMap(area => area.sites)) {
     const [x,y] = point(site.lon, site.lat);
-    ctx.beginPath(); ctx.moveTo(x-3,y); ctx.lineTo(x+3,y);
-    ctx.moveTo(x,y-3); ctx.lineTo(x,y+3); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x-4,y); ctx.lineTo(x+4,y);
+    ctx.moveTo(x,y-4); ctx.lineTo(x,y+4); ctx.stroke();
   }
-  ctx.fillStyle = '#a6b6c8';
+  ctx.fillStyle = '#edf3f9';
   ctx.font = 'bold 12px sans-serif';
   ctx.fillText('N ↑', width - 32, 19);
   markers.innerHTML = areas.map(area => {
@@ -340,7 +455,7 @@ function drawMap(active) {
     const mood = ['stale','offline'].includes(area.pressure.status) ? 'warn' : '';
     return '<button class="map-marker ' + mood + (area.dma_id === active.dma_id ? ' selected' : '') +
       '" data-map="' + safe(area.dma_id) + '" style="left:' + x + 'px;top:' + y + 'px" aria-label="' +
-      safe(area.name + ' · ' + area.pressure.status) + '" title="' + safe(area.name) + '"></button>';
+      safe(area.name + ' · ' + area.pressure.status) + '" title="' + safe(area.name + ' · ' + area.pressure.status) + '"></button>';
   }).join('');
 }
 
@@ -719,6 +834,14 @@ document.addEventListener('click', async event => {
     else (replacement || workspace.querySelector('.queue-row.selected'))?.focus({preventScroll:true});
   }
   if (button.dataset.map) {selected = 'area:' + button.dataset.map; renderMap();}
+  if (button.dataset.mapAction) {
+    const act = button.dataset.mapAction;
+    if (act === 'in') mapState.zoom = Math.min(16, mapState.zoom + 0.6);
+    else if (act === 'out') mapState.zoom = Math.max(10.5, mapState.zoom - 0.6);
+    else if (act === 'reset') resetMapViewport();
+    else if (act === 'osm') mapState.osm = !mapState.osm;
+    renderMap();
+  }
   if (button.dataset.auditFilter) {
     auditFilter = button.dataset.auditFilter;
     renderCases();

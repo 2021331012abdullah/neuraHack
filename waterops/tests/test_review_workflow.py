@@ -233,3 +233,34 @@ def test_handoff_citations_and_review_required_visibility(tmp_path, monkeypatch)
         fb_handoff = api.post("/api/handoff/DMA-GUL-014:telemetry", params={"snapshot_id": fallback_snap["snapshot_id"]}).json()
         assert fb_handoff["review_required"] is True
         assert any("Generic safeguard:" in line["en"] for line in fb_handoff["lines"])
+
+
+def test_map_tiles_bounds_sqlite_fallback_and_partial_order_update(tmp_path, monkeypatch):
+    import sqlite3
+    from app.service import Desk
+    from app.data import Pack
+    from app.main import PACK_PATH
+
+    monkeypatch.setenv("NEURAHACK_OSM_TILES", "off")
+    with TestClient(create_app(db_path=tmp_path / "desk.db")) as api:
+        assert api.get("/api/map-tiles/12/3076/1769.png").status_code == 204
+        assert api.get("/api/map-tiles/5/10/10.png").status_code == 204
+        assert api.get("/api/map-tiles/12/0/0.png").status_code == 204
+
+    desk = Desk(Pack(PACK_PATH), tmp_path / "resilience.db")
+    snap_before = desk.read()
+    assert snap_before["entries"]
+
+    def fail_conn():
+        raise sqlite3.OperationalError("simulated read failure")
+
+    desk.connection = fail_conn
+    assert desk.read()["snapshot_id"] == snap_before["snapshot_id"]
+
+    # Non-closure work_order_update omitting optional closed_at does not fail
+    desk2 = Desk(Pack(PACK_PATH), tmp_path / "wo.db")
+    def op(state, _):
+        desk2.apply(state, {"work_order_update": {"wo_id": "WO-8831", "status": "in_progress", "assignee_role": "field_lead"}}, closure_only=True)
+        return state
+    updated = desk2.mutate(op)
+    assert any(e.get("to") == "in_progress" for e in updated["audit"])

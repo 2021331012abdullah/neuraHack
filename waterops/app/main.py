@@ -1,6 +1,8 @@
+from collections import OrderedDict
 from contextlib import asynccontextmanager
 import csv
 import logging
+import math
 import os
 from pathlib import Path
 from time import perf_counter
@@ -10,6 +12,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+import httpx
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -92,6 +95,38 @@ def create_app(pack_path=None, db_path=None):
     @app.get("/health")
     def health():
         return {"status": "ok"}
+
+    tile_cache: OrderedDict[tuple[int, int, int], bytes] = OrderedDict()
+
+    @app.get("/api/map-tiles/{z}/{x}/{y}.png", include_in_schema=False)
+    async def map_tile(z: int, x: int, y: int):
+        if os.getenv("NEURAHACK_OSM_TILES", "on").lower() == "off" or not (10 <= z <= 17):
+            return Response(status_code=204)
+        n = 1 << z
+        if not (0 <= x < n and 0 <= y < n):
+            return Response(status_code=204)
+        lon = (x + 0.5) / n * 360.0 - 180.0
+        lat = math.degrees(math.atan(math.sinh(math.pi * (1.0 - 2.0 * (y + 0.5) / n))))
+        if not (23.45 <= lat <= 24.10 and 90.10 <= lon <= 90.70):
+            return Response(status_code=204)
+        key = (z, x, y)
+        if key in tile_cache:
+            tile_cache.move_to_end(key)
+            return Response(tile_cache[key], media_type="image/png", headers={"Cache-Control": "public, max-age=3600"})
+        try:
+            async with httpx.AsyncClient(timeout=2.5, follow_redirects=False) as client:
+                r = await client.get(
+                    f"https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                    headers={"User-Agent": "NeuraHack-WaterOps/1.0 (https://github.com/2021331012abdullah/neuraHack)"},
+                )
+            if r.status_code == 200 and r.content.startswith(b"\x89PNG"):
+                tile_cache[key] = r.content
+                if len(tile_cache) > 256:
+                    tile_cache.popitem(last=False)
+                return Response(r.content, media_type="image/png", headers={"Cache-Control": "public, max-age=3600"})
+        except httpx.HTTPError:
+            pass
+        return Response(status_code=204)
 
     @app.get("/ready")
     def ready():

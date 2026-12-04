@@ -25,5 +25,6 @@ This evaluation measures the frozen-threshold report matchers on **12 newly auth
 Re-run from `waterops/` against a running desk:
 
 ```powershell
-.\.venv\Scripts\python.exe tests/score_review.py docs/REPORT_REVIEW.md --port 8774
+.\.venv\Scripts\python.exe tests/score_review.py docs/REPORT_REVIEW.md --port 8000
+# Or pass --port 8774 if running with NEURAHACK_PORT=8774
 ```

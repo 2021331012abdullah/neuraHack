@@ -227,8 +227,12 @@ summary { color: var(--accent); cursor: pointer; font-weight: 650; }
 .history-table { width: 100%; margin-top: 7px; border-collapse: collapse; font-size: .81rem; }
 .history-table th, .history-table td { padding: 6px; border-bottom: 1px solid var(--line); text-align: left; }
 .history-table th { color: var(--muted); }
-.map-viewport { position: relative; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface-deep); margin-top: 10px; }
-#dma-map { display: block; width: 100%; height: 300px; }
+.map-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: 9px; }
+.map-controls-group { display: flex; flex-wrap: wrap; gap: 5px; }
+.map-controls .btn { padding: 4px 8px; font-size: .78rem; }
+.map-viewport { position: relative; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface-deep); margin-top: 8px; }
+#dma-map { display: block; width: 100%; height: 390px; cursor: grab; touch-action: none; }
+#dma-map:active { cursor: grabbing; }
 #map-markers { position: absolute; inset: 0; pointer-events: none; }
 .map-marker { position: absolute; transform: translate(-50%,-50%); width: 17px; height: 17px; border: 2px solid #d9f9f0; border-radius: 50%; background: #168b76; pointer-events: auto; }
 .map-marker.warn { background: #aa701d; }

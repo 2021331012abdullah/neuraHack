@@ -61,6 +61,8 @@ class Desk:
     def __init__(self, pack, db_path):
         self.pack = pack
         self.path = db_path
+        self._cached_latest = None
+        self._cached_history = {}
         db_path.parent.mkdir(parents=True, exist_ok=True)
         with self.connection() as db:
             db.execute("PRAGMA journal_mode=WAL")
@@ -80,8 +82,16 @@ class Desk:
                     db.execute("INSERT OR IGNORE INTO snapshots VALUES (?, ?, ?)",
                                (snapshot["snapshot_id"], stamp(datetime.now(UTC)), current[1]))
                     state["revision"] += 1
-                    self.write(db, state)
+                    snapshot = self.write(db, state)
+                else:
+                    self._remember(snapshot["snapshot_id"], current[1])
             db.commit()
+
+    def _remember(self, snapshot_id, body):
+        self._cached_latest = body
+        self._cached_history[snapshot_id] = body
+        if len(self._cached_history) > 64:
+            self._cached_history.pop(next(iter(self._cached_history)))
 
     @contextmanager
     def connection(self):
@@ -107,12 +117,22 @@ class Desk:
         }
 
     def read_body(self, snapshot_id=None):
-        with self.connection() as db:
-            if snapshot_id:
-                row = db.execute("SELECT body FROM snapshots WHERE id=?", (snapshot_id,)).fetchone()
-            else:
-                row = db.execute("SELECT snapshot FROM desk WHERE id=1").fetchone()
-            return row[0] if row else None
+        try:
+            with self.connection() as db:
+                if snapshot_id:
+                    row = db.execute("SELECT body FROM snapshots WHERE id=?", (snapshot_id,)).fetchone()
+                else:
+                    row = db.execute("SELECT snapshot FROM desk WHERE id=1").fetchone()
+                if row:
+                    if snapshot_id:
+                        self._cached_history[snapshot_id] = row[0]
+                    else:
+                        self._cached_latest = row[0]
+                    return row[0]
+                return None
+        except sqlite3.Error as error:
+            LOGGER.warning('{"event":"db_read_fallback","error_type":"%s"}', type(error).__name__)
+            return self._cached_history.get(snapshot_id) if snapshot_id else self._cached_latest
 
     def read(self, snapshot_id=None):
         body = self.read_body(snapshot_id)
@@ -193,6 +213,7 @@ class Desk:
                    (json.dumps(state, ensure_ascii=False), body))
         db.execute("INSERT INTO snapshots VALUES (?, ?, ?)",
                    (snapshot["snapshot_id"], snapshot["published_at"], body))
+        self._remember(snapshot["snapshot_id"], body)
         return snapshot
 
     def reset(self):
@@ -296,7 +317,7 @@ class Desk:
             if order is None:
                 raise Conflict("The referenced work order is unavailable.")
             if any(order.get(key) != value for key, value in order_update.items()):
-                when = order_update["closed_at"]
+                when = order_update.get("closed_at") or state["as_of"]
                 previous_status = order["status"]
                 order.update(order_update)
                 state["as_of"] = max(state["as_of"], when)
