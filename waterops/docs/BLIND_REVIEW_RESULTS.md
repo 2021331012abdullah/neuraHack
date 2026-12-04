@@ -22,7 +22,7 @@ This evaluation measures the frozen-threshold report matchers on **12 newly auth
 - **Cross-script recall vs. review burden:** `ONNX v4` recovered all 4 cross-script Bangla–English reposts (`P01`, `P04`, `P08`, `P10`) where character 3–5-gram `TF-IDF` suggested 0 pairs (`0.0` recall). However, `ONNX v4` also surfaced 4 `independent`/`different` pairs and both `uncertain` pairs (`0.500` judged precision), confirming that semantic similarity should only **propose pairs for analyst review** (`Confirm repost` / `Keep separate`) and never auto-merge reports.
 - **Limitations:** Sample size is small (`n = 12` pairs, `4` positive reposts), messages are newly authored synthetic narratives rather than historical utility logs, and labels reflect a single blind linguistic reviewer (`BN-LINGUIST-01`). Thresholds remain frozen (`0.713` / `0.70`) and were not retuned on this set.
 
-Re-run from `codex/` against a running desk:
+Re-run from `waterops/` against a running desk:
 
 ```powershell
 .\.venv\Scripts\python.exe tests/score_review.py docs/REPORT_REVIEW.md --port 8774
