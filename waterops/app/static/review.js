@@ -31,12 +31,65 @@ function renderHandoff(h) {
     '<p class="small muted">Presentation · ' + safe(h.generation.model ? 'Gemini validated layout · ' + h.generation.model : 'Local template (LLM not used)') + '</p>';
 }
 reviewDialog.addEventListener('click', e => {
+  if (e.target === reviewDialog) { reviewDialog.close(); return; }
+  const selectBtn = e.target.closest('[data-modal-dma]');
+  if (selectBtn) {
+    const dmaId = selectBtn.dataset.modalDma;
+    const matchedAction = snapshot.entries.find(row => row.dma_id === dmaId);
+    selected = matchedAction ? matchedAction.id : 'area:' + dmaId;
+    if (view !== 'queue') { view = 'queue'; render(); }
+    else { renderQueue(); }
+    reviewDialog.close();
+    document.querySelector('#evidence')?.focus({ preventScroll: true });
+    return;
+  }
   const link = e.target.closest('[data-open-ref]');
   if (!link) return;
   const idx = Number(link.dataset.openRef);
   const details = Number.isInteger(idx) ? reviewDialog.querySelector('#handoff-ref-' + idx + ' details') : null;
   if (details) details.open = true;
 });
+
+function renderAllDmasModal() {
+  const activeDma = snapshot.entries.find(r => r.id === selected)?.dma_id || (selected?.startsWith('area:') ? selected.slice(5) : null);
+  const cards = snapshot.areas.map(area => {
+    const t = area.temporal;
+    const isSel = activeDma === area.dma_id;
+    const topAction = snapshot.entries.find(e => e.dma_id === area.dma_id);
+    return '<button type="button" class="dma-popup-card' + (isSel ? ' selected' : '') + '" data-modal-dma="' + safe(area.dma_id) + '">' +
+      '<div class="dma-popup-head"><div><strong>' + safe(area.name) + '</strong><small class="mono muted" style="display:block">' +
+      safe(area.dma_id) + '</small></div>' + pressurePill(area.pressure.status) + '</div>' +
+      '<div class="dma-popup-metrics"><span>Gap ' + number(t.gap) + ' kL/d</span><span>Night ' +
+      number(t.latest?.night_flow_kl_h) + ' kL/h</span><span>Reports ' + area.reports.raw + '</span></div>' +
+      '<small class="' + (topAction ? 'accent-text' : 'muted') + '">' +
+      safe(topAction ? 'Rank #' + topAction.rank + ' · ' + topAction.title + ' (' + number(topAction.score, 1) + ')' : 'No queued alert · view record') +
+      '</small></button>';
+  }).join('');
+  return '<p class="small muted">Select any DMA record to open its full evidence drawer cleanly.</p>' +
+    '<div class="dma-popup-grid">' + cards + '</div>';
+}
+
+function renderCrewCapacityModal() {
+  const roster = snapshot.crew_capacity || [];
+  const availability = {available:'Available', off_shift:'Off shift', roster_busy:'Rostered busy',
+    assigned:'Assigned', capacity_reached:'Capacity reached'};
+  const skillNames = {acoustic_survey:'Acoustic survey', excavation_repair:'Excavation and repair',
+    pressure_survey:'Pressure survey', meter_audit:'Meter audit'};
+  if (!roster.length) return '<p class="small muted">Roster capacity is unavailable in this snapshot.</p>';
+  const used = roster.reduce((s, c) => s + (c.jobs_used || 0), 0);
+  const total = roster.reduce((s, c) => s + (c.capacity || 0), 0);
+  const cards = roster.map(crew => '<div class="crew-card"><div class="crew-card-head"><strong>' + safe(crew.crew_name) + '</strong>' +
+    pill(availability[crew.availability] || crew.availability, crew.availability === 'available' ? '' : 'neutral') +
+    '</div><p class="small muted" style="margin-top:4px">' + safe(crew.crew_id + ' · ' + (skillNames[crew.crew_type] || crew.crew_type)) +
+    '</p><div class="crew-load"><span>' + crew.jobs_used + '/' + crew.capacity + ' jobs booked</span><meter min="0" max="' +
+    crew.capacity + '" value="' + crew.jobs_used + '" aria-label="Shift jobs booked for ' + safe(crew.crew_name) + '">' +
+    crew.jobs_used + ' of ' + crew.capacity + '</meter></div>' +
+    '<small class="muted" style="display:block;margin-top:5px">' + safe(utc(crew.shift_start) + ' to ' + utc(crew.shift_end)) + '</small>' +
+    (crew.active_case_id ? '<small class="active-crew-case">Active case <code>' + safe(crew.active_case_id) + '</code></small>' : '') +
+    '</div>').join('');
+  return '<p class="small muted">Replay clock · ' + safe(utc(snapshot.as_of)) + ' · Total shift bookings ' + used + '/' + total + '</p>' +
+    '<div class="crew-popup-grid">' + cards + '</div>';
+}
 function compareFields(before, after) {
   const names = {rank:'Queue rank',score:'Priority score',confidence:'Confidence',review_required:'Review required',
     pressure:'Pressure feed',last_live:'Last live UTC',observed_at:'Meter observation UTC',quality_effective_at:'Quality flag effective UTC',
@@ -75,8 +128,10 @@ document.addEventListener('click',async event=>{
   const b=event.target.closest('[data-review-tool]');
   if(!b) return;
   const tool=b.dataset.reviewTool, target=snapshot.snapshot_id;
-  const seq=showReview({handoff:'Bilingual shift handoff',compare:'What changed?',roles:'Role ablation',benchmark:'Scenario B · masked-link benchmark'}[tool]);
+  const seq=showReview({dmas:'All eight DMA records',crews:'Crew capacity & shift roster',handoff:'Bilingual shift handoff',compare:'What changed?',roles:'Role ablation',benchmark:'Scenario B · masked-link benchmark'}[tool]);
   try {
+    if(tool==='dmas'){ reviewBody.innerHTML=renderAllDmasModal(); return; }
+    if(tool==='crews'){ reviewBody.innerHTML=renderCrewCapacityModal(); return; }
     if(tool==='compare'){ await comparisonPanel(target,seq); return; }
     if(tool==='handoff'){
       const h=await request('/api/handoff/'+encodeURIComponent(b.dataset.key)+'?snapshot_id='+encodeURIComponent(target),{});

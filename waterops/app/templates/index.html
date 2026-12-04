@@ -3,34 +3,133 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101722">
-  <meta name="description" content="NeuraHack operator desk for water-loss investigations, crew assignment and scenario replay">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="NeuraHack Dhaka water-loss operations console for leak prioritization, crew dispatch and scenario replay">
   <title>Water Operations · NeuraHack</title>
   <link rel="stylesheet" href="/static/desk.css">
   <script src="/static/desk.js" defer></script>
   <script src="/static/review.js" defer></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="mast-inner">
-      <div class="brand"><span class="mark" aria-hidden="true">W</span><div>Water Operations<small>NEURAHACK 2026</small></div></div>
-      <nav aria-label="Operator views">
-        <button data-view="queue" aria-current="page">Shift queue</button>
-        <button data-view="map">DMA map</button>
-        <button data-view="cases">Cases &amp; audit</button>
-        <button data-view="replay">Replay lab</button>
+  <div class="app-frame">
+    <aside class="nav-rail" aria-label="Primary icon navigation">
+      <button type="button" class="rail-brand" data-view="queue" title="Water Operations · Shift Queue" aria-label="Water Operations home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.5C12 2.5 5 10.2 5 15a7 7 0 0 0 14 0c0-4.8-7-12.5-7-12.5Z"/>
+          <path d="M9.5 16.5a2.5 2.5 0 0 0 2.5 2"/>
+        </svg>
+      </button>
+
+      <nav class="rail-nav" aria-label="Operator views">
+        <button type="button" class="rail-btn" data-view="queue" aria-current="page" title="Shift Priorities" aria-label="Shift Priorities">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span class="rail-label">Queue</span>
+        </button>
+        <button type="button" class="rail-btn" data-view="cases" title="Cases & Audit" aria-label="Cases & Audit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/>
+          </svg>
+          <span class="rail-label">Cases</span>
+        </button>
+        <button type="button" class="rail-btn" data-view="replay" title="Replay Lab" aria-label="Replay Lab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"/>
+          </svg>
+          <span class="rail-label">Replay</span>
+        </button>
       </nav>
-      <div id="live-status" class="system-status" role="status">Connecting</div>
+
+      <div class="rail-divider" aria-hidden="true"></div>
+
+      <div class="rail-tools" aria-label="Quick modal overlays">
+        <button type="button" class="rail-btn" data-review-tool="dmas" title="All 8 DMA records" aria-label="All 8 DMA records">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+          </svg>
+          <span class="rail-label">DMAs</span>
+        </button>
+        <button type="button" class="rail-btn" data-review-tool="crews" title="Crew capacity & shift roster" aria-label="Crew capacity">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span class="rail-label">Crews</span>
+        </button>
+        <button type="button" class="rail-btn" data-review-tool="compare" title="What changed between snapshots" aria-label="Snapshot diff">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>
+          </svg>
+          <span class="rail-label">Diff</span>
+        </button>
+        <button type="button" class="rail-btn" data-review-tool="roles" title="Role ablation experiments" aria-label="Role ablation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/>
+          </svg>
+          <span class="rail-label">Roles</span>
+        </button>
+      </div>
+
+      <div class="rail-bottom">
+        <button type="button" class="rail-btn" data-command="latest" title="Refresh active snapshot" aria-label="Refresh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand-title">
+            <span class="brand-name">WaterOps</span>
+            <span class="breadcrumb-sep">/</span>
+            <h1 id="view-title">Shift priorities</h1>
+          </div>
+          <div id="role-health-top" class="role-health-strip" role="region" aria-label="Role health status lights"></div>
+        </div>
+
+        <div class="topbar-search">
+          <label class="search-shell" aria-label="Filter queue by DMA or work order">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input id="global-search" type="search" placeholder="Search DMA, WO, or ID…">
+          </label>
+        </div>
+
+        <div class="topbar-right">
+          <div id="clock-pill" class="header-chip mono" title="Replay cutoff clock"></div>
+          <div id="top-popups" class="header-popups"></div>
+          <div id="live-status" class="system-status" role="status">Connecting</div>
+        </div>
+      </header>
+
+      <main>
+        <div id="notice" role="status" hidden></div>
+        <div id="overview"></div>
+        <div id="replay-toolbar"></div>
+        <div id="replay-notice" role="status"></div>
+        <div id="workspace" aria-busy="true"><p class="muted" style="padding:20px">Loading operational shift…</p></div>
+      </main>
+
+      <footer>
+        <span>Synthetic utility telemetry · NeuraHack 2026</span>
+        <span id="version"></span>
+      </footer>
     </div>
-  </header>
-  <main>
-    <div id="notice" role="status" hidden></div>
-    <div id="overview"></div>
-    <div id="replay-toolbar"></div>
-    <div id="replay-notice" role="status"></div>
-    <div id="workspace" aria-busy="true"><p>Loading the shift…</p></div>
-  </main>
-  <dialog id="review-dialog" aria-labelledby="review-heading"><div class="panel-head"><h2 id="review-heading"></h2><button class="btn" type="button">Close</button></div><div class="review-body" aria-live="polite"></div></dialog>
-  <footer><span>Synthetic utility data</span><span id="version"></span></footer>
+  </div>
+
+  <dialog id="review-dialog" aria-labelledby="review-heading">
+    <div class="panel-head">
+      <h2 id="review-heading"></h2>
+      <button class="btn quiet" type="button">Close</button>
+    </div>
+    <div class="review-body" aria-live="polite"></div>
+  </dialog>
 </body>
 </html>

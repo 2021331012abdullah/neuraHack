@@ -6,8 +6,12 @@ let historical = false;
 let revisionList = [];
 let auditFilter = 'all';
 let lastCommand = '';
+let inspectorTab = 'signals';
+let heroMode = 'trend';
+let dockTab = 'schedule';
 const queueFilters = {query:'', action:'', actionTitle:'', confidence:''};
 const workspace = document.querySelector('#workspace');
+
 const safe = value => String(value ?? '—').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
@@ -17,7 +21,8 @@ const age = minutes => minutes < 60 ? minutes + 'm' : Math.floor(minutes / 60) +
 const pill = (label, mood = '') => '<span class="pill ' + mood + '">' + safe(label) + '</span>';
 const control = (cmd, label, priority = '') => '<button type="button" class="btn ' + priority +
   '" data-command="' + safe(cmd) + '">' + safe(label) + '</button>';
-const titles = {queue:'Shift priorities', map:'DMA map', cases:'Cases and audit', replay:'Scenario replay lab'};
+
+const titles = {queue:'Shift priorities', cases:'Cases and audit', replay:'Scenario replay lab'};
 const factorLabels = {evidence:'Evidence', impact:'Service impact', sla:'SLA urgency', age:'Work-order age'};
 const scenarios = [
   ['A','Billing spike','Jatrabari meter review'],
@@ -72,69 +77,188 @@ async function update(path, payload, command = '') {
   }
 }
 
-function render() {
-  document.querySelectorAll('[data-view]').forEach(button => {
-    if (button.dataset.view === view) button.setAttribute('aria-current','page');
-    else button.removeAttribute('aria-current');
-  });
-  const status = document.querySelector('#live-status');
-  const degraded = snapshot.ingest_status !== 'ok' || snapshot.unavailable_roles?.length;
-  status.textContent = historical ? 'Historical snapshot' : degraded ? 'Degraded operation' : 'Desk online';
-  status.classList.toggle('warn', Boolean(degraded));
-  document.querySelector('#version').textContent = 'Policy ' + snapshot.policy_version + ' · Snapshot ' + snapshot.snapshot_id;
-  const verification = snapshot.entries.filter(row => row.review_required).length;
-  const roles = snapshot.unavailable_roles || [];
-  document.querySelector('#overview').innerHTML =
-    '<section class="intro"><div><p class="eyebrow">Water loss &amp; leak prioritization</p><h1>' + titles[view] +
-    '</h1></div>' + control('latest', historical ? 'Return to current shift' : 'Refresh') + '</section>' +
-    (historical ? '<div class="next"><strong>Historical snapshot · read only</strong><p>' +
-      safe(snapshot.snapshot_id) + '</p></div>' : '') +
-    '<div class="stats"><div class="stat"><span>Replay clock</span><strong>' +
-    safe(times.format(new Date(snapshot.as_of))) + '</strong><small>Dhaka · ' + safe(utc(snapshot.as_of)) + '</small></div>' +
-    '<div class="stat"><span>Ingest status</span><strong>' + safe(snapshot.ingest_status === 'ok' ? 'Healthy' : snapshot.ingest_status) +
-    '</strong><small>' + safe(roles.length ? 'Unavailable: ' + roles.map(role => role === 'citizen' ? 'reports' : role).join(', ') :
-      'Four evidence roles online') + '</small></div>' +
-    '<div class="stat"><span>Acoustic crews available</span><strong>' + snapshot.available_acoustic_crews.length +
-    '</strong><small>' + safe(snapshot.available_acoustic_crews.join(', ') || 'No free acoustic crew') + '</small></div>' +
-    '<div class="stat"><span>Ranked actions</span><strong>' + snapshot.entries.length +
-    '</strong><small>' + verification + ' require review</small></div></div>';
-  renderToolbar();
-  workspace.setAttribute('aria-busy', 'false');
-  if (view === 'queue') renderQueue();
-  else if (view === 'map') renderMap();
-  else if (view === 'cases') renderCases();
-  else renderReplay();
-}
-
-function renderToolbar() {
-  document.querySelector('#replay-toolbar').innerHTML =
-    '<section class="toolbar" aria-label="Scenario replay controls"><fieldset class="toolbar-controls"' +
-    (historical ? ' disabled' : '') + '><legend>Scenario replays</legend><div class="toolbar-actions">' +
-    scenarios.map(([id, title]) => control(id, 'Replay ' + id + ' · ' + title,
-      ['B', 'C', 'B+C'].includes(id) ? 'primary' : '')).join('') +
-    control('reset','Reset demo','quiet') + '</div></fieldset></section>';
-  const count = snapshot.changes.length;
-  const isScenario = scenarios.some(([id]) => id === lastCommand);
-  document.querySelector('#replay-notice').innerHTML = isScenario && !historical ?
-    '<div class="replay-result">' + pill('Replay ' + lastCommand) +
-    '<span>' + (count ? count + ' ranked action' + (count === 1 ? '' : 's') + ' with changes' : 'No ranking changes') +
-    '</span><button type="button" class="text-button" data-view="replay">View replay results</button></div>' : '';
-}
-
 function byDma(dma) {
   return snapshot.areas.find(area => area.dma_id === dma);
 }
 
 function confidencePill(row) {
   return pill(row.review_required ? row.confidence + ' · review' : row.confidence,
-    row.review_required || row.confidence === 'low' ? 'warn' : 'neutral');
+    row.review_required || row.confidence === 'low' ? 'warn' : '');
 }
 
-function crewComparison(entries) {
+function pressurePill(status) {
+  return pill('Pressure ' + status, status === 'stale' || status === 'offline' ? 'warn' : (status === 'live' ? 'cyan' : 'neutral'));
+}
+
+function renderTopHeader() {
+  const titleEl = document.querySelector('#view-title');
+  if (titleEl) titleEl.textContent = titles[view] || 'Shift priorities';
+
+  document.querySelectorAll('.nav-rail [data-view]').forEach(button => {
+    if (button.dataset.view === view) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+
+  const roleNames = {temporal:'Temporal', pressure:'Pressure', citizen:'Reports',
+    impact:'Impact', ranker:'Ranker'};
+  const roleFull = {temporal:'Temporal / NRW baseline', pressure:'Pressure & sensor freshness',
+    citizen:'Citizen reports & ONNX', impact:'Impact, SLA & crews', ranker:'Priority ranker'};
+  const badges = Object.entries(roleNames).map(([key, name]) => {
+    const working = snapshot.role_health?.[key] ?? !(snapshot.unavailable_roles || []).includes(key);
+    const label = working ? 'Online' : (key === 'ranker' ? 'Fallback active' : 'Unavailable');
+    return '<span class="role-chip' + (working ? '' : ' down') + '" title="' + safe(roleFull[key] + ' · ' + label) + '">' +
+      '<span class="role-light ' + (working ? 'up' : 'down') + '" aria-hidden="true"></span>' +
+      '<span>' + safe(name) + '</span></span>';
+  }).join('');
+  document.querySelector('#role-health-top').innerHTML =
+    '<span class="role-health-title">Role health</span>' + badges;
+
+  const roster = snapshot.crew_capacity || [];
+  const used = roster.reduce((sum, c) => sum + (c.jobs_used || 0), 0);
+  const cap = roster.reduce((sum, c) => sum + (c.capacity || 0), 0);
+  document.querySelector('#clock-pill').textContent = utc(snapshot.as_of);
+  document.querySelector('#top-popups').innerHTML =
+    '<button type="button" class="header-btn" data-review-tool="crews">Crew capacity · ' + used + '/' + cap + '</button>' +
+    '<button type="button" class="header-btn accent" data-review-tool="dmas">All 8 DMAs</button>';
+
+  const degraded = snapshot.unavailable_roles?.length ||
+    snapshot.areas.some(area => ['stale','offline'].includes(area.pressure.status));
+  const status = document.querySelector('#live-status');
+  status.textContent = historical ? 'Historical snapshot' : degraded ? 'Degraded operation' : 'Desk online';
+  status.classList.toggle('warn', Boolean(degraded || historical));
+
+  const searchInput = document.querySelector('#global-search');
+  if (searchInput && document.activeElement !== searchInput && searchInput.value !== queueFilters.query) {
+    searchInput.value = queueFilters.query;
+  }
+}
+
+function render() {
+  if (!snapshot) return;
+  document.title = titles[view] + ' · Water Operations';
+  document.querySelector('#version').textContent = 'Policy ' + snapshot.policy_version + ' · Snapshot ' + snapshot.snapshot_id;
+  renderTopHeader();
+
+  const roles = snapshot.unavailable_roles || [];
+  const verification = snapshot.entries.filter(row => row.review_required).length;
+  const offline = snapshot.areas.filter(area => area.pressure.status === 'offline').length;
+  const stale = snapshot.areas.filter(area => area.pressure.status === 'stale').length;
+  const feedLabel = stale || offline ? stale + ' stale · ' + offline + ' offline' : 'Nominal / Unknown';
+
+  document.querySelector('#overview').innerHTML =
+    (historical ? '<div class="historical-banner"><strong>Historical snapshot · read only</strong><span>' +
+      safe(snapshot.snapshot_id) + '</span>' + control('latest', 'Return to current shift', 'primary') + '</div>' : '') +
+    '<div class="kpi-ribbon"><div class="mini-stats">' +
+    '<div class="mini-stat"><span>Ingest</span><strong>' + safe(snapshot.ingest_status === 'ok' ? 'Healthy' : snapshot.ingest_status) +
+    '</strong><small>' + safe(roles.length ? roles.length + ' role(s) down' : 'All evidence active') + '</small></div>' +
+    '<div class="mini-stat"><span>Acoustic Crews</span><strong>' + snapshot.available_acoustic_crews.length +
+    '</strong><small>' + safe(snapshot.available_acoustic_crews.join(', ') || 'None free') + '</small></div>' +
+    '<div class="mini-stat"><span>Ranked Actions</span><strong>' + snapshot.entries.length +
+    '</strong><small>' + verification + ' review gate</small></div>' +
+    '<div class="mini-stat"><span>Feeds</span><strong>' + safe(feedLabel) + '</strong></div>' +
+    '</div><div>' + control('latest', historical ? 'Current shift' : 'Refresh', 'quiet') + '</div></div>';
+
+  renderToolbar();
+  workspace.setAttribute('aria-busy', 'false');
+  if (view === 'queue') renderQueue();
+  else if (view === 'cases') renderCases();
+  else renderReplay();
+}
+
+function renderToolbar() {
+  document.querySelector('#replay-toolbar').innerHTML =
+    '<section class="replay-strip" aria-label="Scenario replay controls">' +
+    '<span class="replay-strip-label">Scenario Replays</span>' +
+    '<fieldset class="toolbar-controls"' + (historical ? ' disabled' : '') + '>' +
+    scenarios.map(([id, title]) => {
+      const active = id === 'B+C'
+        ? (snapshot.replays.includes('B') && snapshot.replays.includes('C'))
+        : (id === 'E:closure' ? lastCommand === 'E:closure' : snapshot.replays.includes(id));
+      return control(id, 'Replay ' + id + ' · ' + title, active ? 'primary' : 'quiet');
+    }).join('') +
+    control('reset', 'Reset demo', 'quiet') +
+    '</fieldset></section>';
+
+  const count = snapshot.changes.length;
+  const isScenario = scenarios.some(([id]) => id === lastCommand);
+  document.querySelector('#replay-notice').innerHTML = isScenario && !historical ?
+    '<div class="replay-result">' + pill('Replay ' + lastCommand, 'cyan') +
+    '<span>' + (count ? count + ' ranked action' + (count === 1 ? '' : 's') + ' with changes' : 'No ranking changes') +
+    '</span><button type="button" class="text-button" data-view="replay">View replay results</button></div>' : '';
+}
+
+function activeSelection(entries) {
+  const current = entries.find(row => row.id === selected);
+  const chosen = current || (!snapshot.areas.some(area => 'area:' + area.dma_id === selected) ? entries[0] : null);
+  if (chosen) selected = chosen.id;
+  const area = snapshot.areas.find(item => item.dma_id === chosen?.dma_id || 'area:' + item.dma_id === selected) || snapshot.areas[0];
+  return {chosen, area};
+}
+
+function renderQueueCards(entries) {
+  const query = queueFilters.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const filtered = entries.filter(row => {
+    const text = (row.name + ' ' + row.dma_id + ' ' + row.title + ' ' + (row.wo_id || '')).toLowerCase();
+    return query.every(word => text.includes(word)) &&
+      (!queueFilters.action || row.action === queueFilters.action) &&
+      (!queueFilters.confidence || (queueFilters.confidence === 'review' ? row.review_required : row.confidence === queueFilters.confidence));
+  });
+  const countEl = document.querySelector('#queue-count');
+  if (countEl) countEl.textContent = filtered.length + ' of ' + entries.length + ' actions';
+  const clearEl = document.querySelector('[data-clear-queue]');
+  if (clearEl) clearEl.hidden = !(query.length || queueFilters.action || queueFilters.confidence);
+
+  const listEl = document.querySelector('#queue-results');
+  if (!listEl) return;
+  listEl.innerHTML = filtered.map(row => {
+    const area = byDma(row.dma_id);
+    const t = area.temporal;
+    const linked = area.work_orders.find(order => order.wo_id === row.wo_id);
+    const pct = row.score != null ? Math.max(10, Math.min(100, Number(row.score))) : 35;
+    const fillTone = (row.review_required || row.confidence === 'low') ? 'amber' : (pct >= 70 ? '' : 'cyan');
+    const crewText = row.eligible_crews.length ? row.eligible_crews.join(', ') :
+      (row.case?.owner || linked?.assignee_role || (row.review_required ? 'Hold · verification required' : 'Review queue'));
+    return '<button type="button" class="dispatch-card' + (row.id === selected ? ' selected' : '') +
+      '" data-select="' + safe(row.id) + '" aria-pressed="' + (row.id === selected) + '">' +
+      '<div class="dc-top"><span class="dc-id-group"><span class="dc-code">#' + row.rank + ' · ' + safe(row.dma_id) +
+      '</span>' + confidencePill(row) + '</span><span class="dc-score">' + (row.fallback ? '—' : number(row.score, 2)) + '</span></div>' +
+      '<div class="dc-route">' + safe(row.name) + ' → ' + safe(row.title) + '</div>' +
+      '<div class="dc-meta"><span>Gap ' + number(t.gap) + ' kL/d · Night ' + number(t.latest?.night_flow_kl_h) +
+      ' kL/h</span><span>' + (row.sla_hours == null ? '—' : 'SLA ' + number(row.sla_hours, 0) + 'h') + '</span></div>' +
+      '<div class="dc-crew"><span>' + safe(crewText) + '</span><span class="muted">Pressure ' + safe(area.pressure.status) + '</span></div>' +
+      '<div class="hatch-meter" aria-hidden="true"><div class="hatch-fill ' + fillTone + '" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+      '</button>';
+  }).join('') || '<p class="small muted" style="padding:10px 0">' + (entries.length ? 'No actions match these filters.' : 'No ranked actions.') + '</p>';
+}
+
+function scheduleDock(entries) {
+  const roster = snapshot.crew_capacity || [];
+  const baseStart = Date.UTC(2025, 11, 1, 2, 0, 0);
+  const windowSpanMs = 24 * 3600 * 1000;
+  const axisHours = Array.from({length: 12}, (_, i) => ((2 + i * 2) % 24).toString().padStart(2, '0') + ':00');
+  const nowMs = Date.parse(snapshot.as_of);
+  const nowPct = Math.max(0, Math.min(99.5, ((nowMs - baseStart) / windowSpanMs) * 100));
+
+  const ganttRows = roster.map(crew => {
+    const s = Math.max(baseStart, Date.parse(crew.shift_start));
+    const e = Math.min(baseStart + windowSpanMs, Date.parse(crew.shift_end));
+    const left = Math.max(0, ((s - baseStart) / windowSpanMs) * 100);
+    const width = Math.max(6, ((e - s) / windowSpanMs) * 100);
+    const cls = crew.active_case_id ? 'assigned' :
+      (crew.availability === 'available' ? 'available' :
+        (crew.availability === 'roster_busy' || crew.availability === 'capacity_reached' ? 'busy' : 'off'));
+    const barLabel = crew.active_case_id ? crew.active_case_id : (crew.crew_id + ' · ' + crew.jobs_used + '/' + crew.capacity);
+    return '<div class="gantt-row">' +
+      '<button type="button" class="gantt-crew-btn" data-review-tool="crews"><strong>' + safe(crew.crew_id) +
+      '</strong><small>' + safe(crew.crew_name) + '</small></button>' +
+      '<div class="gantt-track"><button type="button" class="gantt-bar ' + cls + '" data-review-tool="crews" style="left:' +
+      left.toFixed(2) + '%;width:' + width.toFixed(2) + '%">' +
+      '<span>' + safe(barLabel) + '</span><span>' + safe(crew.availability.replaceAll('_', ' ')) + '</span></button></div></div>';
+  }).join('');
+
   const candidates = [...new Map(entries.filter(row => row.action === 'acoustic').map(row => [row.dma_id, row])).values()].slice(0, 2);
-  const next = candidates.find(row => row.eligible_crews.length) ||
-    entries.find(row => row.action === 'acoustic' && row.eligible_crews.length);
-  const cards = candidates.map(row => {
+  const next = candidates.find(row => row.eligible_crews.length) || entries.find(row => row.action === 'acoustic' && row.eligible_crews.length);
+  const compareCards = candidates.map(row => {
     const area = byDma(row.dma_id);
     const selectedCard = selected === row.id;
     return '<article class="crew-card' + (selectedCard ? ' current' : '') + '"><div class="crew-card-head">' +
@@ -145,123 +269,103 @@ function crewComparison(entries) {
       '<div><dt>Night flow</dt><dd>' + number(area.temporal.latest?.night_flow_kl_h) + ' <small>kL/h</small></dd></div></dl>' +
       '<p class="crew-context">' + safe(area.sites.map(site => site.site_type).join(' · ') || 'No listed critical sites') +
       ' · SLA ' + safe(row.sla_hours == null ? '—' : number(row.sla_hours, 0) + 'h') + '</p>' +
-      '<dl class="crew-factors" aria-label="Weighted ranking contributions">' +
-      Object.entries({evidence:'Evidence',impact:'Impact',sla:'SLA',age:'Age'}).map(([key, label]) =>
+      '<dl class="crew-factors">' + Object.entries({evidence:'Evidence',impact:'Impact',sla:'SLA',age:'Age'}).map(([key, label]) =>
         '<div><dt>' + label + '</dt><dd>' + number(row.contributions[key], 2) + '</dd></div>').join('') + '</dl>' +
       '<div class="crew-card-foot"><span class="' + (row.eligible_crews.length ? 'accent-text' : 'muted') + '">' +
       safe(row.eligible_crews.join(', ') || (row.review_required ? 'Verification before assignment' : 'No eligible crew')) +
-      '</span><button type="button" class="text-button" data-select="' + safe(row.id) +
-      '">Inspect<span class="sr-only"> ' + safe(row.name) + '</span></button></div></article>';
+      '</span><button type="button" class="text-button" data-select="' + safe(row.id) + '">Inspect</button></div></article>';
   }).join('');
-  return '<section class="panel crew-comparison" aria-labelledby="crew-comparison-title"><div class="panel-head">' +
-    '<div><h2 id="crew-comparison-title">Acoustic crew comparison</h2><p class="muted small">' +
-    (next ? 'Next eligible assignment <strong>' + safe(next.name + ' · ' + next.eligible_crews.join(', ')) + '</strong>' :
-      'No acoustic assignment is currently eligible.') + '</p></div><button class="btn" data-review-tool="compare">What changed?</button></div>' +
-    (cards ? '<div class="crew-grid">' + cards + '</div>' : '<p class="muted">No acoustic candidates in this snapshot.</p>') +
+
+  return '<section class="panel schedule-dock" aria-label="Shift crew schedule and comparison">' +
+    '<div class="schedule-toolbar"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">' +
+    '<h2>' + (dockTab === 'schedule' ? 'Shift Crew Schedule' : 'Acoustic Crew Comparison') + '</h2>' +
+    '<span class="small muted">' + (dockTab === 'schedule' ?
+      'UTC window 02:00 – 02:00+ · ' + (next ? 'Next eligible ' + safe(next.eligible_crews.join(', ')) : 'No acoustic crew free') :
+      (next ? 'Next eligible assignment ' + safe(next.name + ' · ' + next.eligible_crews.join(', ')) : 'No acoustic assignment currently eligible')) +
+    '</span></div>' +
+    '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+    '<div class="seg-tabs" style="margin-top:0">' +
+    '<button type="button" class="seg-tab' + (dockTab === 'schedule' ? ' active' : '') + '" data-dock-tab="schedule">Crew Timeline</button>' +
+    '<button type="button" class="seg-tab' + (dockTab === 'compare' ? ' active' : '') + '" data-dock-tab="compare">Acoustic Comparison</button>' +
+    '</div>' +
+    '<button type="button" class="btn quiet" data-review-tool="compare">What changed?</button>' +
+    '<button type="button" class="btn quiet" data-review-tool="crews">Roster modal</button>' +
+    '</div></div>' +
+    (dockTab === 'schedule' ?
+      '<div class="gantt-wrap"><div class="gantt-inner">' +
+      '<div class="gantt-axis"><span class="small muted">Shift Roster (UTC)</span>' +
+      '<div class="gantt-hours">' + axisHours.map(h => '<span>' + h + '</span>').join('') + '</div></div>' +
+      '<div class="gantt-rows">' + ganttRows +
+      '<div class="gantt-now-line" style="left:calc(165px + (100% - 165px) * ' + (nowPct / 100).toFixed(4) + ')"><span class="gantt-now-tag">NOW</span></div>' +
+      '</div></div></div>' :
+      (compareCards ? '<div class="crew-grid">' + compareCards + '</div>' : '<p class="small muted">No acoustic candidates in this snapshot.</p>')) +
     '</section>';
-}
-
-function queueControls(entries) {
-  const options = new Map(entries.map(row => [row.action, row.title]));
-  if (queueFilters.action && !options.has(queueFilters.action)) options.set(queueFilters.action, queueFilters.actionTitle);
-  const option = (value, label, selection) => '<option value="' + safe(value) + '"' +
-    (value === selection ? ' selected' : '') + '>' + safe(label) + '</option>';
-  return '<div class="queue-filters" role="group" aria-label="Filter action queue">' +
-    '<label>Search queue<input id="queue-search" type="search" placeholder="DMA name or ID" value="' + safe(queueFilters.query) + '"></label>' +
-    '<label>Action type<select id="queue-action">' + option('', 'All actions', queueFilters.action) +
-    [...options].sort((a, b) => a[1].localeCompare(b[1])).map(([key, label]) => option(key, label, queueFilters.action)).join('') +
-    '</select></label><label>Confidence or review<select id="queue-confidence">' +
-    [['','Any confidence'],['high','High'],['medium','Medium'],['low','Low'],['review','Review required']]
-      .map(([key,label]) => option(key, label, queueFilters.confidence)).join('') +
-    '</select></label></div><div class="queue-count"><p id="queue-count" role="status"></p>' +
-    '<button type="button" class="text-button" data-clear-queue>Clear filters</button></div><div id="queue-results" class="queue"></div>';
-}
-
-function renderQueueResults(entries) {
-  const query = queueFilters.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const filtered = entries.filter(row => {
-    const text = (row.name + ' ' + row.dma_id).toLowerCase();
-    return query.every(word => text.includes(word)) &&
-      (!queueFilters.action || row.action === queueFilters.action) &&
-      (!queueFilters.confidence || (queueFilters.confidence === 'review' ? row.review_required : row.confidence === queueFilters.confidence));
-  });
-  document.querySelector('#queue-count').textContent = filtered.length + ' of ' + entries.length + ' actions';
-  document.querySelector('[data-clear-queue]').hidden = !(query.length || queueFilters.action || queueFilters.confidence);
-  document.querySelector('#queue-results').innerHTML = filtered.map(row => {
-    const area = byDma(row.dma_id);
-    const t = area.temporal;
-    const linked = area.work_orders.find(order => order.wo_id === row.wo_id);
-    return '<button type="button" class="queue-row ' + (row.id === selected ? 'selected' : '') +
-      '" data-select="' + safe(row.id) + '" aria-pressed="' + (row.id === selected) + '"><span class="rank">' +
-      row.rank + '</span><span class="main-text"><strong>' + safe(row.title) + '</strong><small>' + safe(row.name) +
-      '</small>' + (row.case?.owner || linked ? '<small>' + safe(row.case?.owner || linked.assignee_role || linked.wo_id) +
-        (row.sla_hours == null ? '' : ' · SLA ' + number(row.sla_hours, 0) + 'h') + '</small>' : '') +
-      '</span><span class="queue-measure"><small>Balance gap / night flow</small><strong>' +
-      number(t.gap) + ' <span>kL/d</span> / ' + number(t.latest?.night_flow_kl_h) + ' <span>kL/h</span></strong></span>' +
-      '<span class="queue-status">' + confidencePill(row) + '<small>' + safe('Pressure ' + area.pressure.status) +
-      '</small></span><span class="score">' + (row.fallback ? '—' : number(row.score, 2)) + '</span></button>';
-  }).join('') || '<p class="muted">' + (entries.length ? 'No actions match these filters.' : 'No ranked actions.') + '</p>';
-}
-
-function operationsPanels() {
-  const roleNames = {temporal:'Temporal / NRW', pressure:'Pressure evidence', citizen:'Citizen reports',
-    impact:'Impact and crews', ranker:'Priority ranker'};
-  const roster = snapshot.crew_capacity || [];
-  const availability = {available:'Available', off_shift:'Off shift', roster_busy:'Rostered busy',
-    assigned:'Assigned', capacity_reached:'Capacity reached'};
-  const skillNames = {acoustic_survey:'Acoustic survey', excavation_repair:'Excavation and repair',
-    pressure_survey:'Pressure survey', meter_audit:'Meter audit'};
-  const roles = Object.entries(roleNames).map(([key, name]) => {
-    const working = snapshot.role_health?.[key] ?? !(snapshot.unavailable_roles || []).includes(key);
-    return '<li><span>' + safe(name) + '</span>' +
-      pill(working ? 'Available' : (key === 'ranker' ? 'Fallback active' : 'Unavailable'), working ? 'neutral' : 'warn') + '</li>';
-  }).join('');
-  const rosterItems = roster.map(crew => '<li><div class="panel-head"><strong>' + safe(crew.crew_name) + '</strong>' +
-    pill(availability[crew.availability] || crew.availability, crew.availability === 'available' ? '' : 'neutral') +
-    '</div><p class="small muted">' + safe(crew.crew_id + ' · ' + (skillNames[crew.crew_type] || crew.crew_type)) +
-    '</p><div class="crew-load"><span>' + crew.jobs_used + '/' + crew.capacity + ' jobs booked</span><meter min="0" max="' +
-    crew.capacity + '" value="' + crew.jobs_used + '" aria-label="Shift jobs booked for ' + safe(crew.crew_name) + '">' +
-    crew.jobs_used + ' of ' + crew.capacity + '</meter></div>' +
-    '<small class="muted">' + safe(utc(crew.shift_start) + ' to ' + utc(crew.shift_end)) + '</small>' +
-    (crew.active_case_id ? '<small class="active-crew-case">Active case <code>' + safe(crew.active_case_id) + '</code></small>' : '') +
-    '</li>').join('');
-  const offline = snapshot.areas.filter(area => area.pressure.status === 'offline').length;
-  const stale = snapshot.areas.filter(area => area.pressure.status === 'stale').length;
-  return '<div class="operations-grid"><section class="panel" aria-labelledby="crew-capacity-title">' +
-    '<h2 id="crew-capacity-title">Crew capacity</h2>' +
-    (rosterItems ? '<ul class="roster-list">' + rosterItems + '</ul>' :
-      '<p class="small muted">Roster capacity is unavailable in this snapshot.</p>') +
-    '</section><section class="panel" aria-labelledby="role-health-title"><h2 id="role-health-title">Role health</h2>' +
-    '<ul class="role-list">' + roles + '</ul><div class="section"><h3>Pressure feeds</h3>' +
-    '<p class="small muted">' + stale + ' stale · ' + offline + ' offline</p></div></section></div>';
 }
 
 function renderQueue() {
   const entries = snapshot.entries;
-  const current = entries.find(row => row.id === selected);
-  const chosen = current || (!snapshot.areas.some(area => 'area:' + area.dma_id === selected) ? entries[0] : null);
-  if (chosen) selected = chosen.id;
-  const area = snapshot.areas.find(item => item.dma_id === chosen?.dma_id || 'area:' + item.dma_id === selected);
-  const areas = snapshot.areas.map(item => '<button class="area-row ' + (selected === 'area:' + item.dma_id ? 'selected' : '') +
-    '" data-select="area:' + safe(item.dma_id) + '"><span class="main-text"><strong>' + safe(item.name) +
-    '</strong><small>' + safe(item.dma_id) + '</small></span>' + pressurePill(item.pressure.status) + '</button>').join('');
-  workspace.innerHTML = '<div class="grid command-grid"><div class="queue-column">' + crewComparison(entries) +
-    '<section class="panel"><div class="panel-head"><h2>Action queue</h2>' +
-    pill(snapshot.outage === 'ranker' ? 'Fallback order' : 'Priority order', snapshot.unavailable_roles?.length ? 'warn' : 'neutral') +
-    '</div>' + queueControls(entries) +
-    '<details><summary>All eight DMA records</summary><div class="queue">' + areas +
-    '</div></details>' + (snapshot.unresolved_reports.length ? '<details><summary>Reports awaiting location review (' +
-    snapshot.unresolved_reports.length + ')</summary>' + snapshot.unresolved_reports.map(report =>
+  const {chosen, area} = activeSelection(entries);
+  if (mapState.centerLon === null) resetMapViewport();
+
+  const option = (value, label, selection) => '<option value="' + safe(value) + '"' +
+    (value === selection ? ' selected' : '') + '>' + safe(label) + '</option>';
+  const actionOptions = new Map(entries.map(row => [row.action, row.title]));
+  if (queueFilters.action && !actionOptions.has(queueFilters.action)) actionOptions.set(queueFilters.action, queueFilters.actionTitle);
+
+  const quickTabs = [
+    ['all', 'All'],
+    ['acoustic', 'Acoustic'],
+    ['callback', 'Callback'],
+    ['review', 'Review']
+  ].map(([k, label]) => {
+    const active = (k === 'all' && !queueFilters.action && !queueFilters.confidence) ||
+      (k === 'review' && queueFilters.confidence === 'review') ||
+      (queueFilters.action === k && queueFilters.confidence !== 'review');
+    return '<button type="button" class="seg-tab' + (active ? ' active' : '') + '" data-queue-tab="' + k + '">' + label + '</button>';
+  }).join('');
+
+  const leftCol = '<div class="bento-left"><section class="panel queue-panel">' +
+    '<div class="panel-head"><h2>Action queue</h2>' +
+    pill(snapshot.outage === 'ranker' ? 'Fallback order' : 'Priority order', snapshot.unavailable_roles?.length ? 'warn' : 'cyan') +
+    '</div>' +
+    '<div class="seg-tabs" role="tablist" aria-label="Quick queue filters">' + quickTabs + '</div>' +
+    '<div class="queue-subfilters">' +
+    '<select id="queue-action" aria-label="Filter by action type">' + option('', 'All action types', queueFilters.action) +
+    [...actionOptions].sort((a, b) => a[1].localeCompare(b[1])).map(([key, label]) => option(key, label, queueFilters.action)).join('') +
+    '</select><select id="queue-confidence" aria-label="Filter by confidence">' +
+    [['','Any confidence'],['high','High'],['medium','Medium'],['low','Low'],['review','Review required']]
+      .map(([key, label]) => option(key, label, queueFilters.confidence)).join('') +
+    '</select></div>' +
+    '<div class="queue-count"><span id="queue-count" role="status"></span>' +
+    '<button type="button" class="text-button" data-clear-queue>Clear filters</button></div>' +
+    '<div id="queue-results" class="queue-list"></div>' +
+    (snapshot.unresolved_reports.length ? '<details><summary>Reports awaiting location review (' +
+      snapshot.unresolved_reports.length + ')</summary>' + snapshot.unresolved_reports.map(report =>
       '<div class="rowline"><strong>' + safe(report.text) + '</strong><small>' +
       safe(report.review_reason) + '</small></div>').join('') + '</details>' : '') +
-    '</section>' + operationsPanels() + '</div><section class="panel evidence-panel" id="evidence" aria-label="Evidence drawer" tabindex="-1">' +
-    (area ? evidence(area, chosen) : '<p>Select a DMA to open its evidence.</p>') + '</section></div>';
-  renderQueueResults(entries);
-  if (area) drawTrend(area.temporal.series);
-}
+    '<div class="queue-footer-actions">' +
+    '<button type="button" class="btn quiet" data-review-tool="dmas">All eight DMA records</button>' +
+    '<button type="button" class="btn quiet" data-review-tool="crews">Crew capacity</button>' +
+    '</div></section></div>';
 
-function pressurePill(status) {
-  return pill('Pressure ' + status, status === 'stale' || status === 'offline' ? 'warn' : 'neutral');
+  const centerCol = '<div class="bento-center"><section class="panel map-stage-panel" aria-label="Interactive Dhaka DMA command map">' +
+    mapStageHtml(area, chosen) +
+    '</section></div>';
+
+  const rightCol = '<div class="bento-right"><aside id="evidence" aria-label="Evidence drawer" tabindex="-1" style="display:flex;flex-direction:column;gap:10px;height:100%">' +
+    (area ? evidence(area, chosen) : '<div class="panel"><p class="muted">Select a DMA to open its evidence.</p></div>') +
+    '</aside></div>';
+
+  workspace.innerHTML = '<div class="bento-cockpit">' + leftCol + centerCol + rightCol + '</div>' + scheduleDock(entries);
+
+  renderQueueCards(entries);
+  bindMapEvents(area);
+  drawMap(area);
+  if (area && heroMode === 'trend') drawTrend(area.temporal.series);
+  requestAnimationFrame(() => {
+    drawMap(area);
+    if (area && heroMode === 'trend') drawTrend(area.temporal.series);
+  });
 }
 
 const mapState = { zoom: 12, centerLon: null, centerLat: null, osm: true, hasTiles: false };
@@ -281,7 +385,7 @@ function unmercCenter(x, y, zoom) {
   const lat = Math.atan(Math.sinh(n)) * 180 / Math.PI;
   return [Math.max(89.9, Math.min(90.9, lon)), Math.max(23.4, Math.min(24.2, lat))];
 }
-function resetMapViewport(width = 520, height = 390) {
+function resetMapViewport(width = 520, height = 490) {
   const areas = snapshot.areas;
   const lons = areas.map(a => a.centroid_lon);
   const lats = areas.map(a => a.centroid_lat);
@@ -291,8 +395,8 @@ function resetMapViewport(width = 520, height = 390) {
   mapState.centerLat = (minLat + maxLat) / 2;
   const dx = Math.max(1e-6, mercX(maxLon, 0) - mercX(minLon, 0));
   const dy = Math.max(1e-6, mercY(minLat, 0) - mercY(maxLat, 0));
-  const zx = Math.log2((width - 90) / dx);
-  const zy = Math.log2((height - 90) / dy);
+  const zx = Math.log2((width - 100) / dx);
+  const zy = Math.log2((height - 110) / dy);
   mapState.zoom = Math.max(11, Math.min(14.5, Math.min(zx, zy)));
 }
 function loadOsmTile(z, x, y) {
@@ -309,8 +413,8 @@ function loadOsmTile(z, x, y) {
         entry.status = 'ready';
         entry.img = bmp;
         mapState.hasTiles = true;
-        if (view === 'map' && snapshot) {
-          const area = snapshot.areas.find(item => selected === 'area:' + item.dma_id) || snapshot.areas[0];
+        if (view === 'queue' && snapshot) {
+          const {area} = activeSelection(snapshot.entries);
           drawMap(area);
         }
       } else {
@@ -321,27 +425,42 @@ function loadOsmTile(z, x, y) {
   return entry;
 }
 
-function renderMap() {
-  const area = snapshot.areas.find(item => selected === 'area:' + item.dma_id) || snapshot.areas[0];
-  const best = snapshot.entries.find(row => row.dma_id === area.dma_id);
-  if (mapState.centerLon === null) resetMapViewport();
-  workspace.innerHTML = '<div class="grid map-grid"><section class="panel"><h2>Dhaka DMA map</h2>' +
-    '<p class="small muted">Interactive Web Mercator map · two supplied boundaries · six centroid-only areas</p>' +
-    '<div class="map-controls"><div class="map-controls-group">' +
-    '<button type="button" class="btn" data-map-action="in" aria-label="Zoom in">+</button>' +
-    '<button type="button" class="btn" data-map-action="out" aria-label="Zoom out">−</button>' +
-    '<button type="button" class="btn quiet" data-map-action="reset">Reset view</button></div>' +
-    '<button type="button" class="btn" data-map-action="osm" aria-pressed="' + mapState.osm + '">OpenStreetMap Dhaka</button></div>' +
-    '<div class="map-viewport"><canvas id="dma-map" aria-label="Interactive Dhaka DMA boundaries, OpenStreetMap basemap and critical sites"></canvas>' +
-    '<div id="map-markers"></div></div><div class="map-key small"><span>▧ Supplied boundary</span>' +
-    '<span>● DMA center</span><span>✛ Critical site</span>' +
-    '<span id="map-attribution">' + (mapState.osm && mapState.hasTiles ? '© OpenStreetMap contributors' : 'Offline schematic grid') + '</span></div>' +
-    '<ul class="map-list">' + snapshot.areas.map(item => '<li><button class="area-row ' +
-      (area.dma_id === item.dma_id ? 'selected' : '') + '" data-map="' + safe(item.dma_id) +
-      '"><span class="main-text"><strong>' + safe(item.name) + '</strong><small>' + safe(item.dma_id) +
-      '</small></span>' + pressurePill(item.pressure.status) + '</button></li>').join('') +
-    '</ul></section><section class="panel" id="evidence">' + evidence(area, best) + '</section></div>';
+function mapStageHtml(area, action) {
+  const hudDot = ['stale', 'offline'].includes(area.pressure.status) ? 'warn' : '';
+  return '<div class="map-viewport">' +
+    '<div class="map-overlay-top">' +
+    '<div class="map-legend-pill">' +
+    '<span class="map-legend-dot"><i style="background:#0ea5e9"></i>Healthy DMA</span>' +
+    '<span class="map-legend-dot"><i style="background:#a3e635"></i>Selected</span>' +
+    '<span class="map-legend-dot"><i style="background:#f59e0b"></i>Stale / Hold</span>' +
+    '<span class="map-legend-dot"><i style="background:#fbbf24;border-radius:0"></i>Critical Site</span>' +
+    '</div>' +
+    '<div class="map-float-controls">' +
+    '<button type="button" class="btn quiet" data-map-action="in" aria-label="Zoom in">+</button>' +
+    '<button type="button" class="btn quiet" data-map-action="out" aria-label="Zoom out">−</button>' +
+    '<button type="button" class="btn quiet" data-map-action="reset">Reset</button>' +
+    '<button type="button" class="btn quiet" data-map-action="osm" aria-pressed="' + mapState.osm + '">OSM Dark</button>' +
+    '</div></div>' +
+    '<canvas id="dma-map" aria-label="Interactive Dhaka DMA boundaries, OpenStreetMap basemap and critical sites"></canvas>' +
+    '<div id="map-markers"></div>' +
+    '<div class="map-hud-card">' +
+    '<div class="map-hud-head"><div class="map-hud-title"><span class="dot ' + hudDot + '"></span><span>' +
+    safe(area.name) + ' · ' + safe(area.dma_id) + '</span></div>' + confidencePill(action || {confidence:'low', review_required:false}) + '</div>' +
+    '<div class="map-hud-grid">' +
+    '<div><span>Balance Gap</span><strong>' + number(area.temporal.gap) + ' kL/d</strong></div>' +
+    '<div><span>Night Flow</span><strong>' + number(area.temporal.latest?.night_flow_kl_h) + ' kL/h</strong></div>' +
+    '<div><span>Pressure</span><strong>' + safe(area.pressure.status) + '</strong></div>' +
+    '<div><span>SLA / Sites</span><strong>' + safe(action?.sla_hours != null ? number(action.sla_hours, 0) + 'h' : '—') +
+    ' · ' + area.sites.length + ' sites</strong></div>' +
+    '</div></div>' +
+    '<div id="map-attribution" class="map-attribution-badge">' +
+    (mapState.osm && mapState.hasTiles ? '© OpenStreetMap · Dark vector filter' : 'Offline tactical Dhaka grid') +
+    '</div></div>';
+}
+
+function bindMapEvents(area) {
   const canvas = document.querySelector('#dma-map');
+  if (!canvas) return;
   let drag = null;
   canvas.addEventListener('pointerdown', e => {
     drag = { x: e.clientX, y: e.clientY, cx: mercX(mapState.centerLon, mapState.zoom), cy: mercY(mapState.centerLat, mapState.zoom) };
@@ -360,8 +479,6 @@ function renderMap() {
     mapState.zoom = Math.max(10.5, Math.min(16, mapState.zoom + (e.deltaY < 0 ? 0.5 : -0.5)));
     drawMap(area);
   }, { passive: false });
-  drawMap(area);
-  drawTrend(area.temporal.series);
 }
 
 function drawMap(active) {
@@ -370,17 +487,19 @@ function drawMap(active) {
   if (!canvas || !markers) return;
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
+  if (!width || !height) return;
   const scale = window.devicePixelRatio || 1;
   canvas.width = width * scale;
   canvas.height = height * scale;
   const ctx = canvas.getContext('2d');
   ctx.scale(scale, scale);
+
   const areas = snapshot.areas;
   const cx = mercX(mapState.centerLon, mapState.zoom);
   const cy = mercY(mapState.centerLat, mapState.zoom);
   const point = (lon, lat) => [width / 2 + mercX(lon, mapState.zoom) - cx, height / 2 + mercY(lat, mapState.zoom) - cy];
 
-  ctx.fillStyle = '#101923';
+  ctx.fillStyle = '#141820';
   ctx.fillRect(0, 0, width, height);
 
   let drewOsm = false;
@@ -392,27 +511,34 @@ function drawMap(active) {
     const rightX = (cx + width / 2) / tilePx;
     const topY = (cy - height / 2) / tilePx;
     const botY = (cy + height / 2) / tilePx;
-    for (let tx = Math.max(0, Math.floor(leftX)); tx <= Math.min(n - 1, Math.floor(rightX)); tx++) {
-      for (let ty = Math.max(0, Math.floor(topY)); ty <= Math.min(n - 1, Math.floor(botY)); ty++) {
-        const entry = loadOsmTile(z, tx, ty);
-        if (entry.status === 'ready' && entry.img) {
-          const sx = width / 2 + tx * tilePx - cx;
-          const sy = height / 2 + ty * tilePx - cy;
-          ctx.drawImage(entry.img, sx, sy, tilePx + 0.5, tilePx + 0.5);
-          drewOsm = true;
+    ctx.save();
+    try {
+      ctx.filter = 'grayscale(0.88) invert(0.84) hue-rotate(195deg) brightness(1.18) contrast(1.12)';
+      for (let tx = Math.max(0, Math.floor(leftX)); tx <= Math.min(n - 1, Math.floor(rightX)); tx++) {
+        for (let ty = Math.max(0, Math.floor(topY)); ty <= Math.min(n - 1, Math.floor(botY)); ty++) {
+          const entry = loadOsmTile(z, tx, ty);
+          if (entry.status === 'ready' && entry.img) {
+            const sx = width / 2 + tx * tilePx - cx;
+            const sy = height / 2 + ty * tilePx - cy;
+            ctx.drawImage(entry.img, sx, sy, tilePx + 0.5, tilePx + 0.5);
+            drewOsm = true;
+          }
         }
       }
+    } finally {
+      ctx.restore();
     }
     if (drewOsm) {
-      ctx.fillStyle = 'rgba(11, 18, 27, 0.36)';
+      ctx.fillStyle = 'rgba(14, 24, 38, 0.14)';
       ctx.fillRect(0, 0, width, height);
     }
   }
+
   const attr = document.querySelector('#map-attribution');
-  if (attr) attr.textContent = drewOsm ? '© OpenStreetMap contributors' : 'Offline schematic grid';
+  if (attr) attr.textContent = drewOsm ? '© OpenStreetMap · Dark vector filter' : 'Offline tactical Dhaka grid';
 
   if (!drewOsm) {
-    ctx.strokeStyle = '#283b4a';
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)';
     ctx.lineWidth = 1;
     for (let x = width / 2 % 38; x < width; x += 38) {
       ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
@@ -421,6 +547,34 @@ function drawMap(active) {
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
     }
   }
+
+  // Draw glowing trunk lines from active DMA to neighboring DMAs (Maestro corridor look)
+  const [ax, ay] = point(active.centroid_lon, active.centroid_lat);
+  ctx.save();
+  for (const area of areas) {
+    if (area.dma_id === active.dma_id) continue;
+    const [bx, by] = point(area.centroid_lon, area.centroid_lat);
+    ctx.strokeStyle = 'rgba(14, 165, 233, 0.16)';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([4, 5]);
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.lineTo(bx, by);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Draw active DMA spotlight halo
+  const halo = ctx.createRadialGradient(ax, ay, 4, ax, ay, 66);
+  halo.addColorStop(0, 'rgba(34, 211, 238, 0.34)');
+  halo.addColorStop(0.5, 'rgba(14, 165, 233, 0.12)');
+  halo.addColorStop(1, 'rgba(14, 165, 233, 0)');
+  ctx.fillStyle = halo;
+  ctx.beginPath();
+  ctx.arc(ax, ay, 66, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Supplied DMA GeoJSON boundary polygons
   for (const feature of snapshot.boundaries?.features || []) {
     const geometry = feature.geometry;
     const polygons = geometry.type === 'MultiPolygon' ? geometry.coordinates : [geometry.coordinates];
@@ -434,29 +588,58 @@ function drawMap(active) {
         });
         ctx.closePath();
       }
-      ctx.fillStyle = drewOsm ? 'rgba(44, 186, 155, 0.25)' : '#79c6ad50';
-      ctx.strokeStyle = '#75e4c8';
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+      ctx.strokeStyle = '#38bdf8';
       ctx.lineWidth = 2;
-      ctx.fill('evenodd'); ctx.stroke();
+      ctx.fill('evenodd');
+      ctx.stroke();
     }
   }
-  ctx.strokeStyle = '#edba69';
+
+  // Critical sites
+  ctx.strokeStyle = '#f59e0b';
   ctx.lineWidth = 2;
   for (const site of areas.flatMap(area => area.sites)) {
     const [x,y] = point(site.lon, site.lat);
     ctx.beginPath(); ctx.moveTo(x-4,y); ctx.lineTo(x+4,y);
     ctx.moveTo(x,y-4); ctx.lineTo(x,y+4); ctx.stroke();
   }
-  ctx.fillStyle = '#edf3f9';
-  ctx.font = 'bold 12px sans-serif';
-  ctx.fillText('N ↑', width - 32, 19);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '600 11px Inter, sans-serif';
+  ctx.fillText('N ↑', width - 30, height - 42);
+
   markers.innerHTML = areas.map(area => {
     const [x,y] = point(area.centroid_lon, area.centroid_lat);
     const mood = ['stale','offline'].includes(area.pressure.status) ? 'warn' : '';
-    return '<button class="map-marker ' + mood + (area.dma_id === active.dma_id ? ' selected' : '') +
+    return '<button type="button" class="map-marker ' + mood + (area.dma_id === active.dma_id ? ' selected' : '') +
       '" data-map="' + safe(area.dma_id) + '" style="left:' + x + 'px;top:' + y + 'px" aria-label="' +
       safe(area.name + ' · ' + area.pressure.status) + '" title="' + safe(area.name + ' · ' + area.pressure.status) + '"></button>';
   }).join('');
+}
+
+function dmaWireframeSvg(area) {
+  const t = area.temporal;
+  const h = area.pressure;
+  const accentStroke = ['stale', 'offline'].includes(h.status) ? '#f59e0b' : '#22d3ee';
+  return '<svg class="hydraulic-wireframe" viewBox="0 0 360 148" role="img" aria-label="DMA hydraulic schematic">' +
+    '<defs><linearGradient id="pipeGlow" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.3"/>' +
+    '<stop offset="55%" stop-color="' + accentStroke + '" stop-opacity="0.95"/><stop offset="100%" stop-color="#a3e635" stop-opacity="0.8"/></linearGradient></defs>' +
+    '<path d="M18 32 H342 M18 116 H342" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>' +
+    '<path d="M24 74 H92 L118 46 H222 L248 74 H336" fill="none" stroke="url(#pipeGlow)" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<path d="M118 46 V102 H222 V46" fill="rgba(14,165,233,0.05)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+    '<rect x="20" y="58" width="60" height="32" rx="5" fill="#0b0d11" stroke="rgba(255,255,255,0.2)"/>' +
+    '<text x="50" y="72" fill="#828b9c" font-size="7.5" text-anchor="middle">INFLOW</text>' +
+    '<text x="50" y="83" fill="#f3f5f8" font-size="8.5" font-weight="700" text-anchor="middle">' + safe(number(t.latest?.inflow_kl)) + ' kL</text>' +
+    '<rect x="128" y="54" width="84" height="40" rx="6" fill="#111317" stroke="' + accentStroke + '" stroke-width="1.4"/>' +
+    '<text x="170" y="69" fill="#22d3ee" font-size="7.5" font-weight="700" text-anchor="middle">' + safe(area.dma_id) + '</text>' +
+    '<text x="170" y="83" fill="#f3f5f8" font-size="9" font-weight="700" text-anchor="middle">Gap ' + safe(number(t.gap)) + ' kL/d</text>' +
+    '<rect x="260" y="58" width="76" height="32" rx="5" fill="#0b0d11" stroke="#a3e635" stroke-opacity="0.5"/>' +
+    '<text x="298" y="72" fill="#828b9c" font-size="7.5" text-anchor="middle">NIGHT FLOW</text>' +
+    '<text x="298" y="83" fill="#a3e635" font-size="8.5" font-weight="700" text-anchor="middle">' + safe(number(t.latest?.night_flow_kl_h)) + ' kL/h</text>' +
+    '<circle cx="170" cy="116" r="5" fill="#0b0d11" stroke="' + accentStroke + '" stroke-width="2"/>' +
+    '<text x="170" y="135" fill="#828b9c" font-size="8" text-anchor="middle">Pressure: ' + safe(h.status) + ' · Reports: ' + area.reports.raw + ' raw (' + Object.keys(area.reports.groups).length + ' grp)</text>' +
+    '</svg>';
 }
 
 function banglaBrief(area, action) {
@@ -472,7 +655,7 @@ function banglaBrief(area, action) {
     phrases.push('শেষ রিডিংয়ে রাতের প্রবাহ ' + banglaNumber.format(readings.night_flow_kl_h) + ' কিলোলিটার/ঘণ্টা।');
   }
   if (action.review_required) phrases.push('মানব যাচাই প্রয়োজন।');
-  return '<details lang="bn"><summary>বাংলায় সংক্ষিপ্ত নির্দেশনা</summary><p><strong>' +
+  return '<details lang="bn" open><summary>বাংলায় সংক্ষিপ্ত নির্দেশনা</summary><p class="small" style="margin-top:5px"><strong>' +
     safe(banglaPlaces[area.dma_id] || area.name) + '</strong> · ' + safe([...phrases, action.action === 'acoustic' && (action.review_required || action.case?.work_block) ? 'মাঠের কাজ স্থগিত। নতুন রিডিং ও ক্রুর অনুমোদন যাচাই করুন।' : banglaActions[action.action]].join(' ')) + '</p></details>';
 }
 
@@ -498,8 +681,8 @@ function evidenceSignals(area, action) {
   if (snapshot.unavailable_roles?.length) gaps.push('Decision input unavailable: ' + snapshot.unavailable_roles.join(', ') + '.');
   if (action?.case?.work_block) gaps.push(action.case.work_block);
   const panel = (title, lines, kind, empty) => '<div class="signal-card ' + kind + '"><h4>' + title +
-    '</h4>' + (lines.length ? '<ul class="list small">' + lines.map(line => '<li>' + safe(line) + '</li>').join('') +
-      '</ul>' : '<p class="small muted">' + empty + '</p>') + '</div>';
+    '</h4>' + (lines.length ? '<ul class="list">' + lines.map(line => '<li>' + safe(line) + '</li>').join('') +
+      '</ul>' : '<p class="muted">' + empty + '</p>') + '</div>';
   return '<div class="signal-grid">' +
     panel('Supporting signals', support, 'support', 'No corroborating signals in this snapshot.') +
     panel('Conflicts and uncertainty', gaps, 'caution', 'No material gaps surfaced in this snapshot.') + '</div>';
@@ -537,35 +720,33 @@ function evidenceReferences(area, action) {
     Object.entries(ref.fields).map(([field, value]) => '<div><dt><code>' + safe(field) + '</code></dt><dd>' +
       safe(referenceValue(field, value)) + '</dd></div>').join('') + '</dl></details>').join('');
   return '<details class="section"><summary>Evidence references' + (recorded.length ? ' · ' + recorded.length : '') +
-    '</summary><p class="small muted reference-snapshot">Snapshot <code>' + safe(snapshot.snapshot_id) + '</code></p>' +
+    '</summary><p class="small muted" style="margin-top:5px">Snapshot <code>' + safe(snapshot.snapshot_id) + '</code></p>' +
     (details || '<dl class="sources small">' + historicalIds.map(([label, id]) => '<div><dt>' + safe(label) +
       '</dt><dd><code>' + safe(id) + '</code></dd></div>').join('') + '</dl>') + '</details>';
 }
 
 function diagnosticsSummary(diag) {
   if (!diag) {
-    return '<details class="section"><summary>Statistical diagnostics (evidence only)</summary>' +
-      '<p class="small muted">Statistical diagnostics unavailable in this snapshot.</p></details>';
+    return '<p class="small muted">Statistical diagnostics unavailable in this snapshot.</p>';
   }
   const statusLabels = {ok:'Available', degraded:'Degraded · score withheld',
     insufficient_history:'Insufficient history', no_data:'No observations', unavailable:'Unavailable'};
-  const mood = diag.status === 'ok' ? 'neutral' : 'warn';
+  const mood = diag.status === 'ok' ? 'cyan' : 'warn';
   const provenance = diag.baseline_days + ' eligible baseline days (' + diag.baseline_supplied + ' supplied · ' +
     diag.baseline_generated + ' generated) · ' + diag.gap_baseline_days + ' gap points · ' +
     diag.cusum_observations + ' CUSUM observations';
   const forest = diag.isolation_forest_outlier == null ? 'Unavailable' :
     (diag.isolation_forest_outlier ? 'Outlier' : 'In-range') + ' (score ' + number(diag.isolation_forest_score, 4) +
     (diag.isolation_forest_features?.length ? ' · ' + diag.isolation_forest_features.join(', ') : '') + ')';
-  return '<details class="section"><summary>Statistical diagnostics (evidence only)</summary>' +
-    '<div class="panel-head" style="margin-top:8px"><p class="small muted">' + safe(provenance) + '</p>' +
+  return '<div class="panel-head"><p class="small muted">' + safe(provenance) + '</p>' +
     pill(statusLabels[diag.status] || diag.status, mood) + '</div>' +
     (diag.effective_flags?.length ? '<p class="small muted">Effective flags · ' + safe(diag.effective_flags.join(' · ')) + '</p>' : '') +
-    '<dl class="sources small">' +
+    '<dl class="sources">' +
     '<div><dt>OLS night-flow slope</dt><dd>' + (diag.ols_slope_nf_per_day == null ? 'Unavailable' : number(diag.ols_slope_nf_per_day, 4) + ' kL/h/day') + '</dd></div>' +
     '<div><dt>OLS balance-gap slope</dt><dd>' + (diag.ols_slope_gap_per_day == null ? 'Unavailable' : number(diag.ols_slope_gap_per_day, 4) + ' kL/d/day') + '</dd></div>' +
     '<div><dt>Upper CUSUM (night flow)</dt><dd>' + (diag.cusum_nf_sigma == null ? 'Unavailable' : number(diag.cusum_nf_sigma, 3) + ' σ') + '</dd></div>' +
     '<div><dt>IsolationForest (prior fit)</dt><dd>' + safe(forest) + '</dd></div>' +
-    '</dl><p class="small muted" style="margin-top:6px">' + safe(diag.note) + '</p></details>';
+    '</dl><p class="small muted" style="margin-top:6px">' + safe(diag.note) + '</p>';
 }
 
 function evidence(area, action) {
@@ -574,74 +755,112 @@ function evidence(area, action) {
   const h = area.pressure;
   const current = t.latest;
   const baseline = (t.baseline_supplied || 0) + ' supplied · ' + (t.baseline_generated || 0) + ' generated days';
+  const work = area.work_orders.map(order => '<li>' + safe(order.wo_id) + ' · ' + safe(order.status) + ' · ' +
+    safe(order.assignee_role || 'Unassigned') + '</li>').join('');
   const factors = action ? Object.entries(action.contributions).map(([key, value]) =>
     '<div class="factor"><span>' + safe(factorLabels[key]) + '</span><meter class="factor-' + safe(key) +
     '" min="0" max="40" value="' + value + '" aria-label="' + safe(factorLabels[key]) + ' contribution">' +
     number(value, 2) + '</meter><strong>' + number(value, 2) + '</strong></div>').join('') : '';
-  const work = area.work_orders.map(order => '<li>' + safe(order.wo_id) + ' · ' + safe(order.status) + ' · ' +
-    safe(order.assignee_role || 'Unassigned') + '</li>').join('');
-  const alternatives = snapshot.entries.filter(item => item.id !== action?.id &&
-    (item.dma_id === area.dma_id || (action?.action === 'acoustic' && item.action === 'acoustic'))).slice(0, 3);
-  return '<div class="panel-head"><div><p class="eyebrow">Evidence drawer</p><h2>' + safe(area.name) +
-    '</h2><span class="mono muted">' + safe(area.dma_id) + '</span></div>' + pressurePill(h.status) + '</div>' +
-    (action ? '<div class="next evidence-next"><div class="panel-head"><strong>' + safe(action.title) + '</strong>' +
-      confidencePill(action) + '</div><p>' + safe(action.reason) + '</p><small>' +
-      safe(action.next_step) + '</small></div>' : '') +
-    '<div class="facts"><div><span>Water-balance gap</span><strong>' + number(t.gap) + ' kL/d</strong></div>' +
-    '<div><span>Minimum night flow</span><strong>' + number(current?.night_flow_kl_h) + ' kL/h</strong></div>' +
-    '<div><span>Report groups</span><strong>' + Object.keys(r.groups).length + ' / ' + r.raw + '</strong></div></div>' +
-    (current ? '<p class="small muted">Observed ' + safe(utc(current.ts)) + ' · quality ' +
-      safe(current.data_quality_flags?.join(' · ') || 'unknown') + '</p>' : '') +
+
+  const chipRow = action ? '<div class="chip-factors">' +
+    '<span class="factor-badge evidence">Evidence ' + number(action.contributions.evidence, 1) + '</span>' +
+    '<span class="factor-badge impact">Impact ' + number(action.contributions.impact, 1) + '</span>' +
+    '<span class="factor-badge sla">SLA ' + number(action.contributions.sla, 1) + '</span>' +
+    '<span class="factor-badge age">Age ' + number(action.contributions.age, 1) + '</span>' +
+    confidencePill(action) + '</div>' : '';
+
+  const heroCard = '<section class="panel inspector-hero"><div class="panel-head">' +
+    '<div><span class="eyebrow">' + safe(area.dma_id) + '</span><h2>' + safe(area.name) + '</h2></div>' +
+    '<div style="display:flex;align-items:center;gap:6px">' + pressurePill(h.status) +
+    (action ? '<button type="button" class="btn primary" style="padding:4px 8px;font-size:0.7rem" data-review-tool="handoff" data-key="' +
+      safe(action.id) + '">Handoff</button>' : '') +
+    '</div></div>' +
+    '<div class="inspector-stage"><div class="stage-tabs"><span class="small muted">' +
+    (heroMode === 'trend' ? 'Night flow & gap trend' : 'DMA hydraulic wireframe') + '</span>' +
+    '<div class="seg-tabs" style="margin-top:0">' +
+    '<button type="button" class="seg-tab' + (heroMode === 'trend' ? ' active' : '') + '" data-hero-mode="trend">Trends</button>' +
+    '<button type="button" class="seg-tab' + (heroMode === 'wireframe' ? ' active' : '') + '" data-hero-mode="wireframe">Schematic</button>' +
+    '</div></div>' +
+    (heroMode === 'trend' ?
+      '<canvas id="night-trend" class="chart" role="img" aria-label="Night flow and balance gap"></canvas>' +
+      '<div class="chart-legend"><span class="legend-flow">Night flow · kL/h</span><span class="legend-gap">Balance gap · kL/d</span><span class="legend-generated">Generated day</span></div>' :
+      dmaWireframeSvg(area)) +
+    '</div>' +
+    '<div class="facts-2x2">' +
+    '<div class="fact-cell"><span>Water-balance gap</span><strong>' + number(t.gap) + ' kL/d</strong></div>' +
+    '<div class="fact-cell"><span>Minimum night flow</span><strong>' + number(current?.night_flow_kl_h) + ' kL/h</strong></div>' +
+    '<div class="fact-cell"><span>Report groups</span><strong>' + Object.keys(r.groups).length + ' / ' + r.raw + '</strong></div>' +
+    '<div class="fact-cell"><span>Baseline &amp; SLA</span><strong>' + safe(action?.sla_hours != null ? number(action.sla_hours, 0) + 'h' : '—') +
+    ' · <small class="muted" style="font-weight:500">' + safe(t.baseline_supplied + 's/' + t.baseline_generated + 'g') + '</small></strong></div>' +
+    '</div>' +
     (current?.quality_overlay ? '<p class="small">' + pill(current.quality_overlay.join(' · '), 'warn') +
       ' effective ' + safe(utc(current.quality_effective_at)) + '</p>' : '') +
-    evidenceSignals(area, action) +
-    '<div class="section"><div class="panel-head"><h3>Measurement trends</h3></div><div class="chart-box">' +
-    '<canvas id="night-trend" class="chart" role="img" aria-label="Night flow and water-balance gap over time, with generated days marked">' +
-    '</canvas><div class="chart-legend"><span class="legend-flow">Night flow · kL/h</span><span class="legend-gap">Balance gap · kL/d</span>' +
-    '<span class="legend-generated">Generated day</span></div></div>' +
-    '<p class="small muted">Eligible baseline: ' + safe(baseline) + '. Median night flow ' +
-    number(t.flow_baseline, 2) + ' kL/h · median gap ' + number(t.gap_baseline, 2) + ' kL/d.</p>' +
-    diagnosticsSummary(t.diagnostics) +
-    recentMeasurements(t.series) + '</div>' +
-    '<details class="section"><summary>Pressure and service exposure</summary><p class="small">Physical diagnosis · ' +
-    safe(area.physical_confidence) + '</p>' +
-    h.sensors.map(sensor => '<p class="small">' + safe(sensor.sensor_id || 'Unidentified sensor') + ' · ' +
-      safe(sensor.feed_status) + (sensor.observed_at ? ' as of ' + safe(utc(sensor.observed_at)) : '') +
-      (sensor.last_live_at ? ' · last live ' + safe(utc(sensor.last_live_at)) +
-        ' · ' + safe(age(sensor.age_minutes)) + ' ago' : ' · last live unknown') + '</p>').join('') +
-    (h.event ? '<p class="small">' + safe(h.event.event_id) + ' · ' + safe(h.event.severity) + ' · ' +
-      safe(h.event.pressure_kpa) + ' kPa · ' +
-      safe(h.event.ts_end && h.event.active === false ? 'ended ' + utc(h.event.ts_end) : 'opened ' + utc(h.event.ts_start)) + '</p>' : '') +
-    '<p class="small">' + safe(area.sites.map(site => site.name).join(' · ') || 'No critical sites listed') + '</p></details>' +
-    (action ? '<div class="section"><h3>' + (action.fallback ? 'Factors from the working roles' : 'Ranking contributions') +
-      '</h3>' + factors + (alternatives.length ? '<details><summary>Alternative actions</summary><ul class="list">' +
-      alternatives.map(item => '<li>' + safe(item.title + ' · ' + item.name) + ' · ' + number(item.score) + '</li>').join('') +
-      '</ul></details>' : '') + '</div>' : '') +
-    '<div class="section"><h3>Reports and work orders</h3>' +
-    '<p class="small">' + safe(r.matcher || 'TF-IDF') + (r.matcher_fallback ? ' · fallback' : '') + ' · ' + r.raw + ' raw · ' + r.explicit_links + ' explicit repost links · ' + (r.reviewed_links?.length || 0) +
-    ' confirmed by analyst · ' + r.service_groups + ' service groups</p>' +
-    (r.items.length ? '<details><summary>Inspect reports and matching evidence</summary>' +
-      (r.possible_duplicates.length && !historical ? '<label>Reviewing analyst<input id="review-actor" maxlength="80" placeholder="Name or operator ID"></label>' : '') + '<h4 class="report-subhead">Report groups</h4><ul class="list small">' +
-      Object.entries(r.groups).map(([root, items]) => '<li><code>' + safe(root) + '</code> · ' + items.length +
-        (items.length === 1 ? ' report' : ' reports · ' + safe(items.join(', '))) + '</li>').join('') +
-      '</ul><h4 class="report-subhead">Original reports</h4>' +
-      r.items.map(report => '<div class="rowline"><strong>' + safe(report.text) + '</strong><small>' +
-        safe([report.report_id, report.channel, report.issue, report.location_method,
-          report.duplicate_of && 'duplicate of ' + report.duplicate_of].filter(Boolean).join(' · ')) + '</small></div>').join('') +
-      r.possible_duplicates.map((pair, index) => '<div class="rowline"><p class="small">Possible match · ' +
-        safe(pair.matcher || r.matcher || 'TF-IDF') + (r.matcher_fallback ? ' · fallback' : '') + ' · similarity ' + number(pair.similarity, 3) + '</p>' +
-        pair.reports.map(id => { const item = r.items.find(x=>x.report_id === id); return item ? '<blockquote>'+safe(item.text)+'<small>'+safe([id,utc(item.ts),item.landmark || area.name,item.channel].join(' · '))+'</small></blockquote>' : ''; }).join('') +
-        (historical ? '' : '<div class="actions">' + ['merge','separate'].map(decision =>
-          '<button type="button" class="btn" data-report-review="' + decision + '" data-pair="' + index +
-          '" data-dma="' + safe(area.dma_id) + '">' + (decision === 'merge' ? 'Confirm repost' : 'Keep separate') +
-          '</button>').join('') + '</div>') + '</div>').join('') + '</details>' : '') +
-    banglaBrief(area, action) +
-    (action ? handoffButton(action.id) : '') +
-    (work ? '<ul class="list small">' + work + '</ul>' : '') + '</div>' +
-    evidenceReferences(area, action) +
-    (action ? '<div class="section"><h3>Case action</h3>' + transitionForm(action.id, action.case, action) +
-      (action.case ? '<button type="button" class="text-button" data-view="cases">Open audit timeline</button>' : '') +
-      '</div>' : '');
+    chipRow + '</section>';
+
+  const tabsHtml = [
+    ['signals', 'Signals'],
+    ['diagnostics', 'Diagnostics'],
+    ['reports', 'Reports & BN'],
+    ['workflow', 'Case Action']
+  ].map(([id, label]) => '<button type="button" class="seg-tab' + (inspectorTab === id ? ' active' : '') +
+    '" data-inspector-tab="' + id + '">' + label + '</button>').join('');
+
+  let tabContent = '';
+  if (inspectorTab === 'signals') {
+    tabContent = (action ? '<div class="next"><div class="panel-head"><strong>' + safe(action.title) + '</strong>' +
+      confidencePill(action) + '</div><p>' + safe(action.reason) + '</p><small>' + safe(action.next_step) + '</small></div>' : '') +
+      evidenceSignals(area, action) +
+      '<details><summary>Pressure and service exposure</summary><p class="small">Physical diagnosis · ' +
+      safe(area.physical_confidence) + '</p>' +
+      h.sensors.map(sensor => '<p class="small">' + safe(sensor.sensor_id || 'Unidentified sensor') + ' · ' +
+        safe(sensor.feed_status) + (sensor.observed_at ? ' as of ' + safe(utc(sensor.observed_at)) : '') +
+        (sensor.last_live_at ? ' · last live ' + safe(utc(sensor.last_live_at)) + ' · ' + safe(age(sensor.age_minutes)) + ' ago' : ' · last live unknown') + '</p>').join('') +
+      (h.event ? '<p class="small">' + safe(h.event.event_id) + ' · ' + safe(h.event.severity) + ' · ' +
+        safe(h.event.pressure_kpa) + ' kPa</p>' : '') +
+      '<p class="small">' + safe(area.sites.map(site => site.name).join(' · ') || 'No critical sites listed') + '</p></details>';
+  } else if (inspectorTab === 'diagnostics') {
+    tabContent = '<p class="small muted">Baseline: ' + safe(baseline) + '. Median night flow ' +
+      number(t.flow_baseline, 2) + ' kL/h · median gap ' + number(t.gap_baseline, 2) + ' kL/d.</p>' +
+      diagnosticsSummary(t.diagnostics) +
+      (action ? '<div class="section"><h3>Weighted contributions</h3>' + factors + '</div>' : '') +
+      recentMeasurements(t.series);
+  } else if (inspectorTab === 'reports') {
+    tabContent = '<p class="small">' + safe(r.matcher || 'TF-IDF') + (r.matcher_fallback ? ' · fallback' : '') + ' · ' + r.raw +
+      ' raw · ' + r.explicit_links + ' explicit · ' + (r.reviewed_links?.length || 0) + ' confirmed · ' + r.service_groups + ' service groups</p>' +
+      banglaBrief(area, action) +
+      (r.items.length ? '<details open><summary>Inspect reports and matching evidence</summary>' +
+        (r.possible_duplicates.length && !historical ? '<label style="display:grid;gap:4px;margin-top:6px;font-size:0.75rem">Reviewing analyst<input id="review-actor" maxlength="80" placeholder="Name or operator ID"></label>' : '') +
+        '<h4 class="report-subhead">Report groups</h4><ul class="list">' +
+        Object.entries(r.groups).map(([root, items]) => '<li><code>' + safe(root) + '</code> · ' + items.length +
+          (items.length === 1 ? ' report' : ' reports · ' + safe(items.join(', '))) + '</li>').join('') +
+        '</ul><h4 class="report-subhead">Original reports</h4>' +
+        r.items.map(report => '<div class="rowline"><strong>' + safe(report.text) + '</strong><small>' +
+          safe([report.report_id, report.channel, report.issue, report.location_method,
+            report.duplicate_of && 'duplicate of ' + report.duplicate_of].filter(Boolean).join(' · ')) + '</small></div>').join('') +
+        r.possible_duplicates.map((pair, index) => '<div class="rowline"><p class="small">Possible match · ' +
+          safe(pair.matcher || r.matcher || 'TF-IDF') + ' · similarity ' + number(pair.similarity, 3) + '</p>' +
+          pair.reports.map(id => { const item = r.items.find(x=>x.report_id === id); return item ? '<blockquote>'+safe(item.text)+'<small>'+safe([id,utc(item.ts),item.landmark || area.name,item.channel].join(' · '))+'</small></blockquote>' : ''; }).join('') +
+          (historical ? '' : '<div class="actions">' + ['merge','separate'].map(decision =>
+            '<button type="button" class="btn" data-report-review="' + decision + '" data-pair="' + index +
+            '" data-dma="' + safe(area.dma_id) + '">' + (decision === 'merge' ? 'Confirm repost' : 'Keep separate') +
+            '</button>').join('') + '</div>') + '</div>').join('') + '</details>' : '<p class="small muted">No citizen reports in the 6-hour window.</p>') +
+      evidenceReferences(area, action);
+  } else {
+    tabContent = (work ? '<div><h4>Open work orders</h4><ul class="list">' + work + '</ul></div>' : '') +
+      (action ? '<div>' + transitionForm(action.id, action.case, action) +
+        '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">' + handoffButton(action.id) +
+        (action.case ? '<button type="button" class="btn quiet" data-view="cases">Open audit timeline</button>' : '') +
+        '</div></div>' : '<p class="small muted">No queued action is open for this DMA in the active snapshot.</p>') +
+      evidenceReferences(area, action);
+  }
+
+  const tabsCard = '<section class="panel inspector-tabs-panel">' +
+    '<div class="panel-head"><h2>Evidence &amp; dispatch</h2>' +
+    '<span class="small muted">' + (current ? safe(utc(current.ts)) : 'No reading') + '</span></div>' +
+    '<div class="seg-tabs" role="tablist" aria-label="Inspector sections">' + tabsHtml + '</div>' +
+    '<div class="inspector-tab-body">' + tabContent + '</div></section>';
+
+  return heroCard + tabsCard;
 }
 
 function drawTrend(series) {
@@ -649,24 +868,26 @@ function drawTrend(series) {
   if (!canvas || !series.length) return;
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
+  if (!width || !height) return;
   const scale = window.devicePixelRatio || 1;
   canvas.width = width * scale;
   canvas.height = height * scale;
   const ctx = canvas.getContext('2d');
   ctx.scale(scale, scale);
   const daily = [...new Map(series.map(row => [row.ts.slice(0,10), row])).values()].slice(-32);
-  const left = 32, right = width - 38, top = 13, bottom = height - 22;
+  const left = 30, right = width - 34, top = 11, bottom = height - 18;
   const xFor = index => left + index * (right - left) / Math.max(1, daily.length - 1);
-  const levels = [top,(top + bottom)/2,bottom];
-  ctx.strokeStyle = '#324252';
+  const levels = [top, (top + bottom) / 2, bottom];
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+  ctx.lineWidth = 1;
   for (const y of levels) {ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();}
   const firstSupplied = daily.findIndex(row => row.origin !== 'generated');
   if (firstSupplied > 0) {
-    ctx.fillStyle = '#a5b8d015';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
     ctx.fillRect(left, top, xFor(firstSupplied - .5) - left, bottom - top);
   }
-  ctx.font = '10px system-ui';
-  for (const [key, color, align] of [['night_flow_kl_h','#74e7cb','left'],['balance_gap','#a0b9ff','right']]) {
+  ctx.font = '9.5px Inter, sans-serif';
+  for (const [key, color, align] of [['night_flow_kl_h','#22d3ee','left'],['balance_gap','#a3e635','right']]) {
     const values = daily.map(row => row[key]).filter(value => value != null);
     if (!values.length) continue;
     const low = Math.min(...values), high = Math.max(...values);
@@ -687,18 +908,18 @@ function drawTrend(series) {
     daily.forEach((row,index) => {
       if (row[key] == null || row.origin === 'generated') return;
       ctx.beginPath();
-      ctx.arc(xFor(index), bottom - (row[key] - min) * (bottom - top) / (max-min), 2.7, 0, Math.PI*2);
+      ctx.arc(xFor(index), bottom - (row[key] - min) * (bottom - top) / (max-min), 2.5, 0, Math.PI*2);
       ctx.fillStyle = color;ctx.fill();
     });
     ctx.textAlign = align;
     ctx.fillStyle = color;
     levels.forEach((position,i) => ctx.fillText(number(max - (max-min) * i / 2), align === 'left' ? 1 : width - 1, position + 3));
   }
-  ctx.fillStyle = '#a0aec1';
+  ctx.fillStyle = '#828b9c';
   ctx.textAlign = 'left';
-  ctx.fillText(daily[0].ts.slice(5,10),left,height-4);
+  ctx.fillText(daily[0].ts.slice(5,10), left, height - 3);
   ctx.textAlign = 'right';
-  ctx.fillText(daily.at(-1).ts.slice(5,10),right,height-4);
+  ctx.fillText(daily.at(-1).ts.slice(5,10), right, height - 3);
 }
 
 const transitionLabels = {assign:'Assign', acknowledge:'Acknowledge', act:'Start work', escalate:'Escalate', close:'Close'};
@@ -712,9 +933,9 @@ function transitionForm(id, incident, row) {
     if (action === 'assign' && incident?.action === 'acoustic' && !row) return false;
     return action !== 'assign' || !row?.crew_skill || row.action !== 'acoustic' || row.eligible_crews.length;
   });
-  const info = incident ? '<p class="small">' + pill(incident.status.replaceAll('_',' '), 'neutral') + ' ' +
+  const info = incident ? '<p class="small">' + pill(incident.status.replaceAll('_',' '), 'cyan') + ' ' +
     safe('Owner ' + incident.owner + (incident.recipient ? ' · recipient ' + incident.recipient : '')) + '</p>' +
-    (incident.work_block ? '<p class="hold-note small">' + safe(incident.work_block) + '</p>' : '') : '';
+    (incident.work_block ? '<p class="hold-note">' + safe(incident.work_block) + '</p>' : '') : '';
   if (historical || !allowed.length) return info;
   const crewChoices = (row?.eligible_crews || []).map(crew => '<option>' + safe(crew) + '</option>').join('');
   return info + '<form class="form" data-case="' + safe(id) + '"><div class="form-fields"><label>Transition<select name="action">' +
@@ -737,7 +958,7 @@ function caseEvent(event) {
 function timelineEvent(event) {
   const context = [event.scenario ? 'Replay ' + event.scenario : null, event.wo_id, event.actor,
     event.component, event.crew_id, event.source, event.decision, event.reports?.join(' / ')].filter(Boolean);
-  const evidence = event.evidence ? '<details><summary>Evidence at decision time</summary><p class="small">' +
+  const ev = event.evidence ? '<details><summary>Evidence at decision time</summary><p class="small">' +
     safe(event.evidence.reason) + '</p><p class="small muted">Rank ' + safe(event.evidence.rank) + ' · ' +
     number(event.evidence.score, 2) + ' points · gap ' + number(event.evidence.balance_gap) + ' kL/d · night flow ' +
     number(event.evidence.night_flow) + ' kL/h · observed ' + safe(utc(event.evidence.metric_observed_at)) +
@@ -748,24 +969,25 @@ function timelineEvent(event) {
     safe(auditLabels[event.kind] || event.kind.replaceAll('_', ' ')) + '</strong><time datetime="' + safe(event.at) +
     '">' + safe(utc(event.at)) + '</time></div>' +
     (event.to ? '<div class="timeline-state">' + pill(event.from, 'neutral') + '<span aria-hidden="true">→</span>' +
-      pill(event.to) + '</div>' : '') +
+      pill(event.to, 'cyan') + '</div>' : '') +
     (context.length ? '<p class="timeline-context">' + safe(context.join(' · ')) + '</p>' : '') +
     (event.reason || event.notes ? '<p class="small">' + safe(event.reason || event.notes) + '</p>' : '') +
     (event.resolution ? '<p class="small muted">Resolution · ' + safe(event.resolution.replaceAll('_',' ')) + '</p>' : '') +
     (event.assignee_role ? '<p class="small muted">Assignee role · ' + safe(event.assignee_role) + '</p>' : '') +
-    totals + evidence +
+    totals + ev +
     (event.evidence_snapshot ? '<button type="button" class="text-button snapshot-link" data-command="snapshot:' +
       safe(event.evidence_snapshot) + '">Open recorded snapshot</button>' : '') + '</li>';
 }
 
 function handoffButton(id) {
-  return '<button class="btn" type="button" data-review-tool="handoff" data-key="'+safe(id)+'">Bilingual handoff</button>';
+  return '<button class="btn primary" type="button" data-review-tool="handoff" data-key="' + safe(id) + '">Bilingual handoff</button>';
 }
 
 function renderCases() {
   const cases = Object.values(snapshot.cases);
   const rows = cases.map(incident => '<div class="rowline"><h3>' + safe(incident.title + ' · ' + incident.name) + '</h3>' +
-    '<p class="small">' + safe(incident.work_block || incident.next_step) + '</p>' + handoffButton(incident.id) + transitionForm(incident.id, incident,
+    '<p class="small muted" style="margin-bottom:6px">' + safe(incident.work_block || incident.next_step) + '</p>' +
+    handoffButton(incident.id) + transitionForm(incident.id, incident,
       snapshot.entries.find(row => row.id === incident.id)) + '</div>').join('');
   const audit = [...snapshot.audit].reverse().filter(event =>
     auditFilter === 'all' || (auditFilter === 'cases' ? caseEvent(event) : !caseEvent(event))).map(timelineEvent).join('');
@@ -773,14 +995,14 @@ function renderCases() {
     '<button type="button" class="btn quiet" data-audit-filter="' + key + '" aria-pressed="' +
     (auditFilter === key) + '">' + label + '</button>').join('');
   workspace.innerHTML = '<div class="grid"><section class="panel"><h2>Human-owned cases</h2>' +
-    (rows || '<p>Open an action in the shift queue to record the first case transition.</p>') +
+    (rows || '<p class="small muted" style="margin-top:8px">Open an action in the shift queue to record the first case transition.</p>') +
     '</section><section class="panel"><div class="panel-head"><h2>Audit timeline</h2>' +
     '<a class="btn" href="/api/audit?download=true&amp;snapshot_id=' + encodeURIComponent(snapshot.snapshot_id) +
     '">Export JSON</a></div><div class="actions audit-filters" aria-label="Filter audit events">' + filters +
-    '</div>' + (audit ? '<ol class="timeline">' + audit + '</ol>' : '<p>No matching events in this snapshot.</p>') +
-    '<details><summary>Decision snapshots</summary><div class="queue">' +
+    '</div>' + (audit ? '<ol class="timeline">' + audit + '</ol>' : '<p class="small muted">No matching events in this snapshot.</p>') +
+    '<details><summary>Decision snapshots</summary><div class="queue-list" style="margin-top:8px">' +
     revisionList.slice(0,20).map(item => control('snapshot:' + item.snapshot_id, item.snapshot_id +
-      (item.snapshot_id === snapshot.snapshot_id ? ' · viewing' : '') + ' · ' + utc(item.published_at))).join('') +
+      (item.snapshot_id === snapshot.snapshot_id ? ' · viewing' : '') + ' · ' + utc(item.published_at), 'quiet')).join('') +
     '</div></details></section></div>';
 }
 
@@ -791,30 +1013,56 @@ function renderReplay() {
     safe(change.name + ' · ' + change.action) + '</strong><p>' + safe(change.before ? 'Rank ' + change.before : 'New action') +
     ' → ' + safe(change.after ? 'rank ' + change.after : 'removed') + ' · ' + safe(change.reason) + '</p></div>').join('');
   const rejects = snapshot.rejects.map(row => '<li>' + safe('CSV line ' + row.row + ' · ' + row.code + ' · ' + row.field) + '</li>').join('');
-  workspace.innerHTML = '<div class="grid"><section class="panel"><h2>Replay guide</h2><p class="muted">Applied ' +
+  workspace.innerHTML = '<div class="grid"><section class="panel"><h2>Replay guide</h2><p class="small muted">Applied ' +
     safe(snapshot.replays.join(' · ') || 'opening shift') + '</p><ul class="scenario-guide">' + controls +
-    '</ul><div class="section actions">' + control('invalid','Run invalid ingest') + '<button class="btn" data-review-tool="benchmark">Masked-link benchmark</button><button class="btn" data-review-tool="roles">Role ablation</button>' +
+    '</ul><div class="section actions">' + control('invalid','Run invalid ingest','primary') +
+    '<button type="button" class="btn" data-review-tool="benchmark">Masked-link benchmark</button>' +
+    '<button type="button" class="btn" data-review-tool="roles">Role ablation</button>' +
     '</div><div class="section"><h3>Component failure</h3><div class="actions">' + control('citizen','Disable report role') +
-    control('matcher','Disable ONNX') + control('ranker','Disable ranker') + control('restore','Restore components') + '</div></div>' +
+    control('matcher','Disable ONNX') + control('ranker','Disable ranker') + control('restore','Restore components','primary') + '</div></div>' +
     '<div class="section"><h3>Import observations or reports</h3><form class="form" id="csv-import">' +
     '<label>Source<select name="source"><option value="dma_metrics">DMA meters</option><option value="citizen_reports">' +
     'Citizen reports</option><option value="pressure_events">Pressure events</option></select></label>' +
     '<label>CSV file<input name="file" type="file" accept=".csv,text/csv" required></label>' +
     '<div><button class="btn primary">Validate and import</button></div></form></div></section>' +
-    '<section class="panel"><h2>Latest decision changes</h2>' + (changes || '<p>No ranking changes in this snapshot.</p>') +
+    '<section class="panel"><h2>Latest decision changes</h2>' + (changes || '<p class="small muted" style="margin-top:8px">No ranking changes in this snapshot.</p>') +
     (rejects ? '<div class="section"><h3>Rejected input rows</h3><ul class="list">' + rejects + '</ul></div>' : '') +
     '</section></div>';
-  if (historical) workspace.querySelectorAll('button,input,select').forEach(control => {control.disabled = true;});
+  if (historical) workspace.querySelectorAll('button,input,select').forEach(ctrl => {ctrl.disabled = true;});
 }
 
 document.addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button || busy) return;
+
+  if (button.dataset.queueTab) {
+    const tab = button.dataset.queueTab;
+    if (tab === 'all') Object.assign(queueFilters, {action:'', actionTitle:'', confidence:''});
+    else if (tab === 'review') Object.assign(queueFilters, {action:'', actionTitle:'', confidence:'review'});
+    else Object.assign(queueFilters, {action:tab, actionTitle:tab, confidence:''});
+    renderQueue();
+    return;
+  }
+  if (button.dataset.inspectorTab) {
+    inspectorTab = button.dataset.inspectorTab;
+    render();
+    return;
+  }
+  if (button.dataset.heroMode) {
+    heroMode = button.dataset.heroMode;
+    render();
+    return;
+  }
+  if (button.dataset.dockTab) {
+    dockTab = button.dataset.dockTab;
+    renderQueue();
+    return;
+  }
   if (button.hasAttribute('data-clear-queue')) {
     Object.assign(queueFilters, {query:'', action:'', actionTitle:'', confidence:''});
-    for (const id of ['queue-search', 'queue-action', 'queue-confidence']) document.getElementById(id).value = '';
-    renderQueueResults(snapshot.entries);
-    document.querySelector('#queue-search').focus();
+    const gs = document.querySelector('#global-search');
+    if (gs) gs.value = '';
+    renderQueue();
     return;
   }
   if (button.dataset.view) {
@@ -824,28 +1072,42 @@ document.addEventListener('click', async event => {
       catch (error) { notice(error.message); }
     }
     render();
+    return;
   }
   if (button.dataset.select) {
     selected = button.dataset.select;
-    renderQueue();
-    const replacement = Array.from(workspace.querySelectorAll('[data-select]')).find(node =>
-      node.dataset.select === selected && node.className === button.className);
-    if (matchMedia('(max-width: 940px)').matches) document.querySelector('#evidence')?.focus();
-    else (replacement || workspace.querySelector('.queue-row.selected'))?.focus({preventScroll:true});
+    if (view !== 'queue') {
+      view = 'queue';
+      render();
+    } else {
+      renderQueue();
+    }
+    return;
   }
-  if (button.dataset.map) {selected = 'area:' + button.dataset.map; renderMap();}
+  if (button.dataset.map) {
+    const dmaId = button.dataset.map;
+    const match = snapshot.entries.find(row => row.dma_id === dmaId);
+    selected = match ? match.id : 'area:' + dmaId;
+    renderQueue();
+    return;
+  }
   if (button.dataset.mapAction) {
     const act = button.dataset.mapAction;
     if (act === 'in') mapState.zoom = Math.min(16, mapState.zoom + 0.6);
     else if (act === 'out') mapState.zoom = Math.max(10.5, mapState.zoom - 0.6);
-    else if (act === 'reset') resetMapViewport();
+    else if (act === 'reset') {
+      const c = document.querySelector('#dma-map');
+      resetMapViewport(c?.clientWidth || 520, c?.clientHeight || 490);
+    }
     else if (act === 'osm') mapState.osm = !mapState.osm;
-    renderMap();
+    renderQueue();
+    return;
   }
   if (button.dataset.auditFilter) {
     auditFilter = button.dataset.auditFilter;
     renderCases();
     workspace.querySelector('[data-audit-filter][aria-pressed="true"]')?.focus();
+    return;
   }
   if (button.dataset.reportReview && !historical) {
     const dma = button.dataset.dma;
@@ -880,10 +1142,19 @@ document.addEventListener('click', async event => {
     {scenarios: command === 'E:closure' ? ['E'] : command.split('+'), closure_only: command === 'E:closure'}, command);
 });
 
-workspace.addEventListener('input', event => {
-  if (event.target.id !== 'queue-search') return;
+document.addEventListener('input', event => {
+  if (event.target.id !== 'global-search') return;
   queueFilters.query = event.target.value;
-  renderQueueResults(snapshot.entries);
+  if (snapshot) {
+    if (view !== 'queue') {
+      view = 'queue';
+      render();
+      const s = document.querySelector('#global-search');
+      if (s) s.focus();
+    } else {
+      renderQueueCards(snapshot.entries);
+    }
+  }
 });
 
 workspace.addEventListener('change', event => {
@@ -895,7 +1166,7 @@ workspace.addEventListener('change', event => {
   } else {
     return;
   }
-  renderQueueResults(snapshot.entries);
+  renderQueue();
 });
 
 workspace.addEventListener('submit', async event => {
@@ -924,17 +1195,14 @@ workspace.addEventListener('submit', async event => {
 });
 
 window.addEventListener('resize', () => {
-  if (snapshot && view === 'map') {
-    const area = snapshot.areas.find(item => selected === 'area:' + item.dma_id) || snapshot.areas[0];
+  if (!snapshot) return;
+  const {area} = activeSelection(snapshot.entries);
+  if (view === 'queue') {
     drawMap(area);
-    drawTrend(area.temporal.series);
-    return;
+    if (heroMode === 'trend') drawTrend(area.temporal.series);
   }
-  if (!snapshot || view !== 'queue') return;
-  const row = snapshot.entries.find(entry => entry.id === selected);
-  const area = snapshot.areas.find(item => item.dma_id === row?.dma_id || selected === 'area:' + item.dma_id);
-  if (area) drawTrend(area.temporal.series);
 });
+
 request('/api/queue').then(data => {snapshot = data; render();}).catch(error => {
   workspace.setAttribute('aria-busy','false');
   notice(error.message);
