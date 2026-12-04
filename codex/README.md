@@ -19,26 +19,104 @@ A CPU-only, local decision-support platform for the organizer’s synthetic city
 
 The runtime executes as a single CPU FastAPI + SQLite WAL application (`app/main.py`, `app/service.py`) around an atomic snapshot contract (`SNAPSHOT_FORMAT = 8`, `POLICY = "1.0.2"`):
 
-```text
-Data_Pack.zip / CSV ingest ─▶ Draft 2020-12 Schema & DMA Validation (app/data.py)
-                                      │
-                                      ▼
-                     SQLite WAL State & Snapshots (app/service.py)
-       ┌──────────────────┬──────────────────┬──────────────────┐
-       ▼                  ▼                  ▼                  ▼
-Role 1: Temporal    Role 2: Pressure    Role 3: Citizen    Role 4: Impact
-28d Median/MAD +    & Freshness         Reports (NFC +     & Crew Roster
-OLS/CUSUM/IF        (live/stale/offline gazetteer/polygon  (sites, SLA, age,
-(app/intelligence,  + corroboration)    + ONNX v4 / TF-IDF shift capacity)
- app/diagnostics)                       + analyst merge)
-       └──────────────────┴──────────────────┴──────────────────┘
-                                      │
-                                      ▼
-             Deterministic Fusion & Ranking Policy 1.0.2 (app/intelligence.py)
-             priority = 0.40*evidence + 0.25*impact + 0.20*sla + 0.15*age
-                                      │
-                                      ▼
-    Versioned Snapshot ─▶ Queue, Drawer, Map, Case Transitions & Bilingual Handoff
+```mermaid
+flowchart TD
+  subgraph S1["1. Input Ingestion, Schema Validation & 28-Day Backcast (app/data.py, app/service.py)"]
+    direction TB
+    IN_SRC["Data Sources: Organizer Data_Pack.zip (55 baseline rows across 8 DMAs, 2 polygons, Scenarios A-E) + Live CSV Upload (dma_metrics, citizen_reports, pressure_events)"]
+    IN_VAL["Validation & Isolation Gate: Parse CSV/JSON against 10 Draft 2020-12 schemas | Check UTC timestamps, finite numbers, valid coordinates & master dma_id | Strip ground_truth_tag | Reject malformed/unknown-DMA rows to audit log | Duplicate -> counter; Key conflict -> HTTP 409"]
+    IN_HIST["Deterministic 28d Baseline Backcast: Seed per DMA sha256('20261204'+dma_id) | Generate 14 symmetric paired perturbations (+-2% consumption/night_flow, +-5% gap) with guard 0 <= night_flow < inflow/24 | Partial anchor omits inflow & gap | Mark origin='generated' (224 rows)"]
+    IN_SRC --> IN_VAL --> IN_HIST
+  end
+
+  subgraph S2["2. Atomic Snapshot Store & Replay Cutoff (app/service.py)"]
+    direction TB
+    ST_WAL["Serialized SQLite WAL Transaction (BEGIN IMMEDIATE, timeout=10s) | Filter all metrics, pressure events & work orders strictly at ts <= as_of (causal cutoff) | Keep Scenario C quality_overlay (quality_effective_at) separate from observation ts | Increment revision & save immutable JSON snapshot (SNAPSHOT_FORMAT=8)"]
+  end
+
+  IN_HIST --> ST_WAL
+
+  subgraph S3["3. Four Parallel Evidence Roles + Causal Diagnostics (app/intelligence.py, app/diagnostics.py, app/matcher.py, app/embedder.py)"]
+    direction TB
+    subgraph R1["Role 1: Temporal & Statistical Diagnostics"]
+      direction TB
+      R1_MED["28d Causal Median / MAD Baseline: Uses clean midnight rows (flags=['ok'], prior non-elevated, overlay > row ts, min 7 days) | Night flow elevated if delta >= max(10% med, 1.0 kL/h, 3*MAD) | Gap elevated if delta >= max(25% |med|, 10 kL/d, 3*MAD)"]
+      R1_SIG["Pattern Flags: persistent (2 consecutive high days) | demand_growth (>=5% inflow & consumption jump, <5% flow delta) | billing (billing_batch flag) | discrepancy (negative gap) | recovery (ok reading after leak_repaired closure)"]
+      R1_DIA["Evidence-Only Diagnostics (Zero Rank Impact): OLS slopes over elapsed calendar days | Upper CUSUM (sigma = max(1.4826*MAD, 0.5), slack = 0.5*sigma) | Bounded IsolationForest (n=20, maxsize=64 cache, prior clean fit) | Withheld if current flags stale/estimated/interpolated"]
+      R1_MED --> R1_SIG --> R1_DIA
+    end
+
+    subgraph R2["Role 2: Pressure & Freshness"]
+      direction TB
+      R2_SEN["Sensor Feed Reconciliation: Rank per-sensor reports by (observed_at, severity, source) -> live | stale | offline | unknown | Keep last_live_at & age_minutes"]
+      R2_COR["Corroboration Gate: corroborates=True only when an active open medium/high pressure event (<=6h) sits on a live sensor newer than any degraded event & latest meter is non-degraded"]
+      R2_SEN --> R2_COR
+    end
+
+    subgraph R3["Role 3: Citizen Reports & ONNX v4 Matcher"]
+      direction TB
+      R3_LOC["6h Window & Location Attribution: Keep reports in [as_of-6h, as_of] | Normalize Unicode NFC & Bangla digits 0-9 | Resolve DMA via hint + longest gazetteer alias + GeoJSON ray-casting | Ambiguous/0 matches -> unresolved_reports"]
+      R3_CLS["Symptom & Analyst Overrides: Tag 'water service' vs 'drainage ambiguity' vs 'unclear' | Resolve explicit duplicate_of chains via Union-Find | Apply analyst merge/separate reviews & block transitive merges across separated pairs"]
+      R3_MAT["CPU ONNX v4 vs TF-IDF Fallback: Primary local model_int8.onnx (1024-dim, CPUExecutionProvider, LRU 2048 cache, cutoff >= 0.713, 3.08ms/msg) | Fallback char 3-5g TF-IDF (>=0.70) if toggled off/unavailable | Never calls external LLM API | Up to 80 pairs in 45m window proposed to analyst (no auto-merge)"]
+      R3_LOC --> R3_CLS --> R3_MAT
+    end
+
+    subgraph R4["Role 4: Impact, SLA & Crew Roster"]
+      direction TB
+      R4_IMP["Service & SLA Scoring: impact = min(100, max_site[hospital 60, clinic 45, school 30] + 10*extra + 30*pop/max_pop) | SLA urgency: 100(<=0h), 80(<=24h), 60(<=48h), 40(<=72h), 20(>72h) | age = min(100, open_days*100/14)"]
+      R4_CRW["Crew Shift & Booking Check: Match required skill (acoustic_survey, etc.) + shift_start <= as_of < shift_end + status=='available' + active bookings < max_jobs_per_shift"]
+      R4_IMP --> R4_CRW
+    end
+  end
+
+  ST_WAL --> R1_MED
+  ST_WAL --> R2_SEN
+  ST_WAL --> R3_LOC
+  ST_WAL --> R4_IMP
+
+  subgraph S4["4. Candidate Policy 1.0.2, Weighted Scoring & Dispatch Safety Holds (app/intelligence.py)"]
+    direction TB
+    CAN_GEN["Generate Eligible Actions & Evidence Points: billing (85 if billing_batch; 50 low/review if negative gap) | acoustic (70 + 10 each for persistent, live corroboration, service reports; low/review if degraded) | verify (50 review if 1 metric high) | callback (75 flood-review if >=3 groups & flat & !stale; 45 otherwise) | telemetry (80 low/review if missing/stale meter or stale/offline sensor) | demand (45) | recovery (40) | review (25)"]
+    CAN_REO["Closed Case Re-open & Outage Guard: Re-open closed callback/telemetry under distinct case_id ONLY if trigger_ts > closed_at | Any unavailable role forces confidence='low' & review_required=True | Bind clickable Evidence References to snapshot records"]
+    DEC_OUT{"Ranker Component Outage?"}
+    SC_MAIN["Policy 1.0.2 Priority Formula: score = 0.40*evidence + 0.25*impact + 0.20*sla + 0.15*age | Rank descending by (score, evidence, earliest sla, id)"]
+    SC_FALL["SLA Emergency Fallback Ranker: fallback=True | Rank strictly by remaining sla_hours ascending, then age & id | Forces human review"]
+    HOLD_CHK{"Degraded Telemetry or Review Gate Active on Acoustic Action?"}
+    HOLD_YES["Dispatch Hold Enforced: Clear eligible_crews=[] | Override next_step to verify telemetry/field reading first | Set physical_confidence='low'"]
+    HOLD_NO["Crew Eligible: Retain matched available crews (e.g. CREW-N1) for coordinator selection"]
+
+    CAN_GEN --> CAN_REO --> DEC_OUT
+    DEC_OUT -- "No (Normal)" --> SC_MAIN --> HOLD_CHK
+    DEC_OUT -- "Yes (Outage)" --> SC_FALL --> HOLD_CHK
+    HOLD_CHK -- "Yes (Scenario C / Stale / Missing / Outage)" --> HOLD_YES
+    HOLD_CHK -- "No (Healthy Evidence)" --> HOLD_NO
+  end
+
+  R1_DIA --> CAN_GEN
+  R2_COR --> CAN_GEN
+  R3_MAT --> CAN_GEN
+  R4_CRW --> CAN_GEN
+
+  subgraph S5["5. Human Case Workflow, Blind Review & Guardrailed Bilingual Handoff (app/service.py, app/handoff.py, app/llm.py, app/evaluation.py)"]
+    direction TB
+    UI_OUT["Operator Console, Snapshot Diff & Map (/api/queue, /api/comparison, /api/evaluation): Shift queue + GUL vs MDP comparison | Dual trend chart + OLS/CUSUM/IF panel | Offline DMA map | Analyst Merge/Separate & 12-pair blind scorer"]
+    WF_TR["Human-Owned Case State Machine (POST /api/cases/{id}/transitions): Optimistic snapshot_id + idempotent request_id | open -> assign (locks crew reservation) -> acknowledge -> act (blocked by start_work_block if review_required or off-shift) -> escalate / close | Persists full evidence snapshot to /api/audit & /metrics"]
+    HO_START["Bilingual Handoff Request (POST /api/handoff/{id}?snapshot_id=...)"]
+    HO_MODE{"GEMINI_MODE != 'off' & Key Available?"}
+    HO_GEM["Gemini Enum Layout Selector (Race/Single): Receives ONLY 5 coarse metadata tags (action, status, review_required, pressure, report count) | JSON schema additionalProperties=false, temp=0 | Strips thought parts & checks exact {style, order} enum"]
+    HO_TPL["Deterministic Local Layout Fallback: Used when mode='off', key missing, timeout, or schema/type/attribute check fails"]
+    HO_FIN["Grounded EN/BN Guardrail Renderer: All metrics, next steps, crew holds & 'Human review required' badges rendered locally from snapshot | Binds clickable [n] citations to report/pressure/meter/WO refs | Adds 'Generic safeguard:' banner on outage | Verified non-punitive wording"]
+
+    UI_OUT --> WF_TR
+    UI_OUT --> HO_START
+    WF_TR --> HO_START
+    HO_START --> HO_MODE
+    HO_MODE -- "Yes" --> HO_GEM --> HO_FIN
+    HO_MODE -- "No / Invalid / Timeout" --> HO_TPL --> HO_FIN
+  end
+
+  HOLD_YES --> UI_OUT
+  HOLD_NO --> UI_OUT
 ```
 
 - **Snapshot isolation & auditability:** Every replay, CSV import, analyst merge decision, outage toggle, or human case transition executes inside a serialized SQLite `BEGIN IMMEDIATE` transaction (`timeout=10s`), increments the snapshot revision, and persists an immutable JSON snapshot. Both `GET /api/queue` and `GET /api/decisions/{id}` support `?snapshot_id=...` so list, detail, comparison (`app/comparison.py`), and bilingual handoff views (`app/handoff.py`) always read a consistent state.
