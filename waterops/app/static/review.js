@@ -30,8 +30,74 @@ function renderHandoff(h) {
     h.references.map((ref,i) => '<div id="handoff-ref-'+i+'">'+refDetails(ref)+'</div>').join('') +
     '<p class="small muted">Presentation · ' + safe(h.generation.model ? 'Gemini validated layout · ' + h.generation.model : 'Local template (LLM not used)') + '</p>';
 }
+function renderAssignCrewModal(actionId) {
+  const row = snapshot.entries.find(e => e.id === actionId);
+  if (!row) return '<p class="small muted">Select a queued DMA action first.</p>';
+  const roster = snapshot.crew_capacity || [];
+  const held = row.action === 'acoustic' && (row.review_required || row.case?.work_block);
+  const alreadyAssigned = row.case && row.case.status !== 'open' && row.case.status !== 'escalated';
+  const currentDemo = demoCrewTags[row.id];
+  const banner = held ?
+    '<p class="hold-note">' + safe(row.case?.work_block || 'Telemetry verification required before acoustic dispatch.') + '</p>' :
+    (alreadyAssigned ? '<p class="small muted">Case is <strong>' + safe(row.case.status) + '</strong> · Owner ' + safe(row.case.owner) +
+      (row.case.crew_id ? ' · Assigned crew <code>' + safe(row.case.crew_id) + '</code>' : '') + '.</p>' :
+      (currentDemo ? '<div class="replay-result" style="margin-bottom:8px"><span>UI demo preview active: <strong>' +
+        safe(currentDemo) + '</strong></span><button type="button" class="btn quiet" data-demo-assign-id="' + safe(row.id) +
+        '" data-demo-assign-crew="">Clear demo tag</button></div>' : ''));
+
+  const cards = roster.map(crew => {
+    const isRealEligible = !historical && !held && !alreadyAssigned && row.eligible_crews.includes(crew.crew_id);
+    const canDemo = !held && !alreadyAssigned && !isRealEligible;
+    const isThisDemo = currentDemo === crew.crew_id;
+    let actionBtn = '<span class="pill neutral">Unavailable</span>';
+    if (isRealEligible) {
+      actionBtn = '<button type="button" class="btn primary" data-quick-assign-id="' + safe(row.id) +
+        '" data-quick-assign-crew="' + safe(crew.crew_id) + '">Assign crew</button>';
+    } else if (held) {
+      actionBtn = '<span class="pill warn">Held</span>';
+    } else if (row.case?.crew_id === crew.crew_id) {
+      actionBtn = '<span class="pill cyan">Assigned</span>';
+    } else if (canDemo) {
+      actionBtn = '<button type="button" class="btn ' + (isThisDemo ? 'primary' : 'quiet') + '" data-demo-assign-id="' + safe(row.id) +
+        '" data-demo-assign-crew="' + safe(isThisDemo ? '' : crew.crew_id) + '">' + (isThisDemo ? 'Demo assigned' : 'Demo assign') + '</button>';
+    }
+    return '<div class="crew-card"><div class="crew-card-head"><strong>' + safe(crew.crew_name) + '</strong>' +
+      actionBtn + '</div><p class="small muted" style="margin-top:4px">' + safe(crew.crew_id + ' · ' + crew.jobs_used + '/' + crew.capacity + ' jobs · ' +
+      crew.availability.replaceAll('_', ' ')) + '</p></div>';
+  }).join('');
+
+  return '<p class="small"><strong>' + safe(row.name) + ' · ' + safe(row.title) + '</strong> <span class="mono muted">(' +
+    safe(row.dma_id) + ')</span></p>' + banner + '<div class="crew-popup-grid">' + cards + '</div>';
+}
+
 reviewDialog.addEventListener('click', e => {
   if (e.target === reviewDialog) { reviewDialog.close(); return; }
+  const quickBtn = e.target.closest('[data-quick-assign-id]');
+  if (quickBtn) {
+    const id = quickBtn.dataset.quickAssignId;
+    const crewId = quickBtn.dataset.quickAssignCrew;
+    delete demoCrewTags[id];
+    reviewDialog.close();
+    update('/api/cases/' + encodeURIComponent(id) + '/transitions', {
+      action: 'assign',
+      actor: 'Shift coordinator',
+      reason: 'Assigned ' + crewId + ' from shift cockpit',
+      crew_id: crewId,
+      request_id: crypto.randomUUID(),
+      snapshot_id: snapshot.snapshot_id
+    });
+    return;
+  }
+  const demoBtn = e.target.closest('[data-demo-assign-id]');
+  if (demoBtn) {
+    const id = demoBtn.dataset.demoAssignId;
+    const crewId = demoBtn.dataset.demoAssignCrew;
+    if (crewId) demoCrewTags[id] = crewId;
+    else delete demoCrewTags[id];
+    reviewBody.innerHTML = renderAssignCrewModal(id);
+    if (view === 'queue') renderQueue();
+    return;
+  }
   const selectBtn = e.target.closest('[data-modal-dma]');
   if (selectBtn) {
     const dmaId = selectBtn.dataset.modalDma;
@@ -128,8 +194,9 @@ document.addEventListener('click',async event=>{
   const b=event.target.closest('[data-review-tool]');
   if(!b || !snapshot) return;
   const tool=b.dataset.reviewTool, target=snapshot.snapshot_id;
-  const seq=showReview({dmas:'All eight DMA records',crews:'Crew capacity & shift roster',handoff:'Bilingual shift handoff',compare:'What changed?',roles:'Role ablation',benchmark:'Scenario B · masked-link benchmark'}[tool]);
+  const seq=showReview({assign:'Assign field crew',dmas:'All eight DMA records',crews:'Crew capacity & shift roster',handoff:'Bilingual shift handoff',compare:'What changed?',roles:'Role ablation',benchmark:'Scenario B · masked-link benchmark'}[tool]);
   try {
+    if(tool==='assign'){ reviewBody.innerHTML=renderAssignCrewModal(b.dataset.key); return; }
     if(tool==='dmas'){ reviewBody.innerHTML=renderAllDmasModal(); return; }
     if(tool==='crews'){ reviewBody.innerHTML=renderCrewCapacityModal(); return; }
     if(tool==='compare'){ await comparisonPanel(target,seq); return; }
