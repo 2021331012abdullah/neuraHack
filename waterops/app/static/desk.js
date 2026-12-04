@@ -221,8 +221,9 @@ function renderQueueCards(entries) {
     const linked = area.work_orders.find(order => order.wo_id === row.wo_id);
     const pct = row.score != null ? Math.max(10, Math.min(100, Number(row.score))) : 35;
     const fillTone = (row.review_required || row.confidence === 'low') ? 'amber' : (pct >= 70 ? '' : 'cyan');
+    const rowHeld = row.action === 'acoustic' && (row.review_required || row.case?.work_block);
     const crewText = row.case?.crew_id ? 'Assigned · ' + row.case.crew_id :
-      (demoCrewTags[row.id] ? 'Demo assigned · ' + demoCrewTags[row.id] :
+      (!historical && !rowHeld && demoCrewTags[row.id] ? 'Demo assigned · ' + demoCrewTags[row.id] :
         (row.eligible_crews.length ? row.eligible_crews.join(', ') :
           (row.case?.owner || linked?.assignee_role || (row.review_required ? 'Hold · verification required' : 'Review queue'))));
     return '<button type="button" class="dispatch-card' + (row.id === selected ? ' selected' : '') +
@@ -774,11 +775,12 @@ function evidence(area, action) {
     '<span class="factor-badge age">Age ' + number(action.contributions.age, 1) + '</span>' +
     confidencePill(action) + '</div>' : '';
 
+  const actionHeld = action && action.action === 'acoustic' && (action.review_required || action.case?.work_block);
   const headerHtml = '<div class="panel-head">' +
     '<div><span class="eyebrow">' + safe(area.dma_id) + '</span><h2>' + safe(area.name) + '</h2></div>' +
     '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">' + pressurePill(h.status) +
     (action ? '<button type="button" class="btn quiet" style="padding:4px 8px;font-size:0.7rem" data-review-tool="assign" data-key="' +
-      safe(action.id) + '">' + safe(action.case?.crew_id ? 'Crew · ' + action.case.crew_id : (demoCrewTags[action.id] ? 'Demo · ' + demoCrewTags[action.id] : 'Assign crew')) + '</button>' : '') +
+      safe(action.id) + '">' + safe(action.case?.crew_id ? 'Crew · ' + action.case.crew_id : (!historical && !actionHeld && demoCrewTags[action.id] ? 'Demo · ' + demoCrewTags[action.id] : 'Assign crew')) + '</button>' : '') +
     (action ? '<button type="button" class="btn primary" style="padding:4px 8px;font-size:0.7rem" data-review-tool="handoff" data-key="' +
       safe(action.id) + '">Handoff</button>' : '') +
     '</div></div>' +

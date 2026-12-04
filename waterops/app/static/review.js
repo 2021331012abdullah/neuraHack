@@ -36,18 +36,19 @@ function renderAssignCrewModal(actionId) {
   const roster = snapshot.crew_capacity || [];
   const held = row.action === 'acoustic' && (row.review_required || row.case?.work_block);
   const alreadyAssigned = row.case && row.case.status !== 'open' && row.case.status !== 'escalated';
-  const currentDemo = demoCrewTags[row.id];
+  const currentDemo = !held && !historical ? demoCrewTags[row.id] : '';
   const banner = held ?
     '<p class="hold-note">' + safe(row.case?.work_block || 'Telemetry verification required before acoustic dispatch.') + '</p>' :
-    (alreadyAssigned ? '<p class="small muted">Case is <strong>' + safe(row.case.status) + '</strong> · Owner ' + safe(row.case.owner) +
-      (row.case.crew_id ? ' · Assigned crew <code>' + safe(row.case.crew_id) + '</code>' : '') + '.</p>' :
-      (currentDemo ? '<div class="replay-result" style="margin-bottom:8px"><span>UI demo preview active: <strong>' +
-        safe(currentDemo) + '</strong></span><button type="button" class="btn quiet" data-demo-assign-id="' + safe(row.id) +
-        '" data-demo-assign-crew="">Clear demo tag</button></div>' : ''));
+    (historical ? '<p class="small muted">Historical frame is read-only. Return to live shift to assign crews.</p>' :
+      (alreadyAssigned ? '<p class="small muted">Case is <strong>' + safe(row.case.status) + '</strong> · Owner ' + safe(row.case.owner) +
+        (row.case.crew_id ? ' · Assigned crew <code>' + safe(row.case.crew_id) + '</code>' : '') + '.</p>' :
+        (currentDemo ? '<div class="replay-result" style="margin-bottom:8px"><span>UI demo preview active: <strong>' +
+          safe(currentDemo) + '</strong></span><button type="button" class="btn quiet" data-demo-assign-id="' + safe(row.id) +
+          '" data-demo-assign-crew="">Clear demo tag</button></div>' : '')));
 
   const cards = roster.map(crew => {
     const isRealEligible = !historical && !held && !alreadyAssigned && row.eligible_crews.includes(crew.crew_id);
-    const canDemo = !held && !alreadyAssigned && !isRealEligible;
+    const canDemo = !historical && !held && !alreadyAssigned && !isRealEligible;
     const isThisDemo = currentDemo === crew.crew_id;
     let actionBtn = '<span class="pill neutral">Unavailable</span>';
     if (isRealEligible) {

@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: neurahack-waterops
+    runtime: docker
+    rootDir: waterops
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /ready
+    envVars:
+      - key: GEMINI_MODE
+        value: off
+      - key: NEURAHACK_DB
+        value: /tmp/desk.sqlite3
+      - key: NEURAHACK_OSM_TILES
+        value: on
+      # Free instances have 512 MiB RAM and may not fetch Git LFS ONNX weights; switch to "onnx" on >=2 GiB plans with Git LFS enabled.
+      - key: NEURAHACK_MATCHER
+        value: tfidf
